@@ -1,0 +1,5368 @@
+{
+ "schema": "timberline.foliageTree",
+ "version": "0.1.0",
+ "model": "FLUX.2 Klein 4B",
+ "spelling": "en-CA",
+ "levels": [
+  "category",
+  "growthForm",
+  "sizeDensity",
+  "structure",
+  "leaf",
+  "reproductive",
+  "species",
+  "state"
+ ],
+ "luaCategories": [
+  "low_bush",
+  "tall_shrub",
+  "fern",
+  "grass",
+  "groundcover",
+  "leaf_card",
+  "needle_card"
+ ],
+ "shapeGuides": [
+  "arching_canes",
+  "low_bush",
+  "fern",
+  "flat_spray",
+  "upright_stalk",
+  "tall_tuft",
+  "short_tuft"
+ ],
+ "assembly": {
+  "order": [
+   "style_prefix",
+   "category",
+   "growthForm",
+   "sizeDensity",
+   "structure",
+   "leaf",
+   "reproductive",
+   "species",
+   "state",
+   "modifiers.age",
+   "modifiers.health",
+   "modifiers.season",
+   "modifiers.density",
+   "modifiers.extras",
+   "style_suffix"
+  ],
+  "speciesReplacesCategoryWhenSet": false,
+  "joiner": ", ",
+  "maxTokens": 512,
+  "style_prefix": "Side view of a living wild plant",
+  "style_suffix": "photorealistic natural environment, temperate North America",
+  "framing": {
+   "default": "A single isolated {noun} centred on a plain solid black background, base touching the bottom edge, every tip fully inside the frame. Botanical cutout photo, flat even soft light, sharp detail, game foliage texture.",
+   "canes": "A single isolated {noun} centred on a plain solid black background, every tip fully inside the frame. Botanical cutout photo, flat even soft light, sharp detail, game foliage texture.",
+   "spray": "A single isolated hanging spray on a plain solid black background, the cut stem entering from the left edge, every tip fully inside the frame. Botanical cutout photo, flat even soft light, sharp detail, game foliage texture.",
+   "byCategory": {
+    "bush": [
+     "default",
+     "shrub"
+    ],
+    "fern": [
+     "default",
+     "fern"
+    ],
+    "grass": [
+     "default",
+     "grass clump"
+    ],
+    "forb": [
+     "default",
+     "wildflower"
+    ],
+    "leaf": [
+     "spray",
+     ""
+    ],
+    "needle": [
+     "spray",
+     ""
+    ],
+    "vine": [
+     "default",
+     "groundcover patch"
+    ],
+    "moss": [
+     "default",
+     "moss patch"
+    ]
+   }
+  },
+  "overrides": "A picked node with promptOverrides replaces the fragment of the named level (e.g. cane growth forms replace the category fragment).",
+  "notes": "All fragments are positive descriptions; FLUX.2 Klein ignores negative prompts. Fragments are written so a full path never repeats a content word (checked by check_repeats.py); the app only drops repeated whole phrases. Drop empty levels; custom text is inserted at its level's slot."
+ },
+ "modifiers": {
+  "id": "modifiers",
+  "label": "Universal modifiers",
+  "allowCustom": true,
+  "multiSelect": true,
+  "groups": [
+   {
+    "id": "mod_age",
+    "label": "Age",
+    "allowCustom": true,
+    "exclusive": true,
+    "options": [
+     {
+      "id": "mod_age_young",
+      "level": "modifier",
+      "label": "Young",
+      "prompt": "juvenile specimen",
+      "allowCustom": true,
+      "keyword": "young",
+      "conflicts": [
+       "mod_age_mature",
+       "mod_age_old",
+       "mod_x_fallen"
+      ]
+     },
+     {
+      "id": "mod_age_mature",
+      "level": "modifier",
+      "label": "Mature",
+      "prompt": "mature specimen",
+      "allowCustom": true,
+      "keyword": "mature",
+      "conflicts": [
+       "mod_age_young",
+       "mod_age_old",
+       "fern_sa_mature",
+       "ndl_sa_mature"
+      ]
+     },
+     {
+      "id": "mod_age_old",
+      "level": "modifier",
+      "label": "Old",
+      "prompt": "old and weathered",
+      "allowCustom": true,
+      "keyword": "old",
+      "conflicts": [
+       "mod_age_young",
+       "mod_age_mature"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mod_health",
+    "label": "Health",
+    "allowCustom": true,
+    "exclusive": true,
+    "options": [
+     {
+      "id": "mod_health_vigorous",
+      "level": "modifier",
+      "label": "Vigorous",
+      "prompt": "vigorous and healthy",
+      "allowCustom": true,
+      "keyword": "vigorous",
+      "conflicts": [
+       "mod_health_stressed",
+       "mod_health_browsed",
+       "mod_health_damaged",
+       "grass_sa_green"
+      ]
+     },
+     {
+      "id": "mod_health_stressed",
+      "level": "modifier",
+      "label": "Drought-stressed",
+      "prompt": "drought-stressed, some yellowing",
+      "allowCustom": true,
+      "keyword": "drought",
+      "conflicts": [
+       "mod_health_vigorous",
+       "mod_health_browsed",
+       "mod_health_damaged",
+       "mod_x_rain",
+       "mod_x_dew",
+       "moss_sa_wet",
+       "grass_sa_green"
+      ]
+     },
+     {
+      "id": "mod_health_browsed",
+      "level": "modifier",
+      "label": "Browsed",
+      "prompt": "nibbled by deer",
+      "allowCustom": true,
+      "keyword": "browsed",
+      "conflicts": [
+       "mod_health_vigorous",
+       "mod_health_stressed",
+       "mod_health_damaged",
+       "deer_fern"
+      ]
+     },
+     {
+      "id": "mod_health_damaged",
+      "level": "modifier",
+      "label": "Insect-damaged",
+      "prompt": "insect-chewed holes and ragged edges",
+      "allowCustom": true,
+      "keyword": "insect",
+      "conflicts": [
+       "mod_health_vigorous",
+       "mod_health_stressed",
+       "mod_health_browsed"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mod_season",
+    "label": "Season",
+    "allowCustom": true,
+    "exclusive": true,
+    "options": [
+     {
+      "id": "mod_season_spring",
+      "level": "modifier",
+      "label": "Spring",
+      "prompt": "springtime",
+      "allowCustom": true,
+      "keyword": "spring",
+      "conflicts": [
+       "mod_season_summer",
+       "mod_season_autumn",
+       "mod_season_winter",
+       "bush_sa_autumn",
+       "fern_sa_autumn",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed",
+       "ndl_sa_autumn_gold",
+       "grass_sa_cured",
+       "ndl_sa_winter",
+       "vine_sa_winter",
+       "fern_sa_dormant",
+       "leaf_sa_summer",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "forb_sa_seed",
+       "forb_sa_fluff",
+       "grass_sa_seedfluff",
+       "vine_sa_fruiting",
+       "mod_x_fallen",
+       "mod_x_seedheads"
+      ]
+     },
+     {
+      "id": "mod_season_summer",
+      "level": "modifier",
+      "label": "Summer",
+      "prompt": "summertime heat",
+      "allowCustom": true,
+      "keyword": "summer",
+      "conflicts": [
+       "mod_season_spring",
+       "mod_season_autumn",
+       "mod_season_winter",
+       "bush_sa_budding",
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "leaf_sa_spring",
+       "ndl_sa_new_growth",
+       "vine_sa_flowering",
+       "bush_sa_autumn",
+       "fern_sa_autumn",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed",
+       "ndl_sa_autumn_gold",
+       "grass_sa_cured",
+       "ndl_sa_winter",
+       "vine_sa_winter",
+       "fern_sa_dormant",
+       "leaf_sa_summer"
+      ]
+     },
+     {
+      "id": "mod_season_autumn",
+      "level": "modifier",
+      "label": "Autumn",
+      "prompt": "late in the fall",
+      "allowCustom": true,
+      "keyword": "autumn",
+      "conflicts": [
+       "mod_season_spring",
+       "mod_season_summer",
+       "mod_season_winter",
+       "bush_sa_budding",
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "leaf_sa_spring",
+       "ndl_sa_new_growth",
+       "vine_sa_flowering",
+       "ndl_sa_winter",
+       "vine_sa_winter",
+       "fern_sa_dormant",
+       "leaf_sa_summer",
+       "bush_sa_flowering",
+       "forb_sa_bud",
+       "forb_sa_bloom",
+       "grass_sa_heading",
+       "bush_sa_unripe"
+      ]
+     },
+     {
+      "id": "mod_season_winter",
+      "level": "modifier",
+      "label": "Winter",
+      "prompt": "midwinter on the coast",
+      "allowCustom": true,
+      "keyword": "winter",
+      "conflicts": [
+       "mod_season_spring",
+       "mod_season_summer",
+       "mod_season_autumn",
+       "bush_sa_budding",
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "leaf_sa_spring",
+       "ndl_sa_new_growth",
+       "vine_sa_flowering",
+       "bush_sa_autumn",
+       "fern_sa_autumn",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed",
+       "ndl_sa_autumn_gold",
+       "grass_sa_cured",
+       "leaf_sa_summer",
+       "fern_sa_dormant",
+       "bush_sa_flowering",
+       "forb_sa_bud",
+       "forb_sa_bloom",
+       "grass_sa_heading",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "forb_sa_seed",
+       "forb_sa_fluff",
+       "grass_sa_seedfluff",
+       "bush_sa_unripe"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mod_density",
+    "label": "Density",
+    "allowCustom": true,
+    "exclusive": true,
+    "options": [
+     {
+      "id": "mod_density_sparse",
+      "level": "modifier",
+      "label": "Sparse",
+      "prompt": "thinly clothed, gaps letting light through",
+      "allowCustom": true,
+      "sets": {
+       "lua": {
+        "densityScale": 0.7
+       }
+      },
+      "keyword": "sparse",
+      "conflicts": [
+       "mod_density_lush",
+       "bush_sz_med",
+       "bush_sz_large",
+       "bush_sz_vlarge",
+       "fern_sz_med",
+       "fern_sz_large",
+       "fern_sz_stand",
+       "grass_sz_med",
+       "grass_sz_tall",
+       "grass_sz_vtall",
+       "forb_sz_tall",
+       "forb_sz_tall_herb",
+       "leaf_sz_full",
+       "leaf_sz_dense",
+       "ndl_sz_full",
+       "ndl_sz_dense",
+       "vine_sz_carpet",
+       "moss_sz_carpet"
+      ]
+     },
+     {
+      "id": "mod_density_lush",
+      "level": "modifier",
+      "label": "Lush",
+      "prompt": "luxuriant and thickly clothed",
+      "allowCustom": true,
+      "sets": {
+       "lua": {
+        "densityScale": 1.2
+       }
+      },
+      "keyword": "lush",
+      "conflicts": [
+       "mod_density_sparse",
+       "grass_sa_green",
+       "fern_sa_dormant",
+       "moss_sa_dry",
+       "bush_sz_small",
+       "grass_sz_low",
+       "leaf_sz_sparse",
+       "ndl_sz_sparse"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mod_extras",
+    "label": "Extras",
+    "allowCustom": true,
+    "exclusive": false,
+    "options": [
+     {
+      "id": "mod_x_dew",
+      "level": "modifier",
+      "label": "Dew",
+      "prompt": "beaded with morning dew",
+      "allowCustom": true,
+      "keyword": "dew",
+      "conflicts": [
+       "mod_health_stressed",
+       "moss_sa_dry"
+      ]
+     },
+     {
+      "id": "mod_x_rain",
+      "level": "modifier",
+      "label": "Rain-wet",
+      "prompt": "rain-soaked and dripping",
+      "allowCustom": true,
+      "keyword": "rain",
+      "conflicts": [
+       "grass_sa_cured",
+       "fern_sa_dormant",
+       "moss_sa_dry",
+       "mod_health_stressed"
+      ]
+     },
+     {
+      "id": "mod_x_seedheads",
+      "level": "modifier",
+      "label": "Seed heads",
+      "prompt": "withered ripened tops",
+      "allowCustom": true,
+      "excludeCategories": [
+       "bush",
+       "fern",
+       "leaf",
+       "needle",
+       "vine",
+       "moss"
+      ],
+      "keyword": "seed",
+      "conflicts": [
+       "bush_sa_unripe",
+       "bush_sa_budding",
+       "bush_sa_flowering",
+       "forb_sa_bud",
+       "forb_sa_bloom",
+       "grass_sa_green",
+       "grass_sa_heading",
+       "fern_sa_fiddlehead",
+       "mod_season_spring",
+       "bush",
+       "himalayan_blackberry",
+       "trailing_blackberry",
+       "salmonberry",
+       "thimbleberry",
+       "salal",
+       "tall_oregon_grape",
+       "dull_oregon_grape",
+       "red_huckleberry",
+       "black_huckleberry",
+       "snowberry",
+       "nootka_rose",
+       "devils_club",
+       "red_osier_dogwood",
+       "ocean_spray",
+       "saskatoon",
+       "vine_maple",
+       "fern",
+       "sword_fern",
+       "bracken",
+       "deer_fern",
+       "lady_fern",
+       "maidenhair_fern",
+       "licorice_fern",
+       "leaf",
+       "bigleaf_maple",
+       "red_alder",
+       "black_cottonwood",
+       "paper_birch",
+       "trembling_aspen",
+       "arbutus",
+       "needle",
+       "douglas_fir",
+       "western_red_cedar",
+       "western_hemlock",
+       "ponderosa_pine",
+       "lodgepole_pine",
+       "engelmann_spruce",
+       "western_larch",
+       "vine",
+       "kinnikinnick",
+       "moss",
+       "step_moss",
+       "weeping_willow"
+      ]
+     },
+     {
+      "id": "mod_x_sori",
+      "level": "modifier",
+      "label": "Sori visible",
+      "prompt": "undersides turned up, showing rusty dots",
+      "allowCustom": true,
+      "excludeCategories": [
+       "bush",
+       "grass",
+       "forb",
+       "leaf",
+       "needle",
+       "vine",
+       "moss"
+      ],
+      "keyword": "sori",
+      "conflicts": [
+       "fern_rp_none",
+       "fern_sa_dormant",
+       "fern_sa_fiddlehead",
+       "bush",
+       "himalayan_blackberry",
+       "trailing_blackberry",
+       "salmonberry",
+       "thimbleberry",
+       "salal",
+       "tall_oregon_grape",
+       "dull_oregon_grape",
+       "red_huckleberry",
+       "black_huckleberry",
+       "snowberry",
+       "nootka_rose",
+       "devils_club",
+       "red_osier_dogwood",
+       "ocean_spray",
+       "saskatoon",
+       "vine_maple",
+       "grass",
+       "pinegrass",
+       "tufted_hairgrass",
+       "slough_sedge",
+       "cattail",
+       "horsetail",
+       "forb",
+       "fireweed",
+       "skunk_cabbage",
+       "lupine",
+       "foxglove",
+       "leaf",
+       "bigleaf_maple",
+       "red_alder",
+       "black_cottonwood",
+       "paper_birch",
+       "trembling_aspen",
+       "arbutus",
+       "needle",
+       "douglas_fir",
+       "western_red_cedar",
+       "western_hemlock",
+       "ponderosa_pine",
+       "lodgepole_pine",
+       "engelmann_spruce",
+       "western_larch",
+       "vine",
+       "kinnikinnick",
+       "moss",
+       "step_moss",
+       "weeping_willow"
+      ]
+     },
+     {
+      "id": "mod_x_cones",
+      "level": "modifier",
+      "label": "Cones",
+      "prompt": "laden with extra strobili",
+      "allowCustom": true,
+      "excludeCategories": [
+       "bush",
+       "fern",
+       "grass",
+       "forb",
+       "leaf",
+       "vine",
+       "moss"
+      ],
+      "keyword": "cone",
+      "conflicts": [
+       "ndl_rp_none",
+       "bush",
+       "himalayan_blackberry",
+       "trailing_blackberry",
+       "salmonberry",
+       "thimbleberry",
+       "salal",
+       "tall_oregon_grape",
+       "dull_oregon_grape",
+       "red_huckleberry",
+       "black_huckleberry",
+       "snowberry",
+       "nootka_rose",
+       "devils_club",
+       "red_osier_dogwood",
+       "ocean_spray",
+       "saskatoon",
+       "vine_maple",
+       "fern",
+       "sword_fern",
+       "bracken",
+       "deer_fern",
+       "lady_fern",
+       "maidenhair_fern",
+       "licorice_fern",
+       "grass",
+       "pinegrass",
+       "tufted_hairgrass",
+       "slough_sedge",
+       "cattail",
+       "horsetail",
+       "forb",
+       "fireweed",
+       "skunk_cabbage",
+       "lupine",
+       "foxglove",
+       "leaf",
+       "bigleaf_maple",
+       "red_alder",
+       "black_cottonwood",
+       "paper_birch",
+       "trembling_aspen",
+       "arbutus",
+       "vine",
+       "kinnikinnick",
+       "moss",
+       "step_moss",
+       "weeping_willow"
+      ]
+     },
+     {
+      "id": "mod_x_moss",
+      "level": "modifier",
+      "label": "Mossy",
+      "prompt": "furred with epiphytic bryophytes",
+      "allowCustom": true,
+      "excludeCategories": [
+       "grass",
+       "forb",
+       "moss"
+      ],
+      "keyword": "moss",
+      "conflicts": [
+       "grass",
+       "pinegrass",
+       "tufted_hairgrass",
+       "slough_sedge",
+       "cattail",
+       "horsetail",
+       "forb",
+       "fireweed",
+       "skunk_cabbage",
+       "lupine",
+       "foxglove",
+       "moss",
+       "step_moss"
+      ]
+     },
+     {
+      "id": "mod_x_fallen",
+      "level": "modifier",
+      "label": "Fallen leaves",
+      "prompt": "dead litter snagged throughout",
+      "allowCustom": true,
+      "excludeCategories": [
+       "fern",
+       "grass",
+       "forb",
+       "moss"
+      ],
+      "keyword": "fallen",
+      "conflicts": [
+       "bush_sa_budding",
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "leaf_sa_spring",
+       "ndl_sa_new_growth",
+       "vine_sa_flowering",
+       "mod_season_spring",
+       "mod_age_young",
+       "fern",
+       "sword_fern",
+       "bracken",
+       "deer_fern",
+       "lady_fern",
+       "maidenhair_fern",
+       "licorice_fern",
+       "grass",
+       "pinegrass",
+       "tufted_hairgrass",
+       "slough_sedge",
+       "cattail",
+       "horsetail",
+       "forb",
+       "fireweed",
+       "skunk_cabbage",
+       "lupine",
+       "foxglove",
+       "moss",
+       "step_moss"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "id": "bush",
+   "level": "category",
+   "label": "Bush/shrub",
+   "prompt": "a woody broadleaf perennial",
+   "allowCustom": true,
+   "next": [
+    "bush_gf_rounded",
+    "bush_gf_cane",
+    "bush_gf_upright",
+    "bush_gf_spreading",
+    "bush_gf_trailing_cane",
+    "bush_gf_arching"
+   ],
+   "sets": {
+    "shapeGuide": "low_bush"
+   },
+   "levels": {
+    "growthForm": [
+     {
+      "id": "bush_gf_rounded",
+      "level": "growthForm",
+      "label": "Rounded mound",
+      "prompt": "compact rounded mounding habit",
+      "allowCustom": true,
+      "next": [
+       "bush_sz_small",
+       "bush_sz_med",
+       "bush_sz_large",
+       "bush_sz_vlarge"
+      ]
+     },
+     {
+      "id": "bush_gf_cane",
+      "level": "growthForm",
+      "label": "Vine/cane",
+      "prompt": "a low, flat-topped chaotic tangle of long overlapping canes sprawling at ground level, many times broader than tall, isolated in empty black space without any soil",
+      "allowCustom": true,
+      "next": [
+       "bush_sz_small",
+       "bush_sz_med",
+       "bush_sz_large",
+       "bush_sz_vlarge"
+      ],
+      "sets": {
+       "shapeGuide": "arching_canes",
+       "framing": "canes"
+      },
+      "promptOverrides": {
+       "category": "a bramble"
+      }
+     },
+     {
+      "id": "bush_gf_upright",
+      "level": "growthForm",
+      "label": "Upright multi-stem",
+      "prompt": "multi-stemmed vase habit, splaying outward at the top",
+      "allowCustom": true,
+      "next": [
+       "bush_sz_small",
+       "bush_sz_med",
+       "bush_sz_large",
+       "bush_sz_vlarge"
+      ],
+      "sets": {
+       "shapeGuide": "low_bush"
+      }
+     },
+     {
+      "id": "bush_gf_spreading",
+      "level": "growthForm",
+      "label": "Low spreading",
+      "prompt": "low spreading habit from creeping rhizomes",
+      "allowCustom": true,
+      "next": [
+       "bush_sz_small",
+       "bush_sz_med",
+       "bush_sz_large",
+       "bush_sz_vlarge"
+      ],
+      "sets": {
+       "shapeGuide": "low_bush"
+      }
+     },
+     {
+      "id": "bush_gf_trailing_cane",
+      "level": "growthForm",
+      "label": "Trailing canes",
+      "prompt": "long slender canes sprawling flat across the ground in loose tangles, the tips rooting where they touch the soil, far wider than tall",
+      "allowCustom": true,
+      "next": [
+       "bush_sz_small",
+       "bush_sz_med",
+       "bush_sz_large",
+       "bush_sz_vlarge"
+      ],
+      "sets": {
+       "shapeGuide": "arching_canes",
+       "framing": "canes"
+      },
+      "promptOverrides": {
+       "category": "a bramble"
+      }
+     },
+     {
+      "id": "bush_gf_arching",
+      "level": "growthForm",
+      "label": "Arching canes",
+      "prompt": "tall canes arching outward from the base, bending over at the tips",
+      "allowCustom": true,
+      "next": [
+       "bush_sz_small",
+       "bush_sz_med",
+       "bush_sz_large",
+       "bush_sz_vlarge"
+      ],
+      "sets": {
+       "shapeGuide": "arching_canes",
+       "framing": "canes"
+      },
+      "promptOverrides": {
+       "category": "a deciduous colony-forming perennial"
+      }
+     }
+    ],
+    "sizeDensity": [
+     {
+      "id": "bush_sz_small",
+      "level": "sizeDensity",
+      "label": "Small, open",
+      "prompt": "modest and airy",
+      "allowCustom": true,
+      "next": [
+       "bush_st_thorny",
+       "bush_st_bristly",
+       "bush_st_spiny",
+       "bush_st_smooth",
+       "bush_st_redstem"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.5,
+        "density": 2.3,
+        "category": "low_bush"
+       }
+      }
+     },
+     {
+      "id": "bush_sz_med",
+      "level": "sizeDensity",
+      "label": "Medium, moderate",
+      "prompt": "medium-sized and moderately full",
+      "allowCustom": true,
+      "next": [
+       "bush_st_thorny",
+       "bush_st_bristly",
+       "bush_st_spiny",
+       "bush_st_smooth",
+       "bush_st_redstem"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.2,
+        "heightM": 0.6,
+        "density": 2.7,
+        "category": "low_bush"
+       }
+      }
+     },
+     {
+      "id": "bush_sz_large",
+      "level": "sizeDensity",
+      "label": "Large, dense",
+      "prompt": "large and well filled",
+      "allowCustom": true,
+      "next": [
+       "bush_st_thorny",
+       "bush_st_bristly",
+       "bush_st_spiny",
+       "bush_st_smooth",
+       "bush_st_redstem"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       }
+      }
+     },
+     {
+      "id": "bush_sz_vlarge",
+      "level": "sizeDensity",
+      "label": "Very large, dense",
+      "prompt": "very large and impenetrably dense",
+      "allowCustom": true,
+      "next": [
+       "bush_st_thorny",
+       "bush_st_bristly",
+       "bush_st_spiny",
+       "bush_st_smooth",
+       "bush_st_redstem"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 3.5,
+        "heightM": 2.5,
+        "density": 2.4,
+        "category": "tall_shrub"
+       }
+      }
+     }
+    ],
+    "structure": [
+     {
+      "id": "bush_st_thorny",
+      "level": "structure",
+      "label": "Thorny canes",
+      "prompt": "stout ridged stems armed with hooked prickles",
+      "allowCustom": true,
+      "next": [
+       "bush_lf_compound_oval",
+       "bush_lf_trifoliate",
+       "bush_lf_maple",
+       "bush_lf_leathery",
+       "bush_lf_holly",
+       "bush_lf_small_oval",
+       "bush_lf_opposite",
+       "bush_lf_pinnate_rose",
+       "bush_lf_lobed_small",
+       "bush_lf_giant_palmate"
+      ]
+     },
+     {
+      "id": "bush_st_bristly",
+      "level": "structure",
+      "label": "Bristly stems",
+      "prompt": "stems covered in fine bristles and weak prickles",
+      "allowCustom": true,
+      "next": [
+       "bush_lf_compound_oval",
+       "bush_lf_trifoliate",
+       "bush_lf_maple",
+       "bush_lf_leathery",
+       "bush_lf_holly",
+       "bush_lf_small_oval",
+       "bush_lf_opposite",
+       "bush_lf_pinnate_rose",
+       "bush_lf_lobed_small",
+       "bush_lf_giant_palmate"
+      ]
+     },
+     {
+      "id": "bush_st_spiny",
+      "level": "structure",
+      "label": "Densely spiny",
+      "prompt": "thick stems clad in long yellow spines",
+      "allowCustom": true,
+      "next": [
+       "bush_lf_compound_oval",
+       "bush_lf_trifoliate",
+       "bush_lf_maple",
+       "bush_lf_leathery",
+       "bush_lf_holly",
+       "bush_lf_small_oval",
+       "bush_lf_opposite",
+       "bush_lf_pinnate_rose",
+       "bush_lf_lobed_small",
+       "bush_lf_giant_palmate"
+      ]
+     },
+     {
+      "id": "bush_st_smooth",
+      "level": "structure",
+      "label": "Smooth twiggy",
+      "prompt": "smooth slender twiggy branches",
+      "allowCustom": true,
+      "next": [
+       "bush_lf_compound_oval",
+       "bush_lf_trifoliate",
+       "bush_lf_maple",
+       "bush_lf_leathery",
+       "bush_lf_holly",
+       "bush_lf_small_oval",
+       "bush_lf_opposite",
+       "bush_lf_pinnate_rose",
+       "bush_lf_lobed_small",
+       "bush_lf_giant_palmate"
+      ]
+     },
+     {
+      "id": "bush_st_redstem",
+      "level": "structure",
+      "label": "Red stems",
+      "prompt": "smooth glossy crimson stems",
+      "allowCustom": true,
+      "next": [
+       "bush_lf_compound_oval",
+       "bush_lf_trifoliate",
+       "bush_lf_maple",
+       "bush_lf_leathery",
+       "bush_lf_holly",
+       "bush_lf_small_oval",
+       "bush_lf_opposite",
+       "bush_lf_pinnate_rose",
+       "bush_lf_lobed_small",
+       "bush_lf_giant_palmate"
+      ]
+     }
+    ],
+    "leaf": [
+     {
+      "id": "bush_lf_compound_oval",
+      "level": "leaf",
+      "label": "Thorny, oval compound leaves",
+      "prompt": "palmately compound foliage of three to five toothed oval leaflets",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_trifoliate",
+      "level": "leaf",
+      "label": "Trifoliate",
+      "prompt": "leaves of three sharply toothed leaflets",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_maple",
+      "level": "leaf",
+      "label": "Large maple-like",
+      "prompt": "broad soft palmately lobed leaves",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_leathery",
+      "level": "leaf",
+      "label": "Leathery evergreen oval",
+      "prompt": "thick glossy leathery evergreen oval leaves",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_holly",
+      "level": "leaf",
+      "label": "Holly-like pinnate",
+      "prompt": "pinnate leaves of spiny, holly-shaped glossy leaflets",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_small_oval",
+      "level": "leaf",
+      "label": "Small oval",
+      "prompt": "small thin oval leaves",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_opposite",
+      "level": "leaf",
+      "label": "Opposite oval, veined",
+      "prompt": "opposite oval leaves with curved arching veins",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_pinnate_rose",
+      "level": "leaf",
+      "label": "Pinnate rose",
+      "prompt": "pinnate leaves of five to seven toothed leaflets",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_lobed_small",
+      "level": "leaf",
+      "label": "Small lobed",
+      "prompt": "small shallowly lobed toothed leaves",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     },
+     {
+      "id": "bush_lf_giant_palmate",
+      "level": "leaf",
+      "label": "Giant palmate",
+      "prompt": "huge maple-shaped leaves with prickly veins",
+      "allowCustom": true,
+      "next": [
+       "bush_rp_berries_packed",
+       "bush_rp_berries_sparse",
+       "bush_rp_blue_clusters",
+       "bush_rp_single_berries",
+       "bush_rp_white_berries",
+       "bush_rp_hips",
+       "bush_rp_flowers_white",
+       "bush_rp_flowers_pink",
+       "bush_rp_plumes",
+       "bush_rp_red_spike",
+       "bush_rp_none"
+      ]
+     }
+    ],
+    "reproductive": [
+     {
+      "id": "bush_rp_berries_packed",
+      "level": "reproductive",
+      "label": "Berries, packed",
+      "prompt": "packed clusters of aggregate berries",
+      "allowCustom": true,
+      "next": [
+       "himalayan_blackberry"
+      ]
+     },
+     {
+      "id": "bush_rp_berries_sparse",
+      "level": "reproductive",
+      "label": "Berries, scattered",
+      "prompt": "scattered single aggregate berries",
+      "allowCustom": true,
+      "next": [
+       "trailing_blackberry",
+       "salmonberry",
+       "thimbleberry"
+      ]
+     },
+     {
+      "id": "bush_rp_blue_clusters",
+      "level": "reproductive",
+      "label": "Blue berry clusters",
+      "prompt": "dense bunches of dusty powder-blue berries",
+      "allowCustom": true,
+      "next": [
+       "tall_oregon_grape",
+       "dull_oregon_grape"
+      ]
+     },
+     {
+      "id": "bush_rp_single_berries",
+      "level": "reproductive",
+      "label": "Single round berries",
+      "prompt": "single round berries dangling below the foliage",
+      "allowCustom": true,
+      "next": [
+       "red_huckleberry",
+       "black_huckleberry",
+       "saskatoon"
+      ]
+     },
+     {
+      "id": "bush_rp_white_berries",
+      "level": "reproductive",
+      "label": "White berries",
+      "prompt": "clusters of waxy white berries",
+      "allowCustom": true,
+      "next": [
+       "snowberry",
+       "red_osier_dogwood"
+      ]
+     },
+     {
+      "id": "bush_rp_hips",
+      "level": "reproductive",
+      "label": "Rose hips",
+      "prompt": "glossy red hips",
+      "allowCustom": true,
+      "next": [
+       "nootka_rose"
+      ]
+     },
+     {
+      "id": "bush_rp_flowers_white",
+      "level": "reproductive",
+      "label": "White flowers",
+      "prompt": "white blossoms",
+      "allowCustom": true,
+      "next": [
+       "@skipToState"
+      ]
+     },
+     {
+      "id": "bush_rp_flowers_pink",
+      "level": "reproductive",
+      "label": "Pink/magenta flowers",
+      "prompt": "pink to magenta blossoms",
+      "allowCustom": true,
+      "next": [
+       "@skipToState"
+      ]
+     },
+     {
+      "id": "bush_rp_plumes",
+      "level": "reproductive",
+      "label": "Creamy plumes",
+      "prompt": "drooping plumes of tiny creamy flowers",
+      "allowCustom": true,
+      "next": [
+       "ocean_spray"
+      ]
+     },
+     {
+      "id": "bush_rp_red_spike",
+      "level": "reproductive",
+      "label": "Red berry spike",
+      "prompt": "a conical cluster of vermilion berries",
+      "allowCustom": true,
+      "next": [
+       "devils_club"
+      ]
+     },
+     {
+      "id": "bush_rp_none",
+      "level": "reproductive",
+      "label": "Foliage only",
+      "prompt": "foliage alone",
+      "allowCustom": true,
+      "next": [
+       "vine_maple"
+      ]
+     }
+    ],
+    "species": [
+     {
+      "id": "himalayan_blackberry",
+      "level": "species",
+      "label": "Himalayan blackberry",
+      "prompt": "Himalayan blackberry, Rubus armeniacus",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 3.5,
+        "heightM": 2.5,
+        "density": 2.4,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "low_bush",
+       "shapeGuideParams": {
+        "count": 43,
+        "height": 0.505,
+        "width": 0.745,
+        "curl": 0,
+        "lean": 0,
+        "density": 140,
+        "randomness": 0.455,
+        "seed": 1,
+        "margin": 0.08,
+        "anchor": "bottom"
+       },
+       "framing": "canes"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_cane",
+       "sizeDensity": "bush_sz_vlarge",
+       "structure": "bush_st_thorny",
+       "leaf": "bush_lf_compound_oval",
+       "reproductive": "bush_rp_berries_packed"
+      },
+      "aliases": [
+       "blackberry",
+       "rubus armeniacus",
+       "bramble"
+      ]
+     },
+     {
+      "id": "trailing_blackberry",
+      "level": "species",
+      "label": "Trailing blackberry",
+      "prompt": "trailing blackberry, Rubus ursinus",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.2,
+        "heightM": 0.6,
+        "density": 2.7,
+        "category": "low_bush"
+       },
+       "shapeGuide": "arching_canes",
+       "framing": "canes"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_trailing_cane",
+       "sizeDensity": "bush_sz_med",
+       "structure": "bush_st_bristly",
+       "leaf": "bush_lf_trifoliate",
+       "reproductive": "bush_rp_berries_sparse"
+      },
+      "aliases": [
+       "dewberry",
+       "rubus ursinus"
+      ]
+     },
+     {
+      "id": "salmonberry",
+      "level": "species",
+      "label": "Salmonberry",
+      "prompt": "salmonberry, Rubus spectabilis",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "arching_canes",
+       "framing": "canes"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_arching",
+       "sizeDensity": "bush_sz_large",
+       "structure": "bush_st_bristly",
+       "leaf": "bush_lf_trifoliate",
+       "reproductive": "bush_rp_berries_sparse"
+      },
+      "aliases": [
+       "rubus spectabilis"
+      ]
+     },
+     {
+      "id": "thimbleberry",
+      "level": "species",
+      "label": "Thimbleberry",
+      "prompt": "thimbleberry, Rubus parviflorus",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.5,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "arching_canes",
+       "framing": "canes"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_arching",
+       "sizeDensity": "bush_sz_large",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_maple",
+       "reproductive": "bush_rp_berries_sparse"
+      },
+      "aliases": [
+       "rubus parviflorus"
+      ]
+     },
+     {
+      "id": "tall_oregon_grape",
+      "level": "species",
+      "label": "Tall Oregon grape",
+      "prompt": "tall Oregon grape, Mahonia aquifolium",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.2,
+        "heightM": 0.6,
+        "density": 2.7,
+        "category": "low_bush"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_upright",
+       "sizeDensity": "bush_sz_med",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_holly",
+       "reproductive": "bush_rp_blue_clusters"
+      },
+      "aliases": [
+       "mahonia aquifolium",
+       "berberis aquifolium"
+      ]
+     },
+     {
+      "id": "dull_oregon_grape",
+      "level": "species",
+      "label": "Dull Oregon grape",
+      "prompt": "dull Oregon grape, Mahonia nervosa",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.5,
+        "density": 2.3,
+        "category": "low_bush"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_spreading",
+       "sizeDensity": "bush_sz_small",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_holly",
+       "reproductive": "bush_rp_blue_clusters"
+      },
+      "aliases": [
+       "mahonia nervosa",
+       "cascade oregon grape"
+      ]
+     },
+     {
+      "id": "red_huckleberry",
+      "level": "species",
+      "label": "Red huckleberry",
+      "prompt": "red huckleberry, Vaccinium parvifolium",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.2,
+        "heightM": 0.6,
+        "density": 2.7,
+        "category": "low_bush"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_upright",
+       "sizeDensity": "bush_sz_med",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_small_oval",
+       "reproductive": "bush_rp_single_berries"
+      },
+      "aliases": [
+       "vaccinium parvifolium"
+      ]
+     },
+     {
+      "id": "black_huckleberry",
+      "level": "species",
+      "label": "Black huckleberry",
+      "prompt": "black huckleberry, Vaccinium membranaceum",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.5,
+        "density": 2.3,
+        "category": "low_bush"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_upright",
+       "sizeDensity": "bush_sz_small",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_small_oval",
+       "reproductive": "bush_rp_single_berries"
+      },
+      "aliases": [
+       "vaccinium membranaceum",
+       "mountain huckleberry"
+      ]
+     },
+     {
+      "id": "snowberry",
+      "level": "species",
+      "label": "Snowberry",
+      "prompt": "common snowberry, Symphoricarpos albus",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.5,
+        "density": 2.3,
+        "category": "low_bush"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_rounded",
+       "sizeDensity": "bush_sz_small",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_small_oval",
+       "reproductive": "bush_rp_white_berries"
+      },
+      "aliases": [
+       "symphoricarpos albus",
+       "waxberry"
+      ]
+     },
+     {
+      "id": "nootka_rose",
+      "level": "species",
+      "label": "Nootka rose",
+      "prompt": "Nootka rose, Rosa nutkana",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.2,
+        "heightM": 0.6,
+        "density": 2.7,
+        "category": "low_bush"
+       },
+       "shapeGuide": "arching_canes",
+       "framing": "canes"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_arching",
+       "sizeDensity": "bush_sz_med",
+       "structure": "bush_st_thorny",
+       "leaf": "bush_lf_pinnate_rose",
+       "reproductive": "bush_rp_hips"
+      },
+      "aliases": [
+       "rosa nutkana",
+       "wild rose"
+      ]
+     },
+     {
+      "id": "devils_club",
+      "level": "species",
+      "label": "Devil's club",
+      "prompt": "devil's club, Oplopanax horridus",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_upright",
+       "sizeDensity": "bush_sz_large",
+       "structure": "bush_st_spiny",
+       "leaf": "bush_lf_giant_palmate",
+       "reproductive": "bush_rp_red_spike"
+      },
+      "aliases": [
+       "oplopanax horridus"
+      ]
+     },
+     {
+      "id": "red_osier_dogwood",
+      "level": "species",
+      "label": "Red-osier dogwood",
+      "prompt": "red-osier dogwood, Cornus sericea",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_upright",
+       "sizeDensity": "bush_sz_large",
+       "structure": "bush_st_redstem",
+       "leaf": "bush_lf_opposite",
+       "reproductive": "bush_rp_white_berries"
+      },
+      "aliases": [
+       "cornus sericea",
+       "cornus stolonifera"
+      ]
+     },
+     {
+      "id": "ocean_spray",
+      "level": "species",
+      "label": "Ocean spray",
+      "prompt": "ocean spray, Holodiscus discolor",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_flowering",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_upright",
+       "sizeDensity": "bush_sz_large",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_lobed_small",
+       "reproductive": "bush_rp_plumes"
+      },
+      "aliases": [
+       "holodiscus discolor",
+       "ironwood"
+      ]
+     },
+     {
+      "id": "saskatoon",
+      "level": "species",
+      "label": "Saskatoon",
+      "prompt": "Saskatoon serviceberry, Amelanchier alnifolia",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_fully_ripe",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_upright",
+       "sizeDensity": "bush_sz_large",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_small_oval",
+       "reproductive": "bush_rp_single_berries"
+      },
+      "aliases": [
+       "amelanchier alnifolia",
+       "serviceberry"
+      ]
+     },
+     {
+      "id": "vine_maple",
+      "level": "species",
+      "label": "Vine maple (shrub)",
+      "prompt": "vine maple, Acer circinatum",
+      "allowCustom": true,
+      "next": [
+       "bush_sa_unripe",
+       "bush_sa_mostly_ripe",
+       "bush_sa_fully_ripe",
+       "bush_sa_flowering",
+       "bush_sa_budding",
+       "bush_sa_autumn"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 3.5,
+        "heightM": 2.5,
+        "density": 2.4,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "bush_sa_autumn",
+      "implies": {
+       "category": "bush",
+       "growthForm": "bush_gf_upright",
+       "sizeDensity": "bush_sz_vlarge",
+       "structure": "bush_st_smooth",
+       "leaf": "bush_lf_maple",
+       "reproductive": "bush_rp_none"
+      },
+      "aliases": [
+       "acer circinatum"
+      ]
+     }
+    ],
+    "state": [
+     {
+      "id": "bush_sa_unripe",
+      "level": "state",
+      "label": "Unripe",
+      "prompt": "hard, green and unripe",
+      "allowCustom": true,
+      "requires": {
+       "reproductive": [
+        "bush_rp_berries_packed",
+        "bush_rp_berries_sparse",
+        "bush_rp_blue_clusters",
+        "bush_rp_single_berries",
+        "bush_rp_white_berries",
+        "bush_rp_hips",
+        "bush_rp_red_spike"
+       ]
+      }
+     },
+     {
+      "id": "bush_sa_mostly_ripe",
+      "level": "state",
+      "label": "Mostly ripe",
+      "prompt": "mostly ripe, a few still pale and hard",
+      "allowCustom": true,
+      "requires": {
+       "reproductive": [
+        "bush_rp_berries_packed",
+        "bush_rp_berries_sparse",
+        "bush_rp_blue_clusters",
+        "bush_rp_single_berries",
+        "bush_rp_white_berries",
+        "bush_rp_hips",
+        "bush_rp_red_spike"
+       ]
+      }
+     },
+     {
+      "id": "bush_sa_fully_ripe",
+      "level": "state",
+      "label": "Fully ripe",
+      "prompt": "fully ripe and plump",
+      "allowCustom": true,
+      "requires": {
+       "reproductive": [
+        "bush_rp_berries_packed",
+        "bush_rp_berries_sparse",
+        "bush_rp_blue_clusters",
+        "bush_rp_single_berries",
+        "bush_rp_white_berries",
+        "bush_rp_hips",
+        "bush_rp_red_spike"
+       ]
+      }
+     },
+     {
+      "id": "bush_sa_flowering",
+      "level": "state",
+      "label": "Flowering",
+      "prompt": "in full bloom",
+      "allowCustom": true,
+      "requires": {
+       "reproductive": [
+        "bush_rp_flowers_white",
+        "bush_rp_flowers_pink",
+        "bush_rp_plumes"
+       ]
+      }
+     },
+     {
+      "id": "bush_sa_budding",
+      "level": "state",
+      "label": "Budding",
+      "prompt": "breaking bud in spring",
+      "allowCustom": true
+     },
+     {
+      "id": "bush_sa_autumn",
+      "level": "state",
+      "label": "Autumn colour",
+      "prompt": "turning autumn scarlet and gold",
+      "allowCustom": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "fern",
+   "level": "category",
+   "label": "Fern",
+   "prompt": "a spore-bearing pteridophyte",
+   "allowCustom": true,
+   "next": [
+    "fern_gf_crown",
+    "fern_gf_single",
+    "fern_gf_fan",
+    "fern_gf_epiphyte"
+   ],
+   "sets": {
+    "shapeGuide": "fern"
+   },
+   "levels": {
+    "growthForm": [
+     {
+      "id": "fern_gf_crown",
+      "level": "growthForm",
+      "label": "Crown/vase",
+      "prompt": "a vase crown rising from a central rootstock",
+      "allowCustom": true,
+      "next": [
+       "fern_sz_small",
+       "fern_sz_med",
+       "fern_sz_large",
+       "fern_sz_stand"
+      ]
+     },
+     {
+      "id": "fern_gf_single",
+      "level": "growthForm",
+      "label": "Single fronds",
+      "prompt": "scattered, spaced along creeping underground rhizomes",
+      "allowCustom": true,
+      "next": [
+       "fern_sz_small",
+       "fern_sz_med",
+       "fern_sz_large",
+       "fern_sz_stand"
+      ]
+     },
+     {
+      "id": "fern_gf_fan",
+      "level": "growthForm",
+      "label": "Whorled fan",
+      "prompt": "a flat horseshoe whorl spreading horizontally",
+      "allowCustom": true,
+      "next": [
+       "fern_sz_small",
+       "fern_sz_med",
+       "fern_sz_large",
+       "fern_sz_stand"
+      ]
+     },
+     {
+      "id": "fern_gf_epiphyte",
+      "level": "growthForm",
+      "label": "Epiphytic",
+      "prompt": "perched along mossy tree bark",
+      "allowCustom": true,
+      "next": [
+       "fern_sz_small",
+       "fern_sz_med",
+       "fern_sz_large",
+       "fern_sz_stand"
+      ]
+     }
+    ],
+    "sizeDensity": [
+     {
+      "id": "fern_sz_small",
+      "level": "sizeDensity",
+      "label": "Small",
+      "prompt": "small and compact",
+      "allowCustom": true,
+      "next": [
+       "fern_st_stout_stipe",
+       "fern_st_tall_stipe",
+       "fern_st_wiry_black",
+       "fern_st_dimorphic",
+       "fern_st_creeping"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.4,
+        "heightM": 0.3,
+        "density": 2,
+        "category": "fern"
+       }
+      }
+     },
+     {
+      "id": "fern_sz_med",
+      "level": "sizeDensity",
+      "label": "Medium",
+      "prompt": "medium-sized and full",
+      "allowCustom": true,
+      "next": [
+       "fern_st_stout_stipe",
+       "fern_st_tall_stipe",
+       "fern_st_wiry_black",
+       "fern_st_dimorphic",
+       "fern_st_creeping"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1,
+        "heightM": 0.9,
+        "density": 2.4,
+        "category": "fern"
+       }
+      }
+     },
+     {
+      "id": "fern_sz_large",
+      "level": "sizeDensity",
+      "label": "Large, lush",
+      "prompt": "large and lush",
+      "allowCustom": true,
+      "next": [
+       "fern_st_stout_stipe",
+       "fern_st_tall_stipe",
+       "fern_st_wiry_black",
+       "fern_st_dimorphic",
+       "fern_st_creeping"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.5,
+        "heightM": 1.4,
+        "density": 2.7,
+        "category": "fern"
+       }
+      }
+     },
+     {
+      "id": "fern_sz_stand",
+      "level": "sizeDensity",
+      "label": "Tall stand",
+      "prompt": "head-high and dense",
+      "allowCustom": true,
+      "next": [
+       "fern_st_stout_stipe",
+       "fern_st_tall_stipe",
+       "fern_st_wiry_black",
+       "fern_st_dimorphic",
+       "fern_st_creeping"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 2,
+        "density": 2.8,
+        "category": "fern"
+       }
+      }
+     }
+    ],
+    "structure": [
+     {
+      "id": "fern_st_stout_stipe",
+      "level": "structure",
+      "label": "Stout scaly stipe",
+      "prompt": "stout stipes with brown chaffy scales",
+      "allowCustom": true,
+      "next": [
+       "fern_lf_once_pinnate",
+       "fern_lf_tri_pinnate",
+       "fern_lf_comb",
+       "fern_lf_lacy",
+       "fern_lf_fan_pinnules",
+       "fern_lf_simple_pinnate"
+      ]
+     },
+     {
+      "id": "fern_st_tall_stipe",
+      "level": "structure",
+      "label": "Tall rigid stalk",
+      "prompt": "tall rigid grooved stalks",
+      "allowCustom": true,
+      "next": [
+       "fern_lf_once_pinnate",
+       "fern_lf_tri_pinnate",
+       "fern_lf_comb",
+       "fern_lf_lacy",
+       "fern_lf_fan_pinnules",
+       "fern_lf_simple_pinnate"
+      ]
+     },
+     {
+      "id": "fern_st_wiry_black",
+      "level": "structure",
+      "label": "Wiry black stalks",
+      "prompt": "wiry glossy black stalks",
+      "allowCustom": true,
+      "next": [
+       "fern_lf_once_pinnate",
+       "fern_lf_tri_pinnate",
+       "fern_lf_comb",
+       "fern_lf_lacy",
+       "fern_lf_fan_pinnules",
+       "fern_lf_simple_pinnate"
+      ]
+     },
+     {
+      "id": "fern_st_dimorphic",
+      "level": "structure",
+      "label": "Dimorphic",
+      "prompt": "sterile blades spreading outward, fertile ones erect at the centre",
+      "allowCustom": true,
+      "next": [
+       "fern_lf_once_pinnate",
+       "fern_lf_tri_pinnate",
+       "fern_lf_comb",
+       "fern_lf_lacy",
+       "fern_lf_fan_pinnules",
+       "fern_lf_simple_pinnate"
+      ]
+     },
+     {
+      "id": "fern_st_creeping",
+      "level": "structure",
+      "label": "Creeping rhizome",
+      "prompt": "a slender creeping rhizome",
+      "allowCustom": true,
+      "next": [
+       "fern_lf_once_pinnate",
+       "fern_lf_tri_pinnate",
+       "fern_lf_comb",
+       "fern_lf_lacy",
+       "fern_lf_fan_pinnules",
+       "fern_lf_simple_pinnate"
+      ]
+     }
+    ],
+    "leaf": [
+     {
+      "id": "fern_lf_once_pinnate",
+      "level": "leaf",
+      "label": "Once-pinnate, leathery",
+      "prompt": "once-pinnate glossy leathery evergreen fronds",
+      "allowCustom": true,
+      "next": [
+       "fern_rp_sori_round",
+       "fern_rp_sori_linear",
+       "fern_rp_none"
+      ]
+     },
+     {
+      "id": "fern_lf_tri_pinnate",
+      "level": "leaf",
+      "label": "Tri-pinnate, triangular",
+      "prompt": "coarse triangular tri-pinnate fronds",
+      "allowCustom": true,
+      "next": [
+       "fern_rp_sori_round",
+       "fern_rp_sori_linear",
+       "fern_rp_none"
+      ]
+     },
+     {
+      "id": "fern_lf_comb",
+      "level": "leaf",
+      "label": "Narrow comb-like",
+      "prompt": "narrow comb-toothed pinnate fronds",
+      "allowCustom": true,
+      "next": [
+       "fern_rp_sori_round",
+       "fern_rp_sori_linear",
+       "fern_rp_none"
+      ]
+     },
+     {
+      "id": "fern_lf_lacy",
+      "level": "leaf",
+      "label": "Lacy bi-pinnate",
+      "prompt": "delicate lacy bi-pinnate fronds tapering at both ends",
+      "allowCustom": true,
+      "next": [
+       "fern_rp_sori_round",
+       "fern_rp_sori_linear",
+       "fern_rp_none"
+      ]
+     },
+     {
+      "id": "fern_lf_fan_pinnules",
+      "level": "leaf",
+      "label": "Fan-shaped pinnules",
+      "prompt": "delicate fan-shaped pinnules",
+      "allowCustom": true,
+      "next": [
+       "fern_rp_sori_round",
+       "fern_rp_sori_linear",
+       "fern_rp_none"
+      ]
+     },
+     {
+      "id": "fern_lf_simple_pinnate",
+      "level": "leaf",
+      "label": "Simple lobed",
+      "prompt": "simple deeply lobed pinnatifid fronds",
+      "allowCustom": true,
+      "next": [
+       "fern_rp_sori_round",
+       "fern_rp_sori_linear",
+       "fern_rp_none"
+      ]
+     }
+    ],
+    "reproductive": [
+     {
+      "id": "fern_rp_sori_round",
+      "level": "reproductive",
+      "label": "Round sori",
+      "prompt": "round sori in neat rows underneath",
+      "allowCustom": true,
+      "next": [
+       "sword_fern",
+       "licorice_fern"
+      ]
+     },
+     {
+      "id": "fern_rp_sori_linear",
+      "level": "reproductive",
+      "label": "Linear sori",
+      "prompt": "linear sori beneath the segment margins",
+      "allowCustom": true,
+      "next": [
+       "bracken",
+       "deer_fern",
+       "lady_fern",
+       "maidenhair_fern"
+      ]
+     },
+     {
+      "id": "fern_rp_none",
+      "level": "reproductive",
+      "label": "Sterile",
+      "prompt": "sterile fronds",
+      "allowCustom": true,
+      "next": [
+       "@skipToState"
+      ]
+     }
+    ],
+    "species": [
+     {
+      "id": "sword_fern",
+      "level": "species",
+      "label": "Western sword fern",
+      "prompt": "western sword fern, Polystichum munitum",
+      "allowCustom": true,
+      "next": [
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "fern_sa_mature",
+       "fern_sa_autumn",
+       "fern_sa_dormant"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.5,
+        "heightM": 1.4,
+        "density": 2.7,
+        "category": "fern"
+       },
+       "shapeGuide": "fern"
+      },
+      "defaultState": "fern_sa_mature",
+      "implies": {
+       "category": "fern",
+       "growthForm": "fern_gf_crown",
+       "sizeDensity": "fern_sz_large",
+       "structure": "fern_st_stout_stipe",
+       "leaf": "fern_lf_once_pinnate",
+       "reproductive": "fern_rp_sori_round"
+      },
+      "aliases": [
+       "polystichum munitum"
+      ]
+     },
+     {
+      "id": "bracken",
+      "level": "species",
+      "label": "Bracken",
+      "prompt": "bracken fern, Pteridium aquilinum",
+      "allowCustom": true,
+      "next": [
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "fern_sa_mature",
+       "fern_sa_autumn",
+       "fern_sa_dormant"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 2,
+        "density": 2.8,
+        "category": "fern"
+       },
+       "shapeGuide": "fern"
+      },
+      "defaultState": "fern_sa_mature",
+      "implies": {
+       "category": "fern",
+       "growthForm": "fern_gf_single",
+       "sizeDensity": "fern_sz_stand",
+       "structure": "fern_st_tall_stipe",
+       "leaf": "fern_lf_tri_pinnate",
+       "reproductive": "fern_rp_sori_linear"
+      },
+      "aliases": [
+       "pteridium aquilinum",
+       "brake"
+      ]
+     },
+     {
+      "id": "deer_fern",
+      "level": "species",
+      "label": "Deer fern",
+      "prompt": "deer fern, Struthiopteris spicant",
+      "allowCustom": true,
+      "next": [
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "fern_sa_mature",
+       "fern_sa_autumn",
+       "fern_sa_dormant"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.4,
+        "heightM": 0.3,
+        "density": 2,
+        "category": "fern"
+       },
+       "shapeGuide": "fern"
+      },
+      "defaultState": "fern_sa_mature",
+      "implies": {
+       "category": "fern",
+       "growthForm": "fern_gf_crown",
+       "sizeDensity": "fern_sz_small",
+       "structure": "fern_st_dimorphic",
+       "leaf": "fern_lf_comb",
+       "reproductive": "fern_rp_sori_linear"
+      },
+      "aliases": [
+       "blechnum spicant",
+       "struthiopteris spicant"
+      ]
+     },
+     {
+      "id": "lady_fern",
+      "level": "species",
+      "label": "Lady fern",
+      "prompt": "lady fern, Athyrium filix-femina",
+      "allowCustom": true,
+      "next": [
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "fern_sa_mature",
+       "fern_sa_autumn",
+       "fern_sa_dormant"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.5,
+        "heightM": 1.4,
+        "density": 2.7,
+        "category": "fern"
+       },
+       "shapeGuide": "fern"
+      },
+      "defaultState": "fern_sa_mature",
+      "implies": {
+       "category": "fern",
+       "growthForm": "fern_gf_crown",
+       "sizeDensity": "fern_sz_large",
+       "structure": "fern_st_stout_stipe",
+       "leaf": "fern_lf_lacy",
+       "reproductive": "fern_rp_sori_linear"
+      },
+      "aliases": [
+       "athyrium"
+      ]
+     },
+     {
+      "id": "maidenhair_fern",
+      "level": "species",
+      "label": "Western maidenhair",
+      "prompt": "western maidenhair fern, Adiantum aleuticum",
+      "allowCustom": true,
+      "next": [
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "fern_sa_mature",
+       "fern_sa_autumn",
+       "fern_sa_dormant"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.4,
+        "heightM": 0.3,
+        "density": 2,
+        "category": "fern"
+       },
+       "shapeGuide": "fern"
+      },
+      "defaultState": "fern_sa_mature",
+      "implies": {
+       "category": "fern",
+       "growthForm": "fern_gf_fan",
+       "sizeDensity": "fern_sz_small",
+       "structure": "fern_st_wiry_black",
+       "leaf": "fern_lf_fan_pinnules",
+       "reproductive": "fern_rp_sori_linear"
+      },
+      "aliases": [
+       "adiantum",
+       "maidenhair"
+      ]
+     },
+     {
+      "id": "licorice_fern",
+      "level": "species",
+      "label": "Licorice fern",
+      "prompt": "licorice fern, Polypodium glycyrrhiza",
+      "allowCustom": true,
+      "next": [
+       "fern_sa_fiddlehead",
+       "fern_sa_fresh",
+       "fern_sa_mature",
+       "fern_sa_autumn",
+       "fern_sa_dormant"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.4,
+        "heightM": 0.3,
+        "density": 2,
+        "category": "fern"
+       },
+       "shapeGuide": "fern"
+      },
+      "defaultState": "fern_sa_mature",
+      "implies": {
+       "category": "fern",
+       "growthForm": "fern_gf_epiphyte",
+       "sizeDensity": "fern_sz_small",
+       "structure": "fern_st_creeping",
+       "leaf": "fern_lf_simple_pinnate",
+       "reproductive": "fern_rp_sori_round"
+      },
+      "aliases": [
+       "polypodium glycyrrhiza"
+      ]
+     }
+    ],
+    "state": [
+     {
+      "id": "fern_sa_fiddlehead",
+      "level": "state",
+      "label": "Fiddleheads",
+      "prompt": "tightly coiled fiddleheads unfurling",
+      "allowCustom": true
+     },
+     {
+      "id": "fern_sa_fresh",
+      "level": "state",
+      "label": "Fresh green",
+      "prompt": "fresh bright green",
+      "allowCustom": true
+     },
+     {
+      "id": "fern_sa_mature",
+      "level": "state",
+      "label": "Mature",
+      "prompt": "mature deep green",
+      "allowCustom": true
+     },
+     {
+      "id": "fern_sa_autumn",
+      "level": "state",
+      "label": "Autumn brown",
+      "prompt": "turning russet and tawny gold",
+      "allowCustom": true
+     },
+     {
+      "id": "fern_sa_dormant",
+      "level": "state",
+      "label": "Summer dormant",
+      "prompt": "curled and dry, summer-dormant",
+      "allowCustom": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "grass",
+   "level": "category",
+   "label": "Grass/sedge",
+   "prompt": "a graminoid perennial",
+   "allowCustom": true,
+   "next": [
+    "grass_gf_tuft",
+    "grass_gf_sod",
+    "grass_gf_emergent",
+    "grass_gf_jointed"
+   ],
+   "sets": {
+    "shapeGuide": "upright_stalk"
+   },
+   "levels": {
+    "growthForm": [
+     {
+      "id": "grass_gf_tuft",
+      "level": "growthForm",
+      "label": "Tufted bunch",
+      "prompt": "a dense bunch-forming clump",
+      "allowCustom": true,
+      "next": [
+       "grass_sz_low",
+       "grass_sz_med",
+       "grass_sz_tall",
+       "grass_sz_vtall"
+      ],
+      "sets": {
+       "shapeGuide": "tall_tuft"
+      }
+     },
+     {
+      "id": "grass_gf_sod",
+      "level": "growthForm",
+      "label": "Rhizomatous sod",
+      "prompt": "loose rhizomatous colony of upright shoots",
+      "allowCustom": true,
+      "next": [
+       "grass_sz_low",
+       "grass_sz_med",
+       "grass_sz_tall",
+       "grass_sz_vtall"
+      ],
+      "sets": {
+       "shapeGuide": "tall_tuft"
+      }
+     },
+     {
+      "id": "grass_gf_emergent",
+      "level": "growthForm",
+      "label": "Emergent wetland",
+      "prompt": "an emergent stand rising from shallow water",
+      "allowCustom": true,
+      "next": [
+       "grass_sz_low",
+       "grass_sz_med",
+       "grass_sz_tall",
+       "grass_sz_vtall"
+      ],
+      "sets": {
+       "shapeGuide": "tall_tuft"
+      }
+     },
+     {
+      "id": "grass_gf_jointed",
+      "level": "growthForm",
+      "label": "Jointed stems",
+      "prompt": "a colony of upright hollow segmented shoots",
+      "allowCustom": true,
+      "next": [
+       "grass_sz_low",
+       "grass_sz_med",
+       "grass_sz_tall",
+       "grass_sz_vtall"
+      ],
+      "sets": {
+       "shapeGuide": "short_tuft"
+      }
+     }
+    ],
+    "sizeDensity": [
+     {
+      "id": "grass_sz_low",
+      "level": "sizeDensity",
+      "label": "Low",
+      "prompt": "ankle-high and open",
+      "allowCustom": true,
+      "next": [
+       "grass_st_fine_culms",
+       "grass_st_triangular",
+       "grass_st_stout_round",
+       "grass_st_whorled"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.55,
+        "heightM": 0.4,
+        "density": 7.2,
+        "category": "grass"
+       }
+      }
+     },
+     {
+      "id": "grass_sz_med",
+      "level": "sizeDensity",
+      "label": "Knee-high",
+      "prompt": "knee-high and full",
+      "allowCustom": true,
+      "next": [
+       "grass_st_fine_culms",
+       "grass_st_triangular",
+       "grass_st_stout_round",
+       "grass_st_whorled"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.8,
+        "heightM": 0.7,
+        "density": 7.9,
+        "category": "grass"
+       }
+      }
+     },
+     {
+      "id": "grass_sz_tall",
+      "level": "sizeDensity",
+      "label": "Tall",
+      "prompt": "tall and full",
+      "allowCustom": true,
+      "next": [
+       "grass_st_fine_culms",
+       "grass_st_triangular",
+       "grass_st_stout_round",
+       "grass_st_whorled"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.85,
+        "heightM": 0.8,
+        "density": 8.6,
+        "category": "grass"
+       }
+      }
+     },
+     {
+      "id": "grass_sz_vtall",
+      "level": "sizeDensity",
+      "label": "Very tall, dense",
+      "prompt": "very tall and dense",
+      "allowCustom": true,
+      "next": [
+       "grass_st_fine_culms",
+       "grass_st_triangular",
+       "grass_st_stout_round",
+       "grass_st_whorled"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.2,
+        "heightM": 2.2,
+        "density": 9.3,
+        "category": "grass"
+       }
+      }
+     }
+    ],
+    "structure": [
+     {
+      "id": "grass_st_fine_culms",
+      "level": "structure",
+      "label": "Fine culms",
+      "prompt": "fine slender culms",
+      "allowCustom": true,
+      "next": [
+       "grass_lf_fine",
+       "grass_lf_flat",
+       "grass_lf_scale"
+      ]
+     },
+     {
+      "id": "grass_st_triangular",
+      "level": "structure",
+      "label": "Triangular stems",
+      "prompt": "sharp three-angled stems",
+      "allowCustom": true,
+      "next": [
+       "grass_lf_fine",
+       "grass_lf_flat",
+       "grass_lf_scale"
+      ]
+     },
+     {
+      "id": "grass_st_stout_round",
+      "level": "structure",
+      "label": "Stout round",
+      "prompt": "stout round pithy stems",
+      "allowCustom": true,
+      "next": [
+       "grass_lf_fine",
+       "grass_lf_flat",
+       "grass_lf_scale"
+      ]
+     },
+     {
+      "id": "grass_st_whorled",
+      "level": "structure",
+      "label": "Whorled branches",
+      "prompt": "whorls of slender green branches ringing every joint",
+      "allowCustom": true,
+      "next": [
+       "grass_lf_fine",
+       "grass_lf_flat",
+       "grass_lf_scale"
+      ]
+     }
+    ],
+    "leaf": [
+     {
+      "id": "grass_lf_fine",
+      "level": "leaf",
+      "label": "Fine narrow blades",
+      "prompt": "narrow arching blades",
+      "allowCustom": true,
+      "next": [
+       "grass_rp_panicle",
+       "grass_rp_spikelets",
+       "grass_rp_catkin",
+       "grass_rp_strobilus",
+       "grass_rp_none"
+      ]
+     },
+     {
+      "id": "grass_lf_flat",
+      "level": "leaf",
+      "label": "Flat strap leaves",
+      "prompt": "broad flat strap leaves",
+      "allowCustom": true,
+      "next": [
+       "grass_rp_panicle",
+       "grass_rp_spikelets",
+       "grass_rp_catkin",
+       "grass_rp_strobilus",
+       "grass_rp_none"
+      ]
+     },
+     {
+      "id": "grass_lf_scale",
+      "level": "leaf",
+      "label": "Scale leaves",
+      "prompt": "tiny dark-toothed scale sheaths",
+      "allowCustom": true,
+      "next": [
+       "grass_rp_panicle",
+       "grass_rp_spikelets",
+       "grass_rp_catkin",
+       "grass_rp_strobilus",
+       "grass_rp_none"
+      ]
+     }
+    ],
+    "reproductive": [
+     {
+      "id": "grass_rp_panicle",
+      "level": "reproductive",
+      "label": "Airy panicle",
+      "prompt": "airy open silvery panicles",
+      "allowCustom": true,
+      "next": [
+       "tufted_hairgrass"
+      ]
+     },
+     {
+      "id": "grass_rp_spikelets",
+      "level": "reproductive",
+      "label": "Dark spikes",
+      "prompt": "dark brown-black spikes",
+      "allowCustom": true,
+      "next": [
+       "slough_sedge"
+      ]
+     },
+     {
+      "id": "grass_rp_catkin",
+      "level": "reproductive",
+      "label": "Brown cattail",
+      "prompt": "velvety brown cylindrical spikes",
+      "allowCustom": true,
+      "next": [
+       "cattail"
+      ]
+     },
+     {
+      "id": "grass_rp_strobilus",
+      "level": "reproductive",
+      "label": "Cone-like strobilus",
+      "prompt": "pale spore cones capping the fertile stems",
+      "allowCustom": true,
+      "next": [
+       "horsetail"
+      ]
+     },
+     {
+      "id": "grass_rp_none",
+      "level": "reproductive",
+      "label": "Leaves only",
+      "prompt": "leafy and flowerless",
+      "allowCustom": true,
+      "next": [
+       "pinegrass"
+      ]
+     }
+    ],
+    "species": [
+     {
+      "id": "pinegrass",
+      "level": "species",
+      "label": "Pinegrass",
+      "prompt": "pinegrass, Calamagrostis rubescens",
+      "allowCustom": true,
+      "next": [
+       "grass_sa_green",
+       "grass_sa_heading",
+       "grass_sa_cured",
+       "grass_sa_seedfluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.8,
+        "heightM": 0.7,
+        "density": 7.9,
+        "category": "grass"
+       },
+       "shapeGuide": "tall_tuft"
+      },
+      "defaultState": "grass_sa_green",
+      "implies": {
+       "category": "grass",
+       "growthForm": "grass_gf_sod",
+       "sizeDensity": "grass_sz_med",
+       "structure": "grass_st_fine_culms",
+       "leaf": "grass_lf_fine",
+       "reproductive": "grass_rp_none"
+      },
+      "aliases": [
+       "calamagrostis rubescens"
+      ]
+     },
+     {
+      "id": "tufted_hairgrass",
+      "level": "species",
+      "label": "Tufted hairgrass",
+      "prompt": "tufted hairgrass, Deschampsia cespitosa",
+      "allowCustom": true,
+      "next": [
+       "grass_sa_green",
+       "grass_sa_heading",
+       "grass_sa_cured",
+       "grass_sa_seedfluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.8,
+        "heightM": 0.7,
+        "density": 7.9,
+        "category": "grass"
+       },
+       "shapeGuide": "tall_tuft"
+      },
+      "defaultState": "grass_sa_heading",
+      "implies": {
+       "category": "grass",
+       "growthForm": "grass_gf_tuft",
+       "sizeDensity": "grass_sz_med",
+       "structure": "grass_st_fine_culms",
+       "leaf": "grass_lf_fine",
+       "reproductive": "grass_rp_panicle"
+      },
+      "aliases": [
+       "deschampsia cespitosa"
+      ]
+     },
+     {
+      "id": "slough_sedge",
+      "level": "species",
+      "label": "Slough sedge",
+      "prompt": "slough sedge, Carex obnupta",
+      "allowCustom": true,
+      "next": [
+       "grass_sa_green",
+       "grass_sa_heading",
+       "grass_sa_cured",
+       "grass_sa_seedfluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.85,
+        "heightM": 0.8,
+        "density": 8.6,
+        "category": "grass"
+       },
+       "shapeGuide": "tall_tuft"
+      },
+      "defaultState": "grass_sa_heading",
+      "implies": {
+       "category": "grass",
+       "growthForm": "grass_gf_sod",
+       "sizeDensity": "grass_sz_tall",
+       "structure": "grass_st_triangular",
+       "leaf": "grass_lf_flat",
+       "reproductive": "grass_rp_spikelets"
+      },
+      "aliases": [
+       "carex obnupta",
+       "sedge"
+      ]
+     },
+     {
+      "id": "cattail",
+      "level": "species",
+      "label": "Common cattail",
+      "prompt": "common cattail, Typha latifolia",
+      "allowCustom": true,
+      "next": [
+       "grass_sa_green",
+       "grass_sa_heading",
+       "grass_sa_cured",
+       "grass_sa_seedfluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.2,
+        "heightM": 2.2,
+        "density": 9.3,
+        "category": "grass"
+       },
+       "shapeGuide": "tall_tuft"
+      },
+      "defaultState": "grass_sa_heading",
+      "implies": {
+       "category": "grass",
+       "growthForm": "grass_gf_emergent",
+       "sizeDensity": "grass_sz_vtall",
+       "structure": "grass_st_stout_round",
+       "leaf": "grass_lf_flat",
+       "reproductive": "grass_rp_catkin"
+      },
+      "aliases": [
+       "typha latifolia",
+       "bulrush"
+      ]
+     },
+     {
+      "id": "horsetail",
+      "level": "species",
+      "label": "Common horsetail",
+      "prompt": "common horsetail, Equisetum arvense",
+      "allowCustom": true,
+      "next": [
+       "grass_sa_green",
+       "grass_sa_heading",
+       "grass_sa_cured",
+       "grass_sa_seedfluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.55,
+        "heightM": 0.4,
+        "density": 7.2,
+        "category": "grass"
+       },
+       "shapeGuide": "short_tuft"
+      },
+      "defaultState": "grass_sa_green",
+      "implies": {
+       "category": "grass",
+       "growthForm": "grass_gf_jointed",
+       "sizeDensity": "grass_sz_low",
+       "structure": "grass_st_whorled",
+       "leaf": "grass_lf_scale",
+       "reproductive": "grass_rp_strobilus"
+      },
+      "aliases": [
+       "equisetum",
+       "scouring rush"
+      ]
+     }
+    ],
+    "state": [
+     {
+      "id": "grass_sa_green",
+      "level": "state",
+      "label": "Lush green",
+      "prompt": "lush and vigorous",
+      "allowCustom": true
+     },
+     {
+      "id": "grass_sa_heading",
+      "level": "state",
+      "label": "Heading out",
+      "prompt": "flowering heads just emerging",
+      "allowCustom": true,
+      "requires": {
+       "reproductive": [
+        "grass_rp_panicle",
+        "grass_rp_spikelets",
+        "grass_rp_catkin"
+       ]
+      }
+     },
+     {
+      "id": "grass_sa_cured",
+      "level": "state",
+      "label": "Summer cured",
+      "prompt": "dry straw-gold cured",
+      "allowCustom": true
+     },
+     {
+      "id": "grass_sa_seedfluff",
+      "level": "state",
+      "label": "Seed fluff",
+      "prompt": "bursting into cottony fluff",
+      "allowCustom": true,
+      "requires": {
+       "reproductive": [
+        "grass_rp_panicle",
+        "grass_rp_catkin"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "forb",
+   "level": "category",
+   "label": "Wildflower/forb",
+   "prompt": "a herbaceous wildflower",
+   "allowCustom": true,
+   "next": [
+    "forb_gf_spike",
+    "forb_gf_rosette",
+    "forb_gf_clump"
+   ],
+   "sets": {
+    "shapeGuide": "upright_stalk"
+   },
+   "levels": {
+    "growthForm": [
+     {
+      "id": "forb_gf_spike",
+      "level": "growthForm",
+      "label": "Upright spike",
+      "prompt": "a tall slender spire",
+      "allowCustom": true,
+      "next": [
+       "forb_sz_small",
+       "forb_sz_med",
+       "forb_sz_tall",
+       "forb_sz_tall_herb"
+      ],
+      "sets": {
+       "shapeGuide": "upright_stalk"
+      }
+     },
+     {
+      "id": "forb_gf_rosette",
+      "level": "growthForm",
+      "label": "Basal rosette",
+      "prompt": "a large basal rosette",
+      "allowCustom": true,
+      "next": [
+       "forb_sz_small",
+       "forb_sz_med",
+       "forb_sz_tall",
+       "forb_sz_tall_herb"
+      ],
+      "sets": {
+       "shapeGuide": "low_bush"
+      }
+     },
+     {
+      "id": "forb_gf_clump",
+      "level": "growthForm",
+      "label": "Leafy clump",
+      "prompt": "a bushy rounded clump",
+      "allowCustom": true,
+      "next": [
+       "forb_sz_small",
+       "forb_sz_med",
+       "forb_sz_tall",
+       "forb_sz_tall_herb"
+      ],
+      "sets": {
+       "shapeGuide": "low_bush"
+      }
+     }
+    ],
+    "sizeDensity": [
+     {
+      "id": "forb_sz_small",
+      "level": "sizeDensity",
+      "label": "Small",
+      "prompt": "small",
+      "allowCustom": true,
+      "next": [
+       "forb_st_single",
+       "forb_st_reddish",
+       "forb_st_stemless"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.3,
+        "heightM": 0.4,
+        "density": 6.5,
+        "category": "grass"
+       }
+      }
+     },
+     {
+      "id": "forb_sz_med",
+      "level": "sizeDensity",
+      "label": "Medium",
+      "prompt": "medium-sized",
+      "allowCustom": true,
+      "next": [
+       "forb_st_single",
+       "forb_st_reddish",
+       "forb_st_stemless"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.9,
+        "density": 7.2,
+        "category": "grass"
+       }
+      }
+     },
+     {
+      "id": "forb_sz_tall",
+      "level": "sizeDensity",
+      "label": "Tall stand",
+      "prompt": "head-high and dense",
+      "allowCustom": true,
+      "next": [
+       "forb_st_single",
+       "forb_st_reddish",
+       "forb_st_stemless"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       }
+      }
+     },
+     {
+      "id": "forb_sz_tall_herb",
+      "level": "sizeDensity",
+      "label": "Tall herbaceous",
+      "prompt": "chest-high, loosely massed",
+      "allowCustom": true,
+      "next": [
+       "forb_st_single",
+       "forb_st_reddish",
+       "forb_st_stemless"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 1.5,
+        "density": 6.5,
+        "category": "grass"
+       }
+      }
+     }
+    ],
+    "structure": [
+     {
+      "id": "forb_st_single",
+      "level": "structure",
+      "label": "Single stem",
+      "prompt": "single unbranched stem",
+      "allowCustom": true,
+      "next": [
+       "forb_lf_lance",
+       "forb_lf_palmate",
+       "forb_lf_giant_paddle",
+       "forb_lf_downy"
+      ]
+     },
+     {
+      "id": "forb_st_reddish",
+      "level": "structure",
+      "label": "Reddish stems",
+      "prompt": "reddish stems",
+      "allowCustom": true,
+      "next": [
+       "forb_lf_lance",
+       "forb_lf_palmate",
+       "forb_lf_giant_paddle",
+       "forb_lf_downy"
+      ]
+     },
+     {
+      "id": "forb_st_stemless",
+      "level": "structure",
+      "label": "Stemless",
+      "prompt": "stemless, rising straight from wet ground",
+      "allowCustom": true,
+      "next": [
+       "forb_lf_lance",
+       "forb_lf_palmate",
+       "forb_lf_giant_paddle",
+       "forb_lf_downy"
+      ]
+     }
+    ],
+    "leaf": [
+     {
+      "id": "forb_lf_lance",
+      "level": "leaf",
+      "label": "Lance-shaped",
+      "prompt": "alternate narrow lance-shaped leaves",
+      "allowCustom": true,
+      "next": [
+       "forb_rp_raceme_magenta",
+       "forb_rp_raceme_blue",
+       "forb_rp_bells",
+       "forb_rp_spathe"
+      ]
+     },
+     {
+      "id": "forb_lf_palmate",
+      "level": "leaf",
+      "label": "Palmate",
+      "prompt": "palmately compound leaves of radiating leaflets",
+      "allowCustom": true,
+      "next": [
+       "forb_rp_raceme_magenta",
+       "forb_rp_raceme_blue",
+       "forb_rp_bells",
+       "forb_rp_spathe"
+      ]
+     },
+     {
+      "id": "forb_lf_giant_paddle",
+      "level": "leaf",
+      "label": "Giant paddle",
+      "prompt": "huge glossy paddle-shaped leaves",
+      "allowCustom": true,
+      "next": [
+       "forb_rp_raceme_magenta",
+       "forb_rp_raceme_blue",
+       "forb_rp_bells",
+       "forb_rp_spathe"
+      ]
+     },
+     {
+      "id": "forb_lf_downy",
+      "level": "leaf",
+      "label": "Downy oval",
+      "prompt": "soft downy oval leaves",
+      "allowCustom": true,
+      "next": [
+       "forb_rp_raceme_magenta",
+       "forb_rp_raceme_blue",
+       "forb_rp_bells",
+       "forb_rp_spathe"
+      ]
+     }
+    ],
+    "reproductive": [
+     {
+      "id": "forb_rp_raceme_magenta",
+      "level": "reproductive",
+      "label": "Magenta raceme",
+      "prompt": "fully open vivid rose-purple four-petalled flowers crowding a long raceme",
+      "allowCustom": true,
+      "next": [
+       "fireweed"
+      ],
+      "promptOverrides": {
+       "growthForm": "a tall slender spire of hot pink-magenta blossoms"
+      }
+     },
+     {
+      "id": "forb_rp_raceme_blue",
+      "level": "reproductive",
+      "label": "Blue-purple raceme",
+      "prompt": "dense racemes of blue-purple pea flowers",
+      "allowCustom": true,
+      "next": [
+       "lupine"
+      ]
+     },
+     {
+      "id": "forb_rp_bells",
+      "level": "reproductive",
+      "label": "Tubular bells",
+      "prompt": "rows of nodding purple-pink tubular flowers, speckled inside",
+      "allowCustom": true,
+      "next": [
+       "foxglove"
+      ]
+     },
+     {
+      "id": "forb_rp_spathe",
+      "level": "reproductive",
+      "label": "Yellow spathe",
+      "prompt": "bright yellow hooded spathe around a club-like spadix",
+      "allowCustom": true,
+      "next": [
+       "skunk_cabbage"
+      ]
+     }
+    ],
+    "species": [
+     {
+      "id": "fireweed",
+      "level": "species",
+      "label": "Fireweed",
+      "prompt": "fireweed, Chamaenerion angustifolium",
+      "allowCustom": true,
+      "next": [
+       "forb_sa_bud",
+       "forb_sa_bloom",
+       "forb_sa_seed",
+       "forb_sa_fluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 1.5,
+        "density": 6.5,
+        "category": "grass"
+       },
+       "shapeGuide": "upright_stalk"
+      },
+      "defaultState": "forb_sa_bloom",
+      "implies": {
+       "category": "forb",
+       "growthForm": "forb_gf_spike",
+       "sizeDensity": "forb_sz_tall_herb",
+       "structure": "forb_st_reddish",
+       "leaf": "forb_lf_lance",
+       "reproductive": "forb_rp_raceme_magenta"
+      },
+      "aliases": [
+       "chamaenerion",
+       "epilobium angustifolium"
+      ]
+     },
+     {
+      "id": "skunk_cabbage",
+      "level": "species",
+      "label": "Western skunk cabbage",
+      "prompt": "western skunk cabbage, Lysichiton americanus",
+      "allowCustom": true,
+      "next": [
+       "forb_sa_bud",
+       "forb_sa_bloom",
+       "forb_sa_seed",
+       "forb_sa_fluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.9,
+        "density": 7.2,
+        "category": "grass"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "forb_sa_bloom",
+      "implies": {
+       "category": "forb",
+       "growthForm": "forb_gf_rosette",
+       "sizeDensity": "forb_sz_med",
+       "structure": "forb_st_stemless",
+       "leaf": "forb_lf_giant_paddle",
+       "reproductive": "forb_rp_spathe"
+      },
+      "aliases": [
+       "lysichiton americanus",
+       "swamp lantern"
+      ]
+     },
+     {
+      "id": "lupine",
+      "level": "species",
+      "label": "Large-leaved lupine",
+      "prompt": "large-leaved lupine, Lupinus polyphyllus",
+      "allowCustom": true,
+      "next": [
+       "forb_sa_bud",
+       "forb_sa_bloom",
+       "forb_sa_seed",
+       "forb_sa_fluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.9,
+        "density": 7.2,
+        "category": "grass"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "forb_sa_bloom",
+      "implies": {
+       "category": "forb",
+       "growthForm": "forb_gf_clump",
+       "sizeDensity": "forb_sz_med",
+       "structure": "forb_st_single",
+       "leaf": "forb_lf_palmate",
+       "reproductive": "forb_rp_raceme_blue"
+      },
+      "aliases": [
+       "lupinus"
+      ]
+     },
+     {
+      "id": "foxglove",
+      "level": "species",
+      "label": "Foxglove",
+      "prompt": "common foxglove, Digitalis purpurea",
+      "allowCustom": true,
+      "next": [
+       "forb_sa_bud",
+       "forb_sa_bloom",
+       "forb_sa_seed",
+       "forb_sa_fluff"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1,
+        "heightM": 1.8,
+        "density": 2.2,
+        "category": "tall_shrub"
+       },
+       "shapeGuide": "upright_stalk"
+      },
+      "defaultState": "forb_sa_bloom",
+      "implies": {
+       "category": "forb",
+       "growthForm": "forb_gf_spike",
+       "sizeDensity": "forb_sz_tall",
+       "structure": "forb_st_single",
+       "leaf": "forb_lf_downy",
+       "reproductive": "forb_rp_bells"
+      },
+      "aliases": [
+       "digitalis purpurea"
+      ]
+     }
+    ],
+    "state": [
+     {
+      "id": "forb_sa_bud",
+      "level": "state",
+      "label": "Budding",
+      "prompt": "in bud",
+      "allowCustom": true
+     },
+     {
+      "id": "forb_sa_bloom",
+      "level": "state",
+      "label": "Full bloom",
+      "prompt": "in full bloom",
+      "allowCustom": true
+     },
+     {
+      "id": "forb_sa_seed",
+      "level": "state",
+      "label": "Gone to seed",
+      "prompt": "gone to seed with pods",
+      "allowCustom": true
+     },
+     {
+      "id": "forb_sa_fluff",
+      "level": "state",
+      "label": "Seed fluff",
+      "prompt": "split pods releasing silky white fluff",
+      "allowCustom": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "leaf",
+   "level": "category",
+   "label": "Leaf card (deciduous)",
+   "prompt": "a broadleaf tree",
+   "allowCustom": true,
+   "next": [
+    "leaf_gf_cluster",
+    "leaf_gf_spray",
+    "leaf_gf_single"
+   ],
+   "sets": {
+    "shapeGuide": "flat_spray"
+   },
+   "levels": {
+    "growthForm": [
+     {
+      "id": "leaf_gf_cluster",
+      "level": "growthForm",
+      "label": "Twig cluster",
+      "prompt": "a loose terminal rosette",
+      "allowCustom": true,
+      "next": [
+       "leaf_sz_sparse",
+       "leaf_sz_full",
+       "leaf_sz_dense"
+      ]
+     },
+     {
+      "id": "leaf_gf_spray",
+      "level": "growthForm",
+      "label": "Branch spray",
+      "prompt": "a flat spray of branchlets",
+      "allowCustom": true,
+      "next": [
+       "leaf_sz_sparse",
+       "leaf_sz_full",
+       "leaf_sz_dense"
+      ]
+     },
+     {
+      "id": "leaf_gf_single",
+      "level": "growthForm",
+      "label": "Single leaves",
+      "prompt": "scattered and widely spaced",
+      "allowCustom": true,
+      "next": [
+       "leaf_sz_sparse",
+       "leaf_sz_full",
+       "leaf_sz_dense"
+      ]
+     },
+     {
+      "id": "leaf_gf_strand",
+      "level": "growthForm",
+      "label": "Hanging strand",
+      "prompt": "one long slender pendulous branchlet hanging straight down with many leaves along it",
+      "allowCustom": true,
+      "next": [
+       "leaf_sz_sparse",
+       "leaf_sz_full",
+       "leaf_sz_dense"
+      ]
+     }
+    ],
+    "sizeDensity": [
+     {
+      "id": "leaf_sz_sparse",
+      "level": "sizeDensity",
+      "label": "Sparse",
+      "prompt": "sparse arrangement",
+      "allowCustom": true,
+      "next": [
+       "leaf_st_smooth_twig",
+       "leaf_st_red_peeling",
+       "leaf_st_flat_petiole",
+       "leaf_st_white_twig"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.5,
+        "heightM": 0.5,
+        "density": 2.8,
+        "category": "leaf_card"
+       }
+      }
+     },
+     {
+      "id": "leaf_sz_full",
+      "level": "sizeDensity",
+      "label": "Full",
+      "prompt": "full arrangement",
+      "allowCustom": true,
+      "next": [
+       "leaf_st_smooth_twig",
+       "leaf_st_red_peeling",
+       "leaf_st_flat_petiole",
+       "leaf_st_white_twig"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.1,
+        "heightM": 0.8,
+        "density": 3.4,
+        "category": "leaf_card"
+       }
+      }
+     },
+     {
+      "id": "leaf_sz_dense",
+      "level": "sizeDensity",
+      "label": "Dense",
+      "prompt": "densely overlapping",
+      "allowCustom": true,
+      "next": [
+       "leaf_st_smooth_twig",
+       "leaf_st_red_peeling",
+       "leaf_st_flat_petiole",
+       "leaf_st_white_twig"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1,
+        "heightM": 1,
+        "density": 3.8,
+        "category": "leaf_card"
+       }
+      }
+     }
+    ],
+    "structure": [
+     {
+      "id": "leaf_st_smooth_twig",
+      "level": "structure",
+      "label": "Smooth twig",
+      "prompt": "smooth grey-brown twig",
+      "allowCustom": true,
+      "next": [
+       "leaf_lf_palmate_huge",
+       "leaf_lf_oval_toothed",
+       "leaf_lf_triangular",
+       "leaf_lf_doubletoothed",
+       "leaf_lf_round_toothed",
+       "leaf_lf_leathery_oval",
+       "leaf_lf_linear_lance"
+      ]
+     },
+     {
+      "id": "leaf_st_red_peeling",
+      "level": "structure",
+      "label": "Peeling red bark",
+      "prompt": "twig with peeling cinnamon bark",
+      "allowCustom": true,
+      "next": [
+       "leaf_lf_palmate_huge",
+       "leaf_lf_oval_toothed",
+       "leaf_lf_triangular",
+       "leaf_lf_doubletoothed",
+       "leaf_lf_round_toothed",
+       "leaf_lf_leathery_oval",
+       "leaf_lf_linear_lance"
+      ]
+     },
+     {
+      "id": "leaf_st_flat_petiole",
+      "level": "structure",
+      "label": "Flat petioles",
+      "prompt": "long flattened petioles",
+      "allowCustom": true,
+      "next": [
+       "leaf_lf_palmate_huge",
+       "leaf_lf_oval_toothed",
+       "leaf_lf_triangular",
+       "leaf_lf_doubletoothed",
+       "leaf_lf_round_toothed",
+       "leaf_lf_leathery_oval",
+       "leaf_lf_linear_lance"
+      ]
+     },
+     {
+      "id": "leaf_st_white_twig",
+      "level": "structure",
+      "label": "Pale twig",
+      "prompt": "slender pale reddish-brown twig",
+      "allowCustom": true,
+      "next": [
+       "leaf_lf_palmate_huge",
+       "leaf_lf_oval_toothed",
+       "leaf_lf_triangular",
+       "leaf_lf_doubletoothed",
+       "leaf_lf_round_toothed",
+       "leaf_lf_leathery_oval",
+       "leaf_lf_linear_lance"
+      ]
+     }
+    ],
+    "leaf": [
+     {
+      "id": "leaf_lf_palmate_huge",
+      "level": "leaf",
+      "label": "Huge palmate",
+      "prompt": "very large deeply five-lobed palmate leaves",
+      "allowCustom": true,
+      "next": [
+       "leaf_rp_samaras",
+       "leaf_rp_catkins",
+       "leaf_rp_cones",
+       "leaf_rp_orange_berries",
+       "leaf_rp_none"
+      ]
+     },
+     {
+      "id": "leaf_lf_oval_toothed",
+      "level": "leaf",
+      "label": "Oval, rolled margin",
+      "prompt": "oval leaves with toothed rolled-under margins and prominent veins",
+      "allowCustom": true,
+      "next": [
+       "leaf_rp_samaras",
+       "leaf_rp_catkins",
+       "leaf_rp_cones",
+       "leaf_rp_orange_berries",
+       "leaf_rp_none"
+      ]
+     },
+     {
+      "id": "leaf_lf_triangular",
+      "level": "leaf",
+      "label": "Triangular shiny",
+      "prompt": "broad triangular glossy leaves, pale undersides",
+      "allowCustom": true,
+      "next": [
+       "leaf_rp_samaras",
+       "leaf_rp_catkins",
+       "leaf_rp_cones",
+       "leaf_rp_orange_berries",
+       "leaf_rp_none"
+      ]
+     },
+     {
+      "id": "leaf_lf_doubletoothed",
+      "level": "leaf",
+      "label": "Double-toothed oval",
+      "prompt": "oval double-toothed leaves",
+      "allowCustom": true,
+      "next": [
+       "leaf_rp_samaras",
+       "leaf_rp_catkins",
+       "leaf_rp_cones",
+       "leaf_rp_orange_berries",
+       "leaf_rp_none"
+      ]
+     },
+     {
+      "id": "leaf_lf_round_toothed",
+      "level": "leaf",
+      "label": "Round fine-toothed",
+      "prompt": "nearly round finely toothed leaves",
+      "allowCustom": true,
+      "next": [
+       "leaf_rp_samaras",
+       "leaf_rp_catkins",
+       "leaf_rp_cones",
+       "leaf_rp_orange_berries",
+       "leaf_rp_none"
+      ]
+     },
+     {
+      "id": "leaf_lf_leathery_oval",
+      "level": "leaf",
+      "label": "Leathery evergreen",
+      "prompt": "thick glossy leathery evergreen oval leaves",
+      "allowCustom": true,
+      "next": [
+       "leaf_rp_samaras",
+       "leaf_rp_catkins",
+       "leaf_rp_cones",
+       "leaf_rp_orange_berries",
+       "leaf_rp_none"
+      ]
+     },
+     {
+      "id": "leaf_lf_linear_lance",
+      "level": "leaf",
+      "label": "Narrow lance (willow)",
+      "prompt": "narrow linear-lanceolate leaves 7-15 cm long, finely serrate edges, light green above, paler grey-green underside",
+      "allowCustom": true,
+      "next": [
+       "leaf_rp_samaras",
+       "leaf_rp_catkins",
+       "leaf_rp_cones",
+       "leaf_rp_orange_berries",
+       "leaf_rp_none"
+      ]
+     }
+    ],
+    "reproductive": [
+     {
+      "id": "leaf_rp_samaras",
+      "level": "reproductive",
+      "label": "Winged samaras",
+      "prompt": "paired winged samaras",
+      "allowCustom": true,
+      "next": [
+       "bigleaf_maple"
+      ]
+     },
+     {
+      "id": "leaf_rp_catkins",
+      "level": "reproductive",
+      "label": "Catkins",
+      "prompt": "hanging catkins",
+      "allowCustom": true,
+      "next": [
+       "black_cottonwood",
+       "paper_birch",
+       "weeping_willow"
+      ]
+     },
+     {
+      "id": "leaf_rp_cones",
+      "level": "reproductive",
+      "label": "Small woody cones",
+      "prompt": "small woody conelets",
+      "allowCustom": true,
+      "next": [
+       "red_alder"
+      ]
+     },
+     {
+      "id": "leaf_rp_orange_berries",
+      "level": "reproductive",
+      "label": "Orange-red berries",
+      "prompt": "clusters of orange-red berries",
+      "allowCustom": true,
+      "next": [
+       "arbutus"
+      ]
+     },
+     {
+      "id": "leaf_rp_none",
+      "level": "reproductive",
+      "label": "Leaves only",
+      "prompt": "fruitless",
+      "allowCustom": true,
+      "next": [
+       "trembling_aspen",
+       "fan_palm"
+      ]
+     }
+    ],
+    "species": [
+     {
+      "id": "bigleaf_maple",
+      "level": "species",
+      "label": "Bigleaf maple",
+      "prompt": "bigleaf maple, Acer macrophyllum",
+      "allowCustom": true,
+      "next": [
+       "leaf_sa_spring",
+       "leaf_sa_summer",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.1,
+        "heightM": 0.8,
+        "density": 3.4,
+        "category": "leaf_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "leaf_sa_summer",
+      "implies": {
+       "category": "leaf",
+       "growthForm": "leaf_gf_cluster",
+       "sizeDensity": "leaf_sz_full",
+       "structure": "leaf_st_smooth_twig",
+       "leaf": "leaf_lf_palmate_huge",
+       "reproductive": "leaf_rp_samaras"
+      },
+      "aliases": [
+       "acer macrophyllum",
+       "broadleaf maple"
+      ]
+     },
+     {
+      "id": "red_alder",
+      "level": "species",
+      "label": "Red alder",
+      "prompt": "red alder, Alnus rubra",
+      "allowCustom": true,
+      "next": [
+       "leaf_sa_spring",
+       "leaf_sa_summer",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.1,
+        "heightM": 0.8,
+        "density": 3.4,
+        "category": "leaf_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "leaf_sa_summer",
+      "implies": {
+       "category": "leaf",
+       "growthForm": "leaf_gf_spray",
+       "sizeDensity": "leaf_sz_full",
+       "structure": "leaf_st_smooth_twig",
+       "leaf": "leaf_lf_oval_toothed",
+       "reproductive": "leaf_rp_cones"
+      },
+      "aliases": [
+       "alnus rubra"
+      ]
+     },
+     {
+      "id": "black_cottonwood",
+      "level": "species",
+      "label": "Black cottonwood",
+      "prompt": "black cottonwood, Populus trichocarpa",
+      "allowCustom": true,
+      "next": [
+       "leaf_sa_spring",
+       "leaf_sa_summer",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.1,
+        "heightM": 0.8,
+        "density": 3.4,
+        "category": "leaf_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "leaf_sa_summer",
+      "implies": {
+       "category": "leaf",
+       "growthForm": "leaf_gf_cluster",
+       "sizeDensity": "leaf_sz_full",
+       "structure": "leaf_st_smooth_twig",
+       "leaf": "leaf_lf_triangular",
+       "reproductive": "leaf_rp_catkins"
+      },
+      "aliases": [
+       "populus trichocarpa",
+       "balsam poplar"
+      ]
+     },
+     {
+      "id": "paper_birch",
+      "level": "species",
+      "label": "Paper birch",
+      "prompt": "paper birch, Betula papyrifera",
+      "allowCustom": true,
+      "next": [
+       "leaf_sa_spring",
+       "leaf_sa_summer",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.1,
+        "heightM": 0.8,
+        "density": 3.4,
+        "category": "leaf_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "leaf_sa_summer",
+      "implies": {
+       "category": "leaf",
+       "growthForm": "leaf_gf_spray",
+       "sizeDensity": "leaf_sz_full",
+       "structure": "leaf_st_white_twig",
+       "leaf": "leaf_lf_doubletoothed",
+       "reproductive": "leaf_rp_catkins"
+      },
+      "aliases": [
+       "betula papyrifera",
+       "white birch"
+      ]
+     },
+     {
+      "id": "trembling_aspen",
+      "level": "species",
+      "label": "Trembling aspen",
+      "prompt": "trembling aspen, Populus tremuloides",
+      "allowCustom": true,
+      "next": [
+       "leaf_sa_spring",
+       "leaf_sa_summer",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.1,
+        "heightM": 0.8,
+        "density": 3.4,
+        "category": "leaf_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "leaf_sa_summer",
+      "implies": {
+       "category": "leaf",
+       "growthForm": "leaf_gf_cluster",
+       "sizeDensity": "leaf_sz_full",
+       "structure": "leaf_st_flat_petiole",
+       "leaf": "leaf_lf_round_toothed",
+       "reproductive": "leaf_rp_none"
+      },
+      "aliases": [
+       "populus tremuloides",
+       "quaking aspen"
+      ]
+     },
+     {
+      "id": "arbutus",
+      "level": "species",
+      "label": "Arbutus",
+      "prompt": "Arbutus menziesii",
+      "allowCustom": true,
+      "next": [
+       "leaf_sa_spring",
+       "leaf_sa_summer"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1,
+        "heightM": 1,
+        "density": 3.8,
+        "category": "leaf_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "leaf_sa_summer",
+      "implies": {
+       "category": "leaf",
+       "growthForm": "leaf_gf_cluster",
+       "sizeDensity": "leaf_sz_dense",
+       "structure": "leaf_st_red_peeling",
+       "leaf": "leaf_lf_leathery_oval",
+       "reproductive": "leaf_rp_orange_berries"
+      },
+      "aliases": [
+       "arbutus menziesii",
+       "madrone"
+      ]
+     },
+     {
+      "id": "fan_palm",
+      "level": "species",
+      "label": "Fan palm",
+      "prompt": "fan palm, palmate fronds, slender ringed trunk",
+      "allowCustom": true,
+      "next": [
+       "leaf_sa_summer"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1.6,
+        "heightM": 1.4,
+        "density": 2,
+        "category": "leaf_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "leaf_sa_summer",
+      "implies": {
+       "category": "leaf",
+       "growthForm": "leaf_gf_spray",
+       "sizeDensity": "leaf_sz_full",
+       "structure": "leaf_st_flat_petiole",
+       "leaf": "leaf_lf_palmate_huge",
+       "reproductive": "leaf_rp_none"
+      },
+      "aliases": [
+       "washingtonia",
+       "sabal",
+       "cabbage palm"
+      ]
+     },
+     {
+      "id": "weeping_willow",
+      "level": "species",
+      "label": "Weeping willow",
+      "prompt": "weeping willow, Salix babylonica, yellowish-green twig",
+      "allowCustom": true,
+      "next": [
+       "leaf_sa_spring",
+       "leaf_sa_summer",
+       "leaf_sa_autumn_gold",
+       "leaf_sa_autumn_mixed"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.3,
+        "heightM": 2.2,
+        "density": 3.4,
+        "category": "leaf_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "leaf_sa_summer",
+      "implies": {
+       "category": "leaf",
+       "growthForm": "leaf_gf_strand",
+       "sizeDensity": "leaf_sz_full",
+       "structure": "leaf_st_smooth_twig",
+       "leaf": "leaf_lf_linear_lance",
+       "reproductive": "leaf_rp_catkins"
+      },
+      "aliases": [
+       "salix babylonica",
+       "weeping willow",
+       "willow"
+      ]
+     }
+    ],
+    "state": [
+     {
+      "id": "leaf_sa_spring",
+      "level": "state",
+      "label": "Spring flush",
+      "prompt": "fresh lime-green spring flush",
+      "allowCustom": true
+     },
+     {
+      "id": "leaf_sa_summer",
+      "level": "state",
+      "label": "Summer",
+      "prompt": "deep green midsummer colour",
+      "allowCustom": true
+     },
+     {
+      "id": "leaf_sa_autumn_gold",
+      "level": "state",
+      "label": "Autumn gold",
+      "prompt": "bright autumn gold-yellow",
+      "allowCustom": true
+     },
+     {
+      "id": "leaf_sa_autumn_mixed",
+      "level": "state",
+      "label": "Autumn mixed",
+      "prompt": "mixed green, yellow and russet autumn colour",
+      "allowCustom": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "needle",
+   "level": "category",
+   "label": "Needle/conifer sprig",
+   "prompt": "a conifer sprig",
+   "allowCustom": true,
+   "next": [
+    "ndl_gf_flat_spray",
+    "ndl_gf_drooping",
+    "ndl_gf_bottlebrush",
+    "ndl_gf_tufted"
+   ],
+   "sets": {
+    "shapeGuide": "flat_spray"
+   },
+   "levels": {
+    "growthForm": [
+     {
+      "id": "ndl_gf_flat_spray",
+      "level": "growthForm",
+      "label": "Flat spray",
+      "prompt": "a horizontal feathery spray",
+      "allowCustom": true,
+      "next": [
+       "ndl_sz_sparse",
+       "ndl_sz_full",
+       "ndl_sz_dense"
+      ]
+     },
+     {
+      "id": "ndl_gf_drooping",
+      "level": "growthForm",
+      "label": "Drooping",
+      "prompt": "drooping lacy sprays",
+      "allowCustom": true,
+      "next": [
+       "ndl_sz_sparse",
+       "ndl_sz_full",
+       "ndl_sz_dense"
+      ]
+     },
+     {
+      "id": "ndl_gf_bottlebrush",
+      "level": "growthForm",
+      "label": "Bottlebrush",
+      "prompt": "bristling bottlebrush shoots",
+      "allowCustom": true,
+      "next": [
+       "ndl_sz_sparse",
+       "ndl_sz_full",
+       "ndl_sz_dense"
+      ]
+     },
+     {
+      "id": "ndl_gf_tufted",
+      "level": "growthForm",
+      "label": "Tufted short shoots",
+      "prompt": "knobby spur shoots spaced along the branch",
+      "allowCustom": true,
+      "next": [
+       "ndl_sz_sparse",
+       "ndl_sz_full",
+       "ndl_sz_dense"
+      ]
+     }
+    ],
+    "sizeDensity": [
+     {
+      "id": "ndl_sz_sparse",
+      "level": "sizeDensity",
+      "label": "Sparse",
+      "prompt": "sparse",
+      "allowCustom": true,
+      "next": [
+       "ndl_st_orange_twig",
+       "ndl_st_flat_scale",
+       "ndl_st_stout_twig",
+       "ndl_st_pegs"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.8,
+        "density": 1.5,
+        "category": "needle_card"
+       }
+      }
+     },
+     {
+      "id": "ndl_sz_full",
+      "level": "sizeDensity",
+      "label": "Full",
+      "prompt": "full",
+      "allowCustom": true,
+      "next": [
+       "ndl_st_orange_twig",
+       "ndl_st_flat_scale",
+       "ndl_st_stout_twig",
+       "ndl_st_pegs"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.7,
+        "heightM": 0.6,
+        "density": 1.8,
+        "category": "needle_card"
+       }
+      }
+     },
+     {
+      "id": "ndl_sz_dense",
+      "level": "sizeDensity",
+      "label": "Dense",
+      "prompt": "densely layered",
+      "allowCustom": true,
+      "next": [
+       "ndl_st_orange_twig",
+       "ndl_st_flat_scale",
+       "ndl_st_stout_twig",
+       "ndl_st_pegs"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1,
+        "heightM": 1.2,
+        "density": 1.9,
+        "category": "needle_card"
+       }
+      }
+     }
+    ],
+    "structure": [
+     {
+      "id": "ndl_st_orange_twig",
+      "level": "structure",
+      "label": "Orange-brown twig",
+      "prompt": "slender orange-brown twig",
+      "allowCustom": true,
+      "next": [
+       "ndl_lf_flat_spiral",
+       "ndl_lf_scale",
+       "ndl_lf_short_uneven",
+       "ndl_lf_long_3",
+       "ndl_lf_short_2",
+       "ndl_lf_square_sharp",
+       "ndl_lf_soft_tufts"
+      ]
+     },
+     {
+      "id": "ndl_st_flat_scale",
+      "level": "structure",
+      "label": "Flattened scale branchlets",
+      "prompt": "flattened branchlets",
+      "allowCustom": true,
+      "next": [
+       "ndl_lf_flat_spiral",
+       "ndl_lf_scale",
+       "ndl_lf_short_uneven",
+       "ndl_lf_long_3",
+       "ndl_lf_short_2",
+       "ndl_lf_square_sharp",
+       "ndl_lf_soft_tufts"
+      ]
+     },
+     {
+      "id": "ndl_st_stout_twig",
+      "level": "structure",
+      "label": "Stout rough twig",
+      "prompt": "stout rough twig",
+      "allowCustom": true,
+      "next": [
+       "ndl_lf_flat_spiral",
+       "ndl_lf_scale",
+       "ndl_lf_short_uneven",
+       "ndl_lf_long_3",
+       "ndl_lf_short_2",
+       "ndl_lf_square_sharp",
+       "ndl_lf_soft_tufts"
+      ]
+     },
+     {
+      "id": "ndl_st_pegs",
+      "level": "structure",
+      "label": "Woody pegs",
+      "prompt": "rough twig studded with woody pegs",
+      "allowCustom": true,
+      "next": [
+       "ndl_lf_flat_spiral",
+       "ndl_lf_scale",
+       "ndl_lf_short_uneven",
+       "ndl_lf_long_3",
+       "ndl_lf_short_2",
+       "ndl_lf_square_sharp",
+       "ndl_lf_soft_tufts"
+      ]
+     }
+    ],
+    "leaf": [
+     {
+      "id": "ndl_lf_flat_spiral",
+      "level": "leaf",
+      "label": "Flat soft needles",
+      "prompt": "soft flat needles spiralling all round",
+      "allowCustom": true,
+      "next": [
+       "ndl_rp_bract_cones",
+       "ndl_rp_tiny_cones",
+       "ndl_rp_small_droop",
+       "ndl_rp_large_prickly",
+       "ndl_rp_serotinous",
+       "ndl_rp_papery",
+       "ndl_rp_none"
+      ]
+     },
+     {
+      "id": "ndl_lf_scale",
+      "level": "leaf",
+      "label": "Overlapping scales",
+      "prompt": "tiny overlapping scale leaves, white butterfly marks beneath",
+      "allowCustom": true,
+      "next": [
+       "ndl_rp_bract_cones",
+       "ndl_rp_tiny_cones",
+       "ndl_rp_small_droop",
+       "ndl_rp_large_prickly",
+       "ndl_rp_serotinous",
+       "ndl_rp_papery",
+       "ndl_rp_none"
+      ]
+     },
+     {
+      "id": "ndl_lf_short_uneven",
+      "level": "leaf",
+      "label": "Short uneven",
+      "prompt": "short blunt needles of uneven length, two white bands beneath",
+      "allowCustom": true,
+      "next": [
+       "ndl_rp_bract_cones",
+       "ndl_rp_tiny_cones",
+       "ndl_rp_small_droop",
+       "ndl_rp_large_prickly",
+       "ndl_rp_serotinous",
+       "ndl_rp_papery",
+       "ndl_rp_none"
+      ]
+     },
+     {
+      "id": "ndl_lf_long_3",
+      "level": "leaf",
+      "label": "Long bundles of three",
+      "prompt": "very long needles in bundles of three",
+      "allowCustom": true,
+      "next": [
+       "ndl_rp_bract_cones",
+       "ndl_rp_tiny_cones",
+       "ndl_rp_small_droop",
+       "ndl_rp_large_prickly",
+       "ndl_rp_serotinous",
+       "ndl_rp_papery",
+       "ndl_rp_none"
+      ]
+     },
+     {
+      "id": "ndl_lf_short_2",
+      "level": "leaf",
+      "label": "Short twisted pairs",
+      "prompt": "short twisted needles in bundles of two",
+      "allowCustom": true,
+      "next": [
+       "ndl_rp_bract_cones",
+       "ndl_rp_tiny_cones",
+       "ndl_rp_small_droop",
+       "ndl_rp_large_prickly",
+       "ndl_rp_serotinous",
+       "ndl_rp_papery",
+       "ndl_rp_none"
+      ]
+     },
+     {
+      "id": "ndl_lf_square_sharp",
+      "level": "leaf",
+      "label": "Square sharp",
+      "prompt": "stiff four-sided sharp bluish needles",
+      "allowCustom": true,
+      "next": [
+       "ndl_rp_bract_cones",
+       "ndl_rp_tiny_cones",
+       "ndl_rp_small_droop",
+       "ndl_rp_large_prickly",
+       "ndl_rp_serotinous",
+       "ndl_rp_papery",
+       "ndl_rp_none"
+      ]
+     },
+     {
+      "id": "ndl_lf_soft_tufts",
+      "level": "leaf",
+      "label": "Soft tufts",
+      "prompt": "soft needles in brush tufts of fifteen to thirty",
+      "allowCustom": true,
+      "next": [
+       "ndl_rp_bract_cones",
+       "ndl_rp_tiny_cones",
+       "ndl_rp_small_droop",
+       "ndl_rp_large_prickly",
+       "ndl_rp_serotinous",
+       "ndl_rp_papery",
+       "ndl_rp_none"
+      ]
+     }
+    ],
+    "reproductive": [
+     {
+      "id": "ndl_rp_bract_cones",
+      "level": "reproductive",
+      "label": "Bract cones",
+      "prompt": "hanging cones with three-pronged forked bracts",
+      "allowCustom": true,
+      "next": [
+       "douglas_fir"
+      ]
+     },
+     {
+      "id": "ndl_rp_tiny_cones",
+      "level": "reproductive",
+      "label": "Tiny upright cones",
+      "prompt": "small upright egg-shaped cones",
+      "allowCustom": true,
+      "next": [
+       "western_red_cedar"
+      ]
+     },
+     {
+      "id": "ndl_rp_small_droop",
+      "level": "reproductive",
+      "label": "Small drooping cones",
+      "prompt": "small drooping cones",
+      "allowCustom": true,
+      "next": [
+       "western_hemlock",
+       "western_larch"
+      ]
+     },
+     {
+      "id": "ndl_rp_large_prickly",
+      "level": "reproductive",
+      "label": "Large prickly cones",
+      "prompt": "large woody cones with prickly scale tips",
+      "allowCustom": true,
+      "next": [
+       "ponderosa_pine"
+      ]
+     },
+     {
+      "id": "ndl_rp_serotinous",
+      "level": "reproductive",
+      "label": "Serotinous cones",
+      "prompt": "small closed serotinous cones",
+      "allowCustom": true,
+      "next": [
+       "lodgepole_pine"
+      ]
+     },
+     {
+      "id": "ndl_rp_papery",
+      "level": "reproductive",
+      "label": "Papery cones",
+      "prompt": "papery-scaled cones",
+      "allowCustom": true,
+      "next": [
+       "engelmann_spruce"
+      ]
+     },
+     {
+      "id": "ndl_rp_none",
+      "level": "reproductive",
+      "label": "Needles only",
+      "prompt": "needles only",
+      "allowCustom": true,
+      "next": [
+       "@skipToState"
+      ]
+     }
+    ],
+    "species": [
+     {
+      "id": "douglas_fir",
+      "level": "species",
+      "label": "Douglas fir",
+      "prompt": "Douglas fir, Pseudotsuga menziesii",
+      "allowCustom": true,
+      "next": [
+       "ndl_sa_new_growth",
+       "ndl_sa_mature",
+       "ndl_sa_winter"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.7,
+        "heightM": 0.6,
+        "density": 1.8,
+        "category": "needle_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "ndl_sa_mature",
+      "implies": {
+       "category": "needle",
+       "growthForm": "ndl_gf_bottlebrush",
+       "sizeDensity": "ndl_sz_full",
+       "structure": "ndl_st_orange_twig",
+       "leaf": "ndl_lf_flat_spiral",
+       "reproductive": "ndl_rp_bract_cones"
+      },
+      "aliases": [
+       "pseudotsuga menziesii",
+       "doug fir"
+      ]
+     },
+     {
+      "id": "western_red_cedar",
+      "level": "species",
+      "label": "Western red cedar",
+      "prompt": "western red cedar, Thuja plicata",
+      "allowCustom": true,
+      "next": [
+       "ndl_sa_new_growth",
+       "ndl_sa_mature",
+       "ndl_sa_winter"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.7,
+        "heightM": 0.6,
+        "density": 1.8,
+        "category": "needle_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "ndl_sa_mature",
+      "implies": {
+       "category": "needle",
+       "growthForm": "ndl_gf_drooping",
+       "sizeDensity": "ndl_sz_full",
+       "structure": "ndl_st_flat_scale",
+       "leaf": "ndl_lf_scale",
+       "reproductive": "ndl_rp_tiny_cones"
+      },
+      "aliases": [
+       "thuja plicata",
+       "cedar"
+      ]
+     },
+     {
+      "id": "western_hemlock",
+      "level": "species",
+      "label": "Western hemlock",
+      "prompt": "western hemlock, Tsuga heterophylla",
+      "allowCustom": true,
+      "next": [
+       "ndl_sa_new_growth",
+       "ndl_sa_mature",
+       "ndl_sa_winter"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.7,
+        "heightM": 0.6,
+        "density": 1.8,
+        "category": "needle_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "ndl_sa_mature",
+      "implies": {
+       "category": "needle",
+       "growthForm": "ndl_gf_flat_spray",
+       "sizeDensity": "ndl_sz_full",
+       "structure": "ndl_st_orange_twig",
+       "leaf": "ndl_lf_short_uneven",
+       "reproductive": "ndl_rp_small_droop"
+      },
+      "aliases": [
+       "tsuga heterophylla",
+       "hemlock"
+      ]
+     },
+     {
+      "id": "ponderosa_pine",
+      "level": "species",
+      "label": "Ponderosa pine",
+      "prompt": "Pinus ponderosa (yellow pine)",
+      "allowCustom": true,
+      "next": [
+       "ndl_sa_new_growth",
+       "ndl_sa_mature",
+       "ndl_sa_winter"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.6,
+        "heightM": 0.8,
+        "density": 1.5,
+        "category": "needle_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "ndl_sa_mature",
+      "implies": {
+       "category": "needle",
+       "growthForm": "ndl_gf_bottlebrush",
+       "sizeDensity": "ndl_sz_sparse",
+       "structure": "ndl_st_stout_twig",
+       "leaf": "ndl_lf_long_3",
+       "reproductive": "ndl_rp_large_prickly"
+      },
+      "aliases": [
+       "pinus ponderosa",
+       "yellow pine"
+      ]
+     },
+     {
+      "id": "lodgepole_pine",
+      "level": "species",
+      "label": "Lodgepole pine",
+      "prompt": "lodgepole pine, Pinus contorta var. latifolia",
+      "allowCustom": true,
+      "next": [
+       "ndl_sa_new_growth",
+       "ndl_sa_mature",
+       "ndl_sa_winter"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1,
+        "heightM": 1.2,
+        "density": 1.9,
+        "category": "needle_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "ndl_sa_mature",
+      "implies": {
+       "category": "needle",
+       "growthForm": "ndl_gf_bottlebrush",
+       "sizeDensity": "ndl_sz_dense",
+       "structure": "ndl_st_stout_twig",
+       "leaf": "ndl_lf_short_2",
+       "reproductive": "ndl_rp_serotinous"
+      },
+      "aliases": [
+       "pinus contorta",
+       "jack pine"
+      ]
+     },
+     {
+      "id": "engelmann_spruce",
+      "level": "species",
+      "label": "Engelmann spruce",
+      "prompt": "Engelmann spruce, Picea engelmannii",
+      "allowCustom": true,
+      "next": [
+       "ndl_sa_new_growth",
+       "ndl_sa_mature",
+       "ndl_sa_winter"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 1,
+        "heightM": 1.2,
+        "density": 1.9,
+        "category": "needle_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "ndl_sa_mature",
+      "implies": {
+       "category": "needle",
+       "growthForm": "ndl_gf_bottlebrush",
+       "sizeDensity": "ndl_sz_dense",
+       "structure": "ndl_st_pegs",
+       "leaf": "ndl_lf_square_sharp",
+       "reproductive": "ndl_rp_papery"
+      },
+      "aliases": [
+       "picea engelmannii",
+       "spruce"
+      ]
+     },
+     {
+      "id": "western_larch",
+      "level": "species",
+      "label": "Western larch",
+      "prompt": "western larch, Larix occidentalis",
+      "allowCustom": true,
+      "next": [
+       "ndl_sa_new_growth",
+       "ndl_sa_mature",
+       "ndl_sa_autumn_gold",
+       "ndl_sa_winter"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.7,
+        "heightM": 0.6,
+        "density": 1.8,
+        "category": "needle_card"
+       },
+       "shapeGuide": "flat_spray"
+      },
+      "defaultState": "ndl_sa_mature",
+      "implies": {
+       "category": "needle",
+       "growthForm": "ndl_gf_tufted",
+       "sizeDensity": "ndl_sz_full",
+       "structure": "ndl_st_pegs",
+       "leaf": "ndl_lf_soft_tufts",
+       "reproductive": "ndl_rp_small_droop"
+      },
+      "aliases": [
+       "larix",
+       "tamarack",
+       "larch"
+      ]
+     }
+    ],
+    "state": [
+     {
+      "id": "ndl_sa_new_growth",
+      "level": "state",
+      "label": "New growth tips",
+      "prompt": "bright lime-green spring flush",
+      "allowCustom": true
+     },
+     {
+      "id": "ndl_sa_mature",
+      "level": "state",
+      "label": "Mature",
+      "prompt": "mature deep green",
+      "allowCustom": true
+     },
+     {
+      "id": "ndl_sa_autumn_gold",
+      "level": "state",
+      "label": "Autumn gold",
+      "prompt": "turned bright autumn gold",
+      "allowCustom": true
+     },
+     {
+      "id": "ndl_sa_winter",
+      "level": "state",
+      "label": "Winter bronze",
+      "prompt": "bronzed by winter",
+      "allowCustom": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "vine",
+   "level": "category",
+   "label": "Vine/groundcover",
+   "prompt": "a low woody groundcover",
+   "allowCustom": true,
+   "next": [
+    "vine_gf_mat",
+    "vine_gf_climb"
+   ],
+   "sets": {
+    "shapeGuide": "low_bush"
+   },
+   "levels": {
+    "growthForm": [
+     {
+      "id": "vine_gf_mat",
+      "level": "growthForm",
+      "label": "Prostrate mat",
+      "prompt": "a prostrate spreading mat",
+      "allowCustom": true,
+      "next": [
+       "vine_sz_patch",
+       "vine_sz_carpet"
+      ]
+     },
+     {
+      "id": "vine_gf_climb",
+      "level": "growthForm",
+      "label": "Climbing",
+      "prompt": "climbing",
+      "allowCustom": true,
+      "next": [
+       "vine_sz_patch",
+       "vine_sz_carpet"
+      ]
+     }
+    ],
+    "sizeDensity": [
+     {
+      "id": "vine_sz_patch",
+      "level": "sizeDensity",
+      "label": "Small patch",
+      "prompt": "compact",
+      "allowCustom": true,
+      "next": [
+       "vine_st_red_trailing"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.8,
+        "heightM": 0.15,
+        "density": 7.9,
+        "category": "groundcover"
+       }
+      }
+     },
+     {
+      "id": "vine_sz_carpet",
+      "level": "sizeDensity",
+      "label": "Wide carpet",
+      "prompt": "wide and continuous",
+      "allowCustom": true,
+      "next": [
+       "vine_st_red_trailing"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 0.2,
+        "density": 9.3,
+        "category": "groundcover"
+       }
+      }
+     }
+    ],
+    "structure": [
+     {
+      "id": "vine_st_red_trailing",
+      "level": "structure",
+      "label": "Reddish trailing stems",
+      "prompt": "reddish-brown trailing stems rooting at the nodes",
+      "allowCustom": true,
+      "next": [
+       "vine_lf_small_paddle"
+      ]
+     }
+    ],
+    "leaf": [
+     {
+      "id": "vine_lf_small_paddle",
+      "level": "leaf",
+      "label": "Small leathery paddle",
+      "prompt": "small glossy leathery paddle-shaped evergreen leaves",
+      "allowCustom": true,
+      "next": [
+       "vine_rp_red_berries",
+       "vine_rp_urn_flowers"
+      ]
+     }
+    ],
+    "reproductive": [
+     {
+      "id": "vine_rp_red_berries",
+      "level": "reproductive",
+      "label": "Red berries",
+      "prompt": "bright red mealy berries",
+      "allowCustom": true,
+      "next": [
+       "kinnikinnick"
+      ]
+     },
+     {
+      "id": "vine_rp_urn_flowers",
+      "level": "reproductive",
+      "label": "Urn flowers",
+      "prompt": "nodding pinkish-white urn-shaped flowers",
+      "allowCustom": true,
+      "next": [
+       "@skipToState"
+      ]
+     }
+    ],
+    "species": [
+     {
+      "id": "kinnikinnick",
+      "level": "species",
+      "label": "Kinnikinnick",
+      "prompt": "kinnikinnick, Arctostaphylos uva-ursi",
+      "allowCustom": true,
+      "next": [
+       "vine_sa_flowering",
+       "vine_sa_fruiting",
+       "vine_sa_winter"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 0.2,
+        "density": 9.3,
+        "category": "groundcover"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "vine_sa_fruiting",
+      "implies": {
+       "category": "vine",
+       "growthForm": "vine_gf_mat",
+       "sizeDensity": "vine_sz_carpet",
+       "structure": "vine_st_red_trailing",
+       "leaf": "vine_lf_small_paddle",
+       "reproductive": "vine_rp_red_berries"
+      },
+      "aliases": [
+       "bearberry",
+       "arctostaphylos uva-ursi"
+      ]
+     }
+    ],
+    "state": [
+     {
+      "id": "vine_sa_flowering",
+      "level": "state",
+      "label": "Flowering",
+      "prompt": "in spring flower",
+      "allowCustom": true,
+      "requires": {
+       "reproductive": [
+        "vine_rp_urn_flowers"
+       ]
+      }
+     },
+     {
+      "id": "vine_sa_fruiting",
+      "level": "state",
+      "label": "Fruiting",
+      "prompt": "laden with ripe fruit",
+      "allowCustom": true,
+      "requires": {
+       "reproductive": [
+        "vine_rp_red_berries"
+       ]
+      }
+     },
+     {
+      "id": "vine_sa_winter",
+      "level": "state",
+      "label": "Winter bronze",
+      "prompt": "bronzed by winter",
+      "allowCustom": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "moss",
+   "level": "category",
+   "label": "Moss/lichen",
+   "prompt": "a low cryptogam",
+   "allowCustom": true,
+   "next": [
+    "moss_gf_carpet",
+    "moss_gf_cushion",
+    "moss_gf_hanging"
+   ],
+   "sets": {
+    "shapeGuide": "low_bush"
+   },
+   "levels": {
+    "growthForm": [
+     {
+      "id": "moss_gf_carpet",
+      "level": "growthForm",
+      "label": "Feathery carpet",
+      "prompt": "a loose springy feathermoss carpet",
+      "allowCustom": true,
+      "next": [
+       "moss_sz_patch",
+       "moss_sz_carpet"
+      ]
+     },
+     {
+      "id": "moss_gf_cushion",
+      "level": "growthForm",
+      "label": "Cushion",
+      "prompt": "dense cushion",
+      "allowCustom": true,
+      "next": [
+       "moss_sz_patch",
+       "moss_sz_carpet"
+      ]
+     },
+     {
+      "id": "moss_gf_hanging",
+      "level": "growthForm",
+      "label": "Hanging",
+      "prompt": "hanging draped strands",
+      "allowCustom": true,
+      "next": [
+       "moss_sz_patch",
+       "moss_sz_carpet"
+      ]
+     }
+    ],
+    "sizeDensity": [
+     {
+      "id": "moss_sz_patch",
+      "level": "sizeDensity",
+      "label": "Patch",
+      "prompt": "small",
+      "allowCustom": true,
+      "next": [
+       "moss_st_tiered",
+       "moss_st_upright",
+       "moss_st_strands"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 0.5,
+        "heightM": 0.1,
+        "density": 8.6,
+        "category": "groundcover"
+       }
+      }
+     },
+     {
+      "id": "moss_sz_carpet",
+      "level": "sizeDensity",
+      "label": "Carpet",
+      "prompt": "deep and continuous",
+      "allowCustom": true,
+      "next": [
+       "moss_st_tiered",
+       "moss_st_upright",
+       "moss_st_strands"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 0.15,
+        "density": 9.6,
+        "category": "groundcover"
+       }
+      }
+     }
+    ],
+    "structure": [
+     {
+      "id": "moss_st_tiered",
+      "level": "structure",
+      "label": "Stair-step tiers",
+      "prompt": "yearly shoots arching in stacked tiers on red stems",
+      "allowCustom": true,
+      "next": [
+       "moss_lf_feathery",
+       "moss_lf_tiny",
+       "moss_lf_thallus"
+      ]
+     },
+     {
+      "id": "moss_st_upright",
+      "level": "structure",
+      "label": "Upright shoots",
+      "prompt": "short upright shoots",
+      "allowCustom": true,
+      "next": [
+       "moss_lf_feathery",
+       "moss_lf_tiny",
+       "moss_lf_thallus"
+      ]
+     },
+     {
+      "id": "moss_st_strands",
+      "level": "structure",
+      "label": "Strands",
+      "prompt": "fine pendulous strands",
+      "allowCustom": true,
+      "next": [
+       "moss_lf_feathery",
+       "moss_lf_tiny",
+       "moss_lf_thallus"
+      ]
+     }
+    ],
+    "leaf": [
+     {
+      "id": "moss_lf_feathery",
+      "level": "leaf",
+      "label": "Feathery bi-pinnate",
+      "prompt": "finely bi-pinnate fronds",
+      "allowCustom": true,
+      "next": [
+       "moss_rp_sporophytes",
+       "moss_rp_none"
+      ]
+     },
+     {
+      "id": "moss_lf_tiny",
+      "level": "leaf",
+      "label": "Tiny leaves",
+      "prompt": "tiny overlapping leaves",
+      "allowCustom": true,
+      "next": [
+       "moss_rp_sporophytes",
+       "moss_rp_none"
+      ]
+     },
+     {
+      "id": "moss_lf_thallus",
+      "level": "leaf",
+      "label": "Crusty thallus",
+      "prompt": "branched pale grey-green thallus",
+      "allowCustom": true,
+      "next": [
+       "moss_rp_sporophytes",
+       "moss_rp_none"
+      ]
+     }
+    ],
+    "reproductive": [
+     {
+      "id": "moss_rp_sporophytes",
+      "level": "reproductive",
+      "label": "Sporophytes",
+      "prompt": "slender sporophyte stalks with capsules",
+      "allowCustom": true,
+      "next": [
+       "@skipToState"
+      ]
+     },
+     {
+      "id": "moss_rp_none",
+      "level": "reproductive",
+      "label": "Plain",
+      "prompt": "plain vegetative growth",
+      "allowCustom": true,
+      "next": [
+       "step_moss"
+      ]
+     }
+    ],
+    "species": [
+     {
+      "id": "step_moss",
+      "level": "species",
+      "label": "Step moss",
+      "prompt": "step moss, Hylocomium splendens",
+      "allowCustom": true,
+      "next": [
+       "moss_sa_wet",
+       "moss_sa_dry"
+      ],
+      "sets": {
+       "lua": {
+        "widthM": 2,
+        "heightM": 0.15,
+        "density": 9.6,
+        "category": "groundcover"
+       },
+       "shapeGuide": "low_bush"
+      },
+      "defaultState": "moss_sa_wet",
+      "implies": {
+       "category": "moss",
+       "growthForm": "moss_gf_carpet",
+       "sizeDensity": "moss_sz_carpet",
+       "structure": "moss_st_tiered",
+       "leaf": "moss_lf_feathery",
+       "reproductive": "moss_rp_none"
+      },
+      "aliases": [
+       "hylocomium splendens",
+       "stair-step moss"
+      ]
+     }
+    ],
+    "state": [
+     {
+      "id": "moss_sa_wet",
+      "level": "state",
+      "label": "Wet vivid",
+      "prompt": "wet vivid emerald green",
+      "allowCustom": true
+     },
+     {
+      "id": "moss_sa_dry",
+      "level": "state",
+      "label": "Dry",
+      "prompt": "dry olive and golden green",
+      "allowCustom": true
+     }
+    ]
+   }
+  }
+ ]
+}

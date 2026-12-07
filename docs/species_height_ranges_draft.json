@@ -1,0 +1,1136 @@
+{
+  "title": "Timberline Studio species height ranges — research draft",
+  "generated": "2026-11-29",
+  "timezone": "America/Edmonton",
+  "status": "Research only. Not applied to the generator. Written as docs/species_height_ranges_draft.json while 0.1.84 (Weeping Willow) was in progress; no other repo files were edited.",
+  "purpose": "Proposed Young (post-sapling) / Mature / Old growth height ranges (metres) for seed-variable tree heights, plus the current app values and how saved heights, seed jitter, impostors and LOD distances work.",
+  "range_rules": {
+    "contiguous": "young.max == mature.min and mature.max == old_growth.min, as in Darcy's Western redcedar example 10–35 / 35–50 / 50–70.",
+    "young": "Post-sapling only. The low end is a small established tree, not a 1–2 m seedling.",
+    "caps": "Old-growth max uses a height the species commonly or at least occasionally reaches in BC / the PNW. World-record or Tree Book extremes were noted and capped down.",
+    "units": "metres"
+  },
+  "darcy_example": {
+    "species": "westernredcedar",
+    "young": [
+      10,
+      35
+    ],
+    "mature": [
+      35,
+      50
+    ],
+    "old_growth": [
+      50,
+      70
+    ]
+  },
+  "current_app_height_rules": "See code_findings.how_height_is_chosen_today. The numbers in current_app are the fixed defaults the UI and library saves use today, before the exporter's ±seed_variance jitter.",
+  "code_findings": {
+    "age_system": "The generator offers Young, Mature and Old growth (AgeClass in src/lib/treeParams.ts). There is no sapling class.",
+    "how_height_is_chosen_today": [
+      "The app stores a single height_m on the tree, not a range. Changing the age chip runs applyAgePreset, which moves height_m to that age's default only if the user has not edited height (PRESET_FIELDS starts with height_m).",
+      "ageHeight() in src/lib/treeParams.ts: if AGE_HEIGHT_M has the species (western larch 12/40/50, Pacific dogwood 4/10/13), use that. Otherwise young = round(0.6 × presets height_m minimum), mature = defaultHeight (midpoint of presets height_m, except western redcedar is forced to 35), old growth = the range maximum (never below mature). Result is clamped to 3–90 m.",
+      "tree_species_presets.json height_m is a two-number mature-ish band, not per-age ranges. foliage-tree.json is a texture-prompt catalog for shrubs, ferns, grasses and leaf/needle cards, not the tree generator.",
+      "The exporter (export_tree.py) has a mature height_m per species, plus AGE_HEIGHT scale factors of 0.22 / 1.0 / 1.10 for young / mature / old growth. Those scales apply only when height_m is left null (or was seed-picked from a height_range). The app always sends an explicit height_m, so app exports do not use the 0.22/1.10 auto scale. Shore pine growth forms also have height_range tuples, used only when height_m is null.",
+      "There is already an unused exporter hook: if height_m is null and the species table has height_range, height is picked with a deterministic RNG from seed (seed * 911 + 17). No current SPECIES entry defines a per-age height_range except shore pine growth forms.",
+      "seed_variance (default 0.05, max 0.10, v2.6.12) jitters the already-chosen height, plus trunk thickness and crown base, by ± that fraction. It is deterministic from seed (seed * 4099 + 2612). This is the only seed effect on height today, about ±5% around the age default, not a pick inside a botanical range. The app does no height jitter of its own.",
+      "Schema and UI clamp height_m to 3–90 m. A 70 m cedar is legal; 90 m is the hard export cap."
+    ],
+    "saved_library_trees": {
+      "path": "<collection>/library/<assetName>/params.json",
+      "written_by": "electron/main.cjs project:writeAsset, from treeParamsFor() in src/lib/treeParams.ts, just before tree:export",
+      "stores": "kind, name, species, family, seed, height_m (the UI / age-default value, NOT the post-jitter export height), age_class, seed_variance, other export keys, and a ui block that also has height_m, seed, age_class and seed_variance.",
+      "reopen": "TreeWorkspace.tsx loads p.ui over defaultTreeUi(species, age). The spread of p.ui keeps the saved height_m, so a later change to ageHeight() will not rewrite a saved tree unless the load path is changed. Very old assets with no ui block rebuild ui from the top-level species, seed and height_m keys.",
+      "reexport": "electron/treeExportFlow.cjs reads library/<asset>/params.json and sends that height_m + seed + seed_variance to the exporter (a copy is also written to library/<asset>/export_params.json for the Blender CLI). The exporter then applies the same seed_variance jitter, so the built height stays the same if those three fields are left alone.",
+      "warning": "Do not recompute height_m from the new age ranges when opening or re-exporting a saved tree. Do not write a seed-picked height into height_m and still apply seed_variance on top, or old seeds will grow or shrink. If a later build picks height from a range, either (a) honour a present height_m as authoritative and only pick when height is new/unset, or (b) store the picked height once and turn seed_variance height jitter off for that tree."
+    },
+    "exported_packs": {
+      "pack_dir": "<collection>/exports/<exportName>/",
+      "params_json": "The pack's params.json is an echo of resolved exporter params (all keys that do not start with _). height_m in this file is the POST-jitter built height. Re-feeding this file through the exporter with seed_variance still on would jitter height a second time. Re-exports from the app use the library params, not this pack file.",
+      "manifest_json": "manifest.height_m is the built (post-jitter) height H. lods.lod0/1/2 record z_max / z_min (mesh tops and sink). checks.lod_height_match requires LOD1 and LOD2 tops within 2% of LOD0 (tol_pct 2.0) so a height change must still pass this or the far mesh will pop.",
+      "library_link": "library/<asset>/export.json stores the exportName that points at the pack. A confirmed overwrite updates that library tree in place."
+    },
+    "impostor_and_lod_distances": {
+      "impostor_images": "Built in export_tree.py build_impostor() (also rebuild_impostor.py). Far-view LOD2 is 3 crossed billboards plus an optional top card, rendered from visible LOD0. Ortho scale is taken from the live LOD0 bounding box (height * 1.02 and XY span), so a 70 m tree gets a taller impostor atlas automatically if the mesh is 70 m. Impostor densify and brightness matching also use that world-height scale. This is mesh-based, not looked up from the age default.",
+      "lod_height_match": "QA in the manifest: LOD1/LOD2 z_max must stay within 2% of LOD0. The billboard is cropped to LOD0's projected extent so the LOD2 XY bbox centre matches LOD0 (important for leaning crowns).",
+      "game_lod_distances": "Not set by the exporter. After Model Editor import, electron/tf3PackFix.cjs presetA() writes visibleTo distances from the .mdl bbMax.z (actual mesh height h): LOD0 end = clamp(2.5*h, 80, 160) m, LOD1 end = clamp(8*h, 300, 500) m, with floors 80 / 300 from the 0.1.74 LOD fix A (was 40 / 150). Caps 160 / 500 / 5000 are the 'giant' limits and are left unchanged. A 35 m cedar gets 87.5 / 300 (floor) ; a 70 m cedar hits the caps (160 / 500).",
+      "impostor_far_end": "The far-view (LOD2 / impostor) visibleTo is NOT scaled from height. electron/tf3MenuOrder.cjs farEndFor() reads electron/tf3LodFarEnds.json, a per-species per-age table built from published packs (floor100 of the lowest-numbered model, 2026-11-18). Examples: western redcedar young 2600 / mature 4100 / oldgrowth 5000 m; lodgepole 1500 / 2000 / 2700; vine maple 600 / 1600 / 2200. Missing species use age fallbacks 1200 / 3000 / 4700. This is independent of the individual tree's height, so a 50 m and a 70 m old-growth cedar currently get the same 5000 m far end. A later build that adds much taller or much shorter trees inside an age class should decide whether the far end stays on this age table (no pop versus published packs) or is scaled with h (matching a 70 m tree more tightly). presetA will only replace the Model Editor far end when the table value is between LOD1 end and 5000 m.",
+      "finished_models": "Fix pack only rewrites LOD distances on fresh imports (empty metadata = { }). Finished / published models keep their distances unless lodFloor is opted in (raises finished trees to the 80 / 300 floors, never lowers, far end kept)."
+    },
+    "source_files": [
+      "src/lib/treeParams.ts — AGE_CLASSES, AGE_HEIGHT_M, ageHeight, defaultTreeUi, resolveTree, treeParamsFor, EXPORTER_OVERRIDES, V267_PRESET_FALLBACK",
+      "src/lib/treeGroups.ts — TREE_GROUPS, TREE_FAMILY, FAMILY_HEIGHT, applyAgePreset, PRESET_FIELDS",
+      "tree_exporter/tree_species_presets.json — botanical height_m bands used by the app formula",
+      "tree_exporter/export_tree.py — SPECIES/FAMILIES height_m, AGE_HEIGHT 0.22/1.0/1.10, height_range hook, seed_variance, build_impostor, pack params echo, manifest.height_m, lod_height_match",
+      "tree_exporter/tree_param_schema.json — height_m 3–90, seed, age_class, lod_ratios (mesh budget, not game distances)",
+      "tree_exporter/age_tables.json — older (v2.6.10) built heights using the auto 0.22/1.10 scale; not what the app sends",
+      "src/components/TreeWorkspace.tsx — height slider, library open/save, export writeAsset",
+      "electron/main.cjs — project:writeAsset writes library/<asset>/params.json",
+      "electron/treeExportFlow.cjs — re-export reads library params.json",
+      "electron/tf3PackFix.cjs — presetA LOD distances from mesh height",
+      "electron/tf3MenuOrder.cjs and electron/tf3LodFarEnds.json — impostor far-end table",
+      "src/data/foliage-tree.json — prompt catalog only, not generator species",
+      "tree_species_shapes.md — 20-species botanical size bands used by the presets"
+    ]
+  },
+  "excluded": [
+    {
+      "what": "foliage-tree.json categories and its 46 'species' nodes",
+      "why": "Texture-prompt catalog for low_bush, tall_shrub, fern, grass, groundcover, leaf_card and needle_card. Not tree-generator species."
+    },
+    {
+      "what": "Bush / plant mode presets (salmonberry, fireweed, and the rest of BushPanel / export_bush.py)",
+      "why": "Shrubs and forbs with their own height_m in centimetres-to-a-few-metres, not Young/Mature/Old growth tree ages."
+    },
+    {
+      "what": "Logs, stumps, snags, hollow logs",
+      "why": "Deadwood generators, not living trees with foliage age classes."
+    },
+    {
+      "what": "Windswept and krummholz variants in tree_species_presets.json",
+      "why": "Not offered as chips in TREE_GROUPS. Much shorter than the upright tree (e.g. alpine larch krummholz 0.5–2 m, shore pine windswept 2–8 m). If they are added later they need their own short ranges, not the upright-tree table."
+    },
+    {
+      "what": "Generic family trees (generic_fir, etc.)",
+      "why": "FAMILY_HEIGHT placeholders only: fir 40, spruce 40, pine 25, hemlock 40, cedar 35, larch 18, spreading_broadleaf 22, clump_broadleaf 18, tall_broadleaf 35. No botanical species."
+    },
+    {
+      "what": "Mountain hemlock, whitebark pine, white spruce, black spruce, yellow-cedar",
+      "why": "Appear in published-mod / alpine regex / Fix-pack prefix lists, but are not chips in the current tree generator."
+    },
+    {
+      "what": "Weeping willow as a current app species",
+      "why": "Queued as 0.1.84 and not yet in treeGroups, presets, or the exporter enum at the time of this survey. Included in the proposed table only."
+    }
+  ],
+  "species": [
+    {
+      "key": "douglasfir",
+      "exporter": "douglas_fir",
+      "label": "Douglas-fir",
+      "latin": "Pseudotsuga menziesii",
+      "family": "fir",
+      "family_note": "Listed under Fir in the picker; it is not a true fir (Pseudotsuga).",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          15,
+          40
+        ],
+        "mature": [
+          40,
+          70
+        ],
+        "old_growth": [
+          70,
+          85
+        ]
+      },
+      "current_app": {
+        "young": 24,
+        "mature": 55,
+        "old_growth": 70,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          40,
+          70
+        ],
+        "exporter_default_m": 50
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/douglasfir.htm",
+          "note": "BC Tree Book: 85 m on the coast, 42 m in the Interior."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index/douglas-fir",
+          "note": "BC Compendium: can reach nearly 100 m; best coastal site index about 40 m at 50 years; tallest on record over 100 m."
+        }
+      ],
+      "notes": "Old-growth max capped at the Tree Book coastal figure of 85 m, not the ~100 m record trees. Interior trees often stay in the mature band (around 42 m). Current app old 70 m is the floor of the proposed old-growth band, so a later seed range would make many old trees taller than today's fixed 70 m."
+    },
+    {
+      "key": "westernhemlock",
+      "exporter": "western_hemlock",
+      "label": "Western hemlock",
+      "latin": "Tsuga heterophylla",
+      "family": "hemlock",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          12,
+          30
+        ],
+        "mature": [
+          30,
+          50
+        ],
+        "old_growth": [
+          50,
+          70
+        ]
+      },
+      "current_app": {
+        "young": 18,
+        "mature": 45,
+        "old_growth": 60,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          30,
+          60
+        ],
+        "exporter_default_m": 40
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/westernhemlock.htm",
+          "note": "BC Tree Book: usually 30 to 50 m tall."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Presets and the species-shape reference (from the Compendium) use a 30–60 m mature band."
+        }
+      ],
+      "notes": "Mature follows the Tree Book's usual 30–50 m. Old-growth extends to 70 m for large coastal trees; 75–80 m record trees were not used as the cap. Current app values sit inside these bands."
+    },
+    {
+      "key": "westernredcedar",
+      "exporter": "western_redcedar",
+      "label": "Western redcedar",
+      "latin": "Thuja plicata",
+      "family": "cedar",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          10,
+          35
+        ],
+        "mature": [
+          35,
+          50
+        ],
+        "old_growth": [
+          50,
+          70
+        ]
+      },
+      "current_app": {
+        "young": 18,
+        "mature": 35,
+        "old_growth": 60,
+        "rule": "ageHeight: 0.6×range min / EXPORTER_OVERRIDES defaultHeight 35 / range max 60",
+        "presets_height_m": [
+          30,
+          60
+        ],
+        "exporter_default_m": 35
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/westernredcedar.htm",
+          "note": "BC Tree Book: up to 60 m tall when mature."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index/western-redcedar",
+          "note": "BC Compendium: medium- to large-sized, rarely >60 m."
+        }
+      ],
+      "notes": "These are Darcy's stated ranges and they fit the sources. 70 m is a slightly generous old-growth cap: the Tree Book and Compendium put typical large trees at or just above 60 m, and reliably measured height champions are around 59–61 m. Not using older 65–75 m claims or volume-champion trees that are shorter and stouter. Current app mature 35 m is the bottom of the proposed mature band (a short mature / tall young), and the fixed old height of 60 m cannot reach 65–70 m."
+    },
+    {
+      "key": "sitkaspruce",
+      "exporter": "sitka_spruce",
+      "label": "Sitka spruce",
+      "latin": "Picea sitchensis",
+      "family": "spruce",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          15,
+          40
+        ],
+        "mature": [
+          40,
+          70
+        ],
+        "old_growth": [
+          70,
+          85
+        ]
+      },
+      "current_app": {
+        "young": 24,
+        "mature": 55,
+        "old_growth": 70,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          40,
+          70
+        ],
+        "exporter_default_m": 55
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/sitkaspruce.htm",
+          "note": "BC Tree Book: commonly grows up to 70 m when mature; the largest known is 93 m tall."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index/sitka-spruce",
+          "note": "BC Compendium: can reach 100 m in the Carmanah River Valley."
+        }
+      ],
+      "notes": "Mature follows the Tree Book's 'commonly up to 70 m'. Old-growth max capped at 85 m, not the 93–100 m record trees. Current app old 70 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "engelmannspruce",
+      "exporter": "engelmann_spruce",
+      "label": "Engelmann spruce",
+      "latin": "Picea engelmannii",
+      "family": "spruce",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          10,
+          25
+        ],
+        "mature": [
+          25,
+          40
+        ],
+        "old_growth": [
+          40,
+          50
+        ]
+      },
+      "current_app": {
+        "young": 15,
+        "mature": 35,
+        "old_growth": 45,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          25,
+          45
+        ],
+        "exporter_default_m": 35
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/engelmannspruce.htm",
+          "note": "BC Tree Book: can reach 50 m tall when mature."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference (from the Compendium) uses a 25–45 m mature band."
+        }
+      ],
+      "notes": "Old-growth max capped at the Tree Book 50 m figure, not occasional ~55 m Silvics outliers. Current app values sit inside these bands."
+    },
+    {
+      "key": "subalpinefir",
+      "exporter": "subalpine_fir",
+      "label": "Subalpine fir",
+      "latin": "Abies lasiocarpa",
+      "family": "fir",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          8,
+          20
+        ],
+        "mature": [
+          20,
+          35
+        ],
+        "old_growth": [
+          35,
+          45
+        ]
+      },
+      "current_app": {
+        "young": 9,
+        "mature": 23,
+        "old_growth": 30,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          15,
+          30
+        ],
+        "exporter_default_m": 22
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/subalpinefir.htm",
+          "note": "BC Tree Book: usually 20 to 35 m tall; occasionally grows to 50 m."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 15–30 m mature band; krummholz forms are much shorter and are not in this table."
+        }
+      ],
+      "notes": "Mature follows the Tree Book's usual 20–35 m. Old-growth max capped at 45 m, not the occasional 50 m. Current app old 30 m is still inside the usual mature band and below the proposed old-growth floor of 35 m — a large gap. Timberline krummholz (0.5–3 m in the presets file) is excluded."
+    },
+    {
+      "key": "grandfir",
+      "exporter": "grand_fir",
+      "label": "Grand fir",
+      "latin": "Abies grandis",
+      "family": "fir",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          12,
+          40
+        ],
+        "mature": [
+          40,
+          60
+        ],
+        "old_growth": [
+          60,
+          75
+        ]
+      },
+      "current_app": {
+        "young": 24,
+        "mature": 50,
+        "old_growth": 60,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          40,
+          60
+        ],
+        "exporter_default_m": 45
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/grandfir.htm",
+          "note": "BC Tree Book: can grow up to 80 m when mature."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 40–60 m mature band."
+        }
+      ],
+      "notes": "Mature follows the project's 40–60 m band. Old-growth max capped at 75 m, just under the Tree Book's 80 m figure, which is treated as an uncommon extreme. Current app old 60 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "pacificsilverfir",
+      "exporter": "pacific_silver_fir",
+      "label": "Pacific silver fir",
+      "latin": "Abies amabilis",
+      "family": "fir",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          12,
+          30
+        ],
+        "mature": [
+          30,
+          50
+        ],
+        "old_growth": [
+          50,
+          65
+        ]
+      },
+      "current_app": {
+        "young": 18,
+        "mature": 40,
+        "old_growth": 50,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          30,
+          50
+        ],
+        "exporter_default_m": 45
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/amabilisfir.htm",
+          "note": "BC Tree Book (amabilis fir): can reach 50 m when mature."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 30–50 m mature band."
+        }
+      ],
+      "notes": "Mature follows the Tree Book / presets 30–50 m. Old-growth max capped at 65 m, not occasional Silvics heights around 73 m. Current app old 50 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "ponderosapine",
+      "exporter": "ponderosa_pine",
+      "label": "Ponderosa pine",
+      "latin": "Pinus ponderosa",
+      "family": "pine",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          10,
+          25
+        ],
+        "mature": [
+          25,
+          40
+        ],
+        "old_growth": [
+          40,
+          50
+        ]
+      },
+      "current_app": {
+        "young": 15,
+        "mature": 33,
+        "old_growth": 40,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          25,
+          40
+        ],
+        "exporter_default_m": 35
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/ponderosapine.htm",
+          "note": "BC Tree Book: usually about 25 to 30 m tall, but sometimes reaching 50 m."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 25–40 m mature band for the BC/PNW tree."
+        }
+      ],
+      "notes": "Ranges are for British Columbia (usually 25–30 m, sometimes 50 m). Old-growth max capped at the Tree Book's 50 m 'sometimes', not taller US Inland-West trees. Current app old 40 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "shorepine",
+      "exporter": "shore_pine",
+      "label": "Shore pine",
+      "latin": "Pinus contorta var. contorta",
+      "family": "pine",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          3,
+          8
+        ],
+        "mature": [
+          8,
+          15
+        ],
+        "old_growth": [
+          15,
+          20
+        ]
+      },
+      "current_app": {
+        "young": 3,
+        "mature": 10,
+        "old_growth": 15,
+        "rule": "ageHeight: 0.6×range min (clamped to 3) / midpoint / range max",
+        "presets_height_m": [
+          5,
+          15
+        ],
+        "exporter_default_m": 12
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/lodgepolepine.htm",
+          "note": "BC Tree Book (under lodgepole): coastal var. contorta commonly grows as a short, scrubby, crooked tree."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference: rarely over 15 m; E-Flora describes the coastal bog/headland form."
+        }
+      ],
+      "notes": "Mature follows the usual 8–15 m coastal tree. Old-growth max 20 m covers sheltered sites (the exporter already has a sheltered growth-form height_range of 10–20 m). Bluff and krummholz forms (about 0.5–8 m) are excluded. Current app young 3 m and old 15 m sit on the edges of the proposed bands. If height_m is left null, the exporter can already seed-pick from the growth-form height_range; the app always sends an explicit height, so that path is unused today."
+    },
+    {
+      "key": "lodgepolepine",
+      "exporter": "lodgepole_pine",
+      "label": "Lodgepole pine",
+      "latin": "Pinus contorta var. latifolia",
+      "family": "pine",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          8,
+          20
+        ],
+        "mature": [
+          20,
+          30
+        ],
+        "old_growth": [
+          30,
+          40
+        ]
+      },
+      "current_app": {
+        "young": 9,
+        "mature": 23,
+        "old_growth": 30,
+        "rule": "ageHeight on V267_PRESET_FALLBACK [15, 30] (this species is not in tree_species_presets.json)",
+        "presets_height_m": [
+          15,
+          30
+        ],
+        "exporter_default_m": 25
+      },
+      "sources": [
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index/lodgepole-pine",
+          "note": "BC Compendium: medium-sized, occasionally >30 m tall."
+        },
+        {
+          "url": "https://research.fs.usda.gov/silvics/lodgepole-pine",
+          "note": "USDA Silvics of North America, lodgepole pine chapter."
+        }
+      ],
+      "notes": "Mature 20–30 m matches the Compendium's typical medium tree and the app fallback range. Old-growth max capped at 40 m, a height cited for the taller trees, not rare dog-hair stands (much shorter) or exceptional 45 m+ trees. Current app old 30 m is the floor of the proposed old-growth band. This species has no entry in tree_species_presets.json; the app uses the v2.6.7 fallback [15, 30]."
+    },
+    {
+      "key": "westernlarch",
+      "exporter": "western_larch",
+      "label": "Western larch",
+      "latin": "Larix occidentalis",
+      "family": "larch",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          12,
+          30
+        ],
+        "mature": [
+          30,
+          50
+        ],
+        "old_growth": [
+          50,
+          60
+        ]
+      },
+      "current_app": {
+        "young": 12,
+        "mature": 40,
+        "old_growth": 50,
+        "rule": "AGE_HEIGHT_M override (not the 0.6×min formula). Presets range is [30, 55], which would have given 18 / 43 / 55.",
+        "presets_height_m": [
+          30,
+          55
+        ],
+        "exporter_default_m": 40
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/westernlarch.htm",
+          "note": "BC Tree Book: can grow to 80 m tall and 850 years of age."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 30–55 m mature band. Exporter comment (v2.8.7, Darcy): mature 30–45 m."
+        }
+      ],
+      "notes": "Young starts at Darcy's current 12 m (the AGE_HEIGHT_M value). Mature 30–50 m covers the exporter note (30–45) and the 30–55 m preset band. Old-growth max capped at 60 m, not the Tree Book's 80 m figure, which is treated as an extreme. Current app old 50 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "alpinelarch",
+      "exporter": "alpine_larch",
+      "label": "Alpine larch",
+      "latin": "Larix lyallii",
+      "family": "larch",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          5,
+          10
+        ],
+        "mature": [
+          10,
+          15
+        ],
+        "old_growth": [
+          15,
+          25
+        ]
+      },
+      "current_app": {
+        "young": 6,
+        "mature": 15,
+        "old_growth": 20,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          10,
+          20
+        ],
+        "exporter_default_m": 18
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/alpinelarch.htm",
+          "note": "BC Tree Book: a small, often dwarfed or contorted tree that grows to 15 m tall."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference: average 12–15 m, max recorded 29 m (FEIS)."
+        }
+      ],
+      "notes": "Mature follows the Tree Book's typical 10–15 m. Old-growth max capped at 25 m, below the FEIS 29 m record. Windswept (3–10 m) and krummholz (0.5–2 m) variants in the presets file are excluded. Current app mature 15 m sits on the mature/old boundary; current old 20 m is inside the proposed old-growth band."
+    },
+    {
+      "key": "bigleafmaple",
+      "exporter": "bigleaf_maple",
+      "label": "Bigleaf maple",
+      "latin": "Acer macrophyllum",
+      "family": "spreading_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          8,
+          15
+        ],
+        "mature": [
+          15,
+          30
+        ],
+        "old_growth": [
+          30,
+          36
+        ]
+      },
+      "current_app": {
+        "young": 9,
+        "mature": 23,
+        "old_growth": 30,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          15,
+          30
+        ],
+        "exporter_default_m": 25
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/bigleafmaple.htm",
+          "note": "BC Tree Book: the largest maple in Canada, reaching heights of 36 m."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 15–30 m mature band."
+        }
+      ],
+      "notes": "Old-growth max capped at the Tree Book 36 m figure, not rarer ~40 m trees. Current app old 30 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "vinemaple",
+      "exporter": "vine_maple",
+      "label": "Vine maple",
+      "latin": "Acer circinatum",
+      "family": "clump_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          3,
+          6
+        ],
+        "mature": [
+          6,
+          8
+        ],
+        "old_growth": [
+          8,
+          12
+        ]
+      },
+      "current_app": {
+        "young": 3,
+        "mature": 6,
+        "old_growth": 8,
+        "rule": "ageHeight: 0.6×3 = 1.8, clamped to the 3 m minimum; mature midpoint 6; old range max 8",
+        "presets_height_m": [
+          3,
+          8
+        ],
+        "exporter_default_m": 6
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/vinemaple.htm",
+          "note": "BC Tree Book: a deciduous shrub or small tree, sometimes reaching a height of 20 m."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference / E-Flora: height 1–8 m; often a sprawling shrub or thicket."
+        }
+      ],
+      "notes": "Treated as a small tree, not the low thicket form. Old-growth max capped at 12 m, not the Tree Book's occasional 20 m. Shrubby stems under about 3 m are treated as sapling/shrub form and left out of Young. Current app values sit on the edges of these bands. The exporter already special-cases vine maple foliage; height is still the explicit app value."
+    },
+    {
+      "key": "redalder",
+      "exporter": "red_alder",
+      "label": "Red alder",
+      "latin": "Alnus rubra",
+      "family": "clump_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          8,
+          20
+        ],
+        "mature": [
+          20,
+          30
+        ],
+        "old_growth": [
+          30,
+          35
+        ]
+      },
+      "current_app": {
+        "young": 12,
+        "mature": 25,
+        "old_growth": 30,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          20,
+          30
+        ],
+        "exporter_default_m": 22
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/redalder.htm",
+          "note": "BC Tree Book: a medium-sized broad-leaf tree, up to 24 m tall; average life span 40 to 60 years."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 20–30 m mature band; old (60–100 yr) is open and broken."
+        }
+      ],
+      "notes": "Short-lived; 'old growth' here means a large, older alder, not a multi-century tree. Mature follows the 20–30 m preset band (a little above the Tree Book's 24 m). Old-growth max capped at 35 m, not rare ~40 m trees. Current app old 30 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "blackcottonwood",
+      "exporter": "black_cottonwood",
+      "label": "Black cottonwood",
+      "latin": "Populus trichocarpa",
+      "family": "tall_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          12,
+          30
+        ],
+        "mature": [
+          30,
+          50
+        ],
+        "old_growth": [
+          50,
+          60
+        ]
+      },
+      "current_app": {
+        "young": 18,
+        "mature": 40,
+        "old_growth": 50,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          30,
+          50
+        ],
+        "exporter_default_m": 38
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/blackcottonwood.htm",
+          "note": "BC Tree Book: on the coast, black cottonwoods can reach 50 m tall (balsam poplar usually only 25 m)."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 30–50 m mature band."
+        }
+      ],
+      "notes": "Mature follows the Tree Book / presets 30–50 m coastal tree. Old-growth max capped at 60 m (occasional Silvics height), not taller record trees. Current app old 50 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "tremblingaspen",
+      "exporter": "trembling_aspen",
+      "label": "Trembling aspen",
+      "latin": "Populus tremuloides",
+      "family": "clump_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          8,
+          15
+        ],
+        "mature": [
+          15,
+          25
+        ],
+        "old_growth": [
+          25,
+          30
+        ]
+      },
+      "current_app": {
+        "young": 9,
+        "mature": 20,
+        "old_growth": 25,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          15,
+          25
+        ],
+        "exporter_default_m": 18
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/tremblingaspen.htm",
+          "note": "BC Tree Book: grows up to 25 m tall; individual stems are relatively short-lived."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 15–25 m mature band."
+        }
+      ],
+      "notes": "Mature follows the Tree Book / presets 15–25 m. Old-growth max capped at 30 m for occasional large stems. Current app old 25 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "paperbirch",
+      "exporter": "paper_birch",
+      "label": "Paper birch",
+      "latin": "Betula papyrifera",
+      "family": "clump_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          8,
+          15
+        ],
+        "mature": [
+          15,
+          25
+        ],
+        "old_growth": [
+          25,
+          30
+        ]
+      },
+      "current_app": {
+        "young": 9,
+        "mature": 20,
+        "old_growth": 25,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          15,
+          25
+        ],
+        "exporter_default_m": 20
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/paperbirch.htm",
+          "note": "BC Tree Book: a small to medium-sized tree, often with many stems, up to 30 m tall."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 15–25 m mature band."
+        }
+      ],
+      "notes": "Mature 15–25 m from the presets / shape reference. Old-growth max capped at the Tree Book 30 m figure. Current app old 25 m is the floor of the proposed old-growth band."
+    },
+    {
+      "key": "garryoak",
+      "exporter": "garry_oak",
+      "label": "Garry oak",
+      "latin": "Quercus garryana",
+      "family": "spreading_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          6,
+          12
+        ],
+        "mature": [
+          12,
+          20
+        ],
+        "old_growth": [
+          20,
+          25
+        ]
+      },
+      "current_app": {
+        "young": 6,
+        "mature": 18,
+        "old_growth": 25,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          10,
+          25
+        ],
+        "exporter_default_m": 18
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/garryoak.htm",
+          "note": "BC Tree Book: grows up to 20 m tall."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 10–25 m mature band (includes taller Oregon white oak)."
+        }
+      ],
+      "notes": "Ranges are for British Columbia (Tree Book up to 20 m). Old-growth max capped at 25 m from the presets, not taller Oregon trees. Current app old 25 m is at that cap, so a later seed range should not push BC Garry oak past 25 m."
+    },
+    {
+      "key": "pacificmadrone",
+      "exporter": "pacific_madrone",
+      "label": "Pacific madrone",
+      "latin": "Arbutus menziesii",
+      "family": "spreading_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          6,
+          12
+        ],
+        "mature": [
+          12,
+          25
+        ],
+        "old_growth": [
+          25,
+          30
+        ]
+      },
+      "current_app": {
+        "young": 6,
+        "mature": 18,
+        "old_growth": 25,
+        "rule": "ageHeight: 0.6×range min / midpoint / range max",
+        "presets_height_m": [
+          10,
+          25
+        ],
+        "exporter_default_m": 16
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/arbutus.htm",
+          "note": "BC Tree Book (arbutus): a broadleaf evergreen tree, up to 30 m tall."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "Species-shape reference uses a 10–25 m mature band."
+        }
+      ],
+      "notes": "Mature 12–25 m covers typical coastal trees. Old-growth max capped at the Tree Book 30 m figure. Current app old 25 m is the floor of the proposed old-growth band. Often crooked or leaning; height is still the stem height used by the generator."
+    },
+    {
+      "key": "pacificdogwood",
+      "exporter": "pacific_dogwood",
+      "label": "Pacific dogwood",
+      "latin": "Cornus nuttallii",
+      "family": "clump_broadleaf",
+      "in_generator": true,
+      "proposed": {
+        "young": [
+          4,
+          8
+        ],
+        "mature": [
+          8,
+          15
+        ],
+        "old_growth": [
+          15,
+          20
+        ]
+      },
+      "current_app": {
+        "young": 4,
+        "mature": 10,
+        "old_growth": 13,
+        "rule": "AGE_HEIGHT_M override. Presets range is [6, 15], which would have given 4 / 11 / 15.",
+        "presets_height_m": [
+          6,
+          15
+        ],
+        "exporter_default_m": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.for.gov.bc.ca/hfd/library/documents/treebook/pacificdogwood.htm",
+          "note": "BC Tree Book: a small tree or shrub, up to 15 m tall."
+        },
+        {
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index",
+          "note": "App chip note and exporter comment (v2.8.7): understory tree 6–15 m."
+        }
+      ],
+      "notes": "Mature follows the Tree Book / chip note 8–15 m (understory). Old-growth max capped at 20 m for occasional larger trees, not treating 15 m as a hard ceiling. Current app old 13 m is still inside the mature band and below the proposed old-growth floor of 15 m — a real gap versus the Tree Book's 'up to 15 m'."
+    },
+    {
+      "key": "weepingwillow",
+      "exporter": "weeping_willow",
+      "label": "Weeping willow",
+      "latin": "Salix babylonica (and common planted hybrids such as Salix × sepulcralis)",
+      "family": "tall_broadleaf",
+      "family_note": "Queued as Timberline 0.1.84; not in the generator, presets, or exporter species enum on 2026-11-29. Family is a suggested hook (riparian / tall broadleaf), not yet in TREE_FAMILY.",
+      "in_generator": false,
+      "status": "queued_0.1.84",
+      "proposed": {
+        "young": [
+          3,
+          8
+        ],
+        "mature": [
+          8,
+          15
+        ],
+        "old_growth": [
+          15,
+          20
+        ]
+      },
+      "current_app": null,
+      "sources": [
+        {
+          "url": "https://landscapeplants.oregonstate.edu/plants/salix-babylonica",
+          "note": "Oregon State University Landscape Plants: usually grows to 30–40 ft (9–12 m)."
+        },
+        {
+          "url": "https://gardening.usask.ca/articles-and-lists/articles-plant-descriptions/trees/willow.php",
+          "note": "University of Saskatchewan: extremely rapid growing, reaches 30–50 ft (about 9–15 m)."
+        }
+      ],
+      "notes": "Planted in BC, not native. Parent's suggested 3–8 / 8–14 / 14–20 m is close; mature was widened to 8–15 m and old-growth to 15–20 m to match the 9–15 m extension figures. Old-growth max capped at 20 m, not the 20–25 m 'typical' sometimes given for larger hybrids (Tree Bee) or rare 25 m trees. Short-lived ornamental. Modder's plan is riparian placement along lakes, rivers and slow water in warmer valleys."
+    },
+    {
+      "key": "fanpalm",
+      "exporter": "fan_palm",
+      "label": "Fan palm",
+      "latin": "Washingtonia / Sabal palmetto (generic North American fan palm)",
+      "family": "palm",
+      "in_generator": true,
+      "status": "generic",
+      "proposed": {
+        "young": [4, 8],
+        "mature": [8, 15],
+        "old_growth": [15, 20]
+      },
+      "current_app": null,
+      "sources": [
+        {
+          "url": "https://plants.usda.gov/home/plantProfile?symbol=SAPA",
+          "note": "USDA PLANTS: Sabal palmetto, cabbage palmetto, native to the southeastern United States, commonly 10–20 m."
+        }
+      ],
+      "notes": "Generic fan palm for the public species list. Young 4–8 m, mature 8–15 m, old growth 15–20 m. Washingtonia can grow taller; the old-growth cap stays at 20 m so a street palm does not become a giant."
+    }
+  ]
+}

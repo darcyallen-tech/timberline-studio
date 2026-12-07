@@ -1,0 +1,260 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "tigerlily",
+ "display_name": "Columbia tiger lily",
+ "category": "flowers",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.98,
+  "spread_m": 0.07
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "nodding_bell",
+  "head_dome": 0.0,
+  "season": "bloom",
+  "base": "stem"
+ },
+ "silhouette": {
+  "overall_shape": "1-3 nodding orange flowers with dark spots and strongly recurved petals on arched pedicels near the top (nodding card, recurved cell)"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/tigerlily_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 0.85
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 1.1
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "tigerlily",
+  "variant_names": [
+   "tigerlily_1",
+   "tigerlily_2"
+  ],
+  "tf3_category": "pnw_fl_tigerlily",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_tigerlily",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Lilium columbianum. 1-3 nodding orange flowers with dark spots and strongly recurved petals on arched pedicels near the top (nodding card, recurved cell); whorled narrow lance leaves up the stem. _1 = tigerlily_imagine.png; _2 = tigerlily_alt_imagine.png: lighter apricot orange, slimmer stem, leaves spaced further apart.",
+ "exporter": {
+  "preset": "tigerlily",
+  "label": "Columbia tiger lily",
+  "height_m": 0.98,
+  "spread_m": 0.07,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "stem",
+  "head_shape": "nodding_bell",
+  "ref": "tigerlily_imagine.png",
+  "height_range": [
+   0.7,
+   1.2
+  ],
+  "lean_deg": [
+   4,
+   10
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "grass",
+   "leafB": "grass",
+   "basal": "grass",
+   "basal2": "grass",
+   "bract": "bract",
+   "collar": "bract"
+  },
+  "head_cells": {
+   "bell": "lily"
+  },
+  "colours": {
+   "bell": [
+    0.95,
+    0.48,
+    0.12
+   ],
+   "speck": [
+    0.35,
+    0.1,
+    0.08
+   ],
+   "tip": [
+    0.45,
+    0.15,
+    0.1
+   ],
+   "leaf": [
+    0.28,
+    0.44,
+    0.2
+   ],
+   "stem": [
+    0.3,
+    0.4,
+    0.22
+   ]
+  },
+  "stem_rgb": [
+   0.3,
+   0.4,
+   0.22
+  ],
+  "stem_leaves": 36,
+  "leaf_pattern": "whorl",
+  "leaf_span": [
+   0.1,
+   0.8
+  ],
+  "leaf_len": 0.1,
+  "leaf_w": 0.022,
+  "leaf_taper": 0.4,
+  "leaf_elev": [
+   30,
+   50
+  ],
+  "basal": 0,
+  "stem_r": 0.0045,
+  "pedicel": 0.1,
+  "pedicel_drop": -0.2,
+  "bell_mode": "top",
+  "bells": 2,
+  "bell_len": 0.1,
+  "bell_w": 0.09,
+  "bell_lift": 0.35,
+  "bell_tilt": 0.2,
+  "head_box": [
+   0.2,
+   0.04,
+   0.8,
+   0.24
+  ],
+  "leaf_box": [
+   0.35,
+   0.45,
+   0.65,
+   0.9
+  ],
+  "clumps": {
+   "small": {
+    "stems": 1,
+    "height_m": 0.85,
+    "spread_m": 0.03
+   },
+   "large": {
+    "stems": 3,
+    "height_m": 1.1,
+    "spread_m": 0.07,
+    "ref": "tigerlily_alt_imagine.png",
+    "stem_r": 0.0034,
+    "stem_leaves": 16,
+    "bells": 3,
+    "colours": {
+     "bell": [
+      0.98,
+      0.62,
+      0.32
+     ],
+     "speck": [
+      0.35,
+      0.1,
+      0.08
+     ],
+     "tip": [
+      0.45,
+      0.15,
+      0.1
+     ],
+     "leaf": [
+      0.28,
+      0.44,
+      0.2
+     ],
+     "stem": [
+      0.3,
+      0.4,
+      0.22
+     ]
+    }
+   }
+  }
+ }
+}

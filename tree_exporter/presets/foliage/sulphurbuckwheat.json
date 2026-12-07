@@ -1,0 +1,223 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "sulphurbuckwheat",
+ "display_name": "Sulphur buckwheat",
+ "category": "flowers",
+ "rig": "broadleaf_rosette",
+ "rig_code": "R4",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.28,
+  "spread_m": 0.04
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "flat_top",
+  "head_dome": 0.55,
+  "season": "bloom",
+  "base": "rosette"
+ },
+ "silhouette": {
+  "overall_shape": "Kara (overrides mat rig): rosette rig + dome head"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/sulphurbuckwheat_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 0.24
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 0.32
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "sulphurbuckwheat",
+  "variant_names": [
+   "sulphurbuckwheat_1",
+   "sulphurbuckwheat_2"
+  ],
+  "tf3_category": "pnw_fl_sulphurbuckwheat",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_sulphurbuckwheat",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Eriogonum umbellatum. Kara (overrides mat rig): rosette rig + dome head; 2-3 rosettes with several bare stalks; yellow puffball umbel with rusty-orange florets (separates from valerian); leafy whorl under the head; silvery grey-green leaves.",
+ "exporter": {
+  "preset": "sulphurbuckwheat",
+  "label": "Sulphur buckwheat",
+  "height_m": 0.28,
+  "spread_m": 0.04,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1300,
+  "base": "rosette",
+  "head_shape": "flat_top",
+  "ref": "sulphurbuckwheat_imagine.png",
+  "height_range": [
+   0.15,
+   0.4
+  ],
+  "lean_deg": [
+   6,
+   18
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "oval",
+   "leafB": "oval",
+   "basal": "oval",
+   "basal2": "oval",
+   "bract": "bract",
+   "collar": "bract"
+  },
+  "head_cells": {
+   "disc": "florets",
+   "side": "side"
+  },
+  "colours": {
+   "floret": [
+    0.96,
+    0.845,
+    0.144
+   ],
+   "floret2": [
+    0.9,
+    0.436,
+    0.135
+   ],
+   "floret2_share": 0.25,
+   "leaf": [
+    0.5,
+    0.55,
+    0.46
+   ],
+   "stem": [
+    0.48,
+    0.48,
+    0.36
+   ]
+  },
+  "stem_rgb": [
+   0.48,
+   0.48,
+   0.36
+  ],
+  "head_dome": 0.55,
+  "head_m": 0.1275,
+  "stem_leaves": 0,
+  "basal": 10,
+  "basal_len": 0.06,
+  "basal_w": 0.03,
+  "basal_elev": [
+   10,
+   30
+  ],
+  "stem_r": 0.0025,
+  "whorl": true,
+  "whorl_len": 0.03,
+  "leaf_tint": 0.7,
+  "head_box": [
+   0.25,
+   0.03,
+   0.75,
+   0.2
+  ],
+  "leaf_box": [
+   0.25,
+   0.78,
+   0.75,
+   0.96
+  ],
+  "clumps": {
+   "small": {
+    "stems": 4,
+    "height_m": 0.24,
+    "spread_m": 0.03,
+    "rosettes": 2,
+    "rosette_sep": 0.06
+   },
+   "large": {
+    "stems": 7,
+    "height_m": 0.32,
+    "spread_m": 0.04,
+    "rosettes": 3,
+    "rosette_sep": 0.075
+   }
+  },
+  "rosettes": 2,
+  "rosette_sep": 0.06
+ }
+}

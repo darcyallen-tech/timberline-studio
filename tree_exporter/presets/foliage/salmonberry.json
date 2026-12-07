@@ -1,0 +1,122 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "salmonberry",
+ "display_name": "Salmonberry",
+ "category": "shrubs",
+ "rig": "cane_mound",
+ "rig_code": "R1",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 1.8,
+  "spread_m": 0.4
+ },
+ "density": 1.0,
+ "rig_params": {
+  "leaf_droop": 0.55,
+  "berry": "gold",
+  "season": "berries"
+ },
+ "silhouette": {
+  "branch_angle_deg": 55,
+  "leaf_size": "medium",
+  "openness": 0.35,
+  "overall_shape": "arching mound"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/salmonberry_canes_grey.jpg",
+  "leaf_alt": "texgen/bush_refs/salmonberry_dense_grey.jpg",
+  "bark": "procedural (bush_cards)",
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 11
+  },
+  {
+   "n": 2,
+   "seed": 23
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   2000,
+   3000
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "salmonberry",
+  "variant_names": [
+   "salmonberry_1",
+   "salmonberry_2"
+  ],
+  "tf3_category": "pnw_fl_salmonberry",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_salmonberry",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "",
+ "exporter": {
+  "preset": "salmonberry",
+  "label": "Salmonberry",
+  "height_m": 1.8,
+  "spread_m": 0.4,
+  "density": 1.0,
+  "leaf_droop": 0.55,
+  "seed": 11,
+  "berry": "gold",
+  "season": "berries",
+  "lod0_budget": [
+   2000,
+   3000
+  ]
+ }
+}

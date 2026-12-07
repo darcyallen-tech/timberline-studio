@@ -1,0 +1,75 @@
+# Unsigned Windows portable build for a version tag (v1.0.0, v1.0.1, ...).
+# The exe is uploaded as a workflow artifact and as a draft GitHub release.
+# No signing certificate and no SignPath token are configured. v1.0 ships unsigned.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  portable-windows:
+    runs-on: windows-latest
+    env:
+      # electron-builder still writes the icon. With no certificate it skips
+      # signing instead of failing the job. SignPath signs a later artifact.
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the portable exe
+        run: npm run dist
+
+      - name: Upload the portable exe
+        uses: actions/upload-artifact@v4
+        id: portable
+        with:
+          name: TimberlineStudio-portable
+          path: release/TimberlineStudio-*-portable.exe
+          if-no-files-found: error
+
+      # SignPath Foundation signing is planned, not enabled.
+      # Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+      # Uncomment after the project is approved. Do not add the API token before that.
+      # - name: Submit SignPath signing request
+      #   uses: signpath/github-action-submit-signing-request@v1
+      #   with:
+      #     api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      #     organization-id: YOUR_ORGANIZATION_ID
+      #     project-slug: timberline-studio
+      #     signing-policy-slug: release-signing
+      #     artifact-configuration-slug: portable-exe
+      #     github-artifact-id: ${{ steps.portable.outputs.artifact-id }}
+      #     wait-for-completion: true
+      #     output-artifact-directory: signed
+
+      - name: Attach the exe to a draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(release/TimberlineStudio-*-portable.exe)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No portable exe was produced."
+            exit 1
+          fi
+          gh release create "${GITHUB_REF_NAME}" "${files[@]}" \
+            --draft \
+            --title "${GITHUB_REF_NAME}" \
+            --notes "Unsigned Windows portable build from the tag workflow. Code signing is planned (SignPath Foundation) and is not applied to this file. Windows SmartScreen may warn until you choose More info, then Run anyway."

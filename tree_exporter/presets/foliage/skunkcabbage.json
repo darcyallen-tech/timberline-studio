@@ -1,0 +1,181 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "skunkcabbage",
+ "display_name": "Skunk cabbage",
+ "category": "flowers",
+ "rig": "broadleaf_rosette",
+ "rig_code": "R4",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 1.0,
+  "spread_m": 1.2
+ },
+ "density": 1.0,
+ "rig_params": {
+  "mode": "rosette",
+  "leaf_shape": "paddle",
+  "crowns": 2,
+  "tilt_deg": [
+   8,
+   48
+  ],
+  "leaf_len": [
+   0.8,
+   1.05
+  ],
+  "leaf_w": 0.38,
+  "arch": 0.2,
+  "cup": 0.25,
+  "spathes": 2
+ },
+ "silhouette": {
+  "branch_angle_deg": 45,
+  "leaf_size": "huge",
+  "openness": 0.3,
+  "overall_shape": "big rosette"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   2000,
+   3300
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "skunkcabbage",
+  "variant_names": [
+   "skunkcabbage_1",
+   "skunkcabbage_2"
+  ],
+  "tf3_category": "pnw_fl_skunkcabbage",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_skunkcabbage",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "replaces_existing"
+  }
+ },
+ "notes": "leaves up to 1 m: bend/droop + 2-3 subdivision rows; yellow spathe tube/folded card; shrub budget",
+ "exporter": {
+  "preset": "skunkcabbage",
+  "label": "Skunk cabbage",
+  "height_m": 1.0,
+  "spread_m": 1.2,
+  "density": 1.0,
+  "seed": 1,
+  "lod0_budget": [
+   2000,
+   3300
+  ],
+  "lod0_target": 2600,
+  "mode": "rosette",
+  "leaf_shape": "paddle",
+  "leaf_rgb": [
+   0.27,
+   0.45,
+   0.12
+  ],
+  "leaf_rgb2": [
+   0.31,
+   0.5,
+   0.14
+  ],
+  "vein_rgb": [
+   0.45,
+   0.58,
+   0.25
+  ],
+  "gloss": 0.5,
+  "crowns": 2,
+  "crown_r": 0.045,
+  "base_r": 0.2,
+  "tilt_deg": [
+   8,
+   48
+  ],
+  "leaf_len": [
+   0.8,
+   1.05
+  ],
+  "leaf_w": 0.38,
+  "arch": 0.2,
+  "cup": 0.25,
+  "rows": 8,
+  "cols": 4,
+  "rows1": 3,
+  "spathes": 2,
+  "head_rgb": [
+   0.92,
+   0.8,
+   0.12
+  ],
+  "bark_rgb": [
+   0.35,
+   0.3,
+   0.15
+  ]
+ }
+}

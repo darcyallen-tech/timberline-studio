@@ -1,0 +1,1056 @@
+{
+ "exporter": "tree_exporter v2.6.10",
+ "note": "crown_width_frac = crown width / height (table); built = measured over seeds 300772/803061/379483 incl. +-10% width jitter",
+ "constants": {
+  "HEMLOCK_OLD_WIDTH": 0.37,
+  "PINE_YOUNG_WIDTH": 0.62,
+  "REDCEDAR_TIP_HIDE": 0.3,
+  "SLOPE_DEG": 30.0,
+  "FOLIAGE_FLOOR": 0.5,
+  "SLOPE_HANG": 0.35,
+  "black_cottonwood.default_leaf_fullness": 1.0
+ },
+ "species": {
+  "western_redcedar": {
+   "young": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.55,
+    "height_to_width": 1.82,
+    "dbh_radius_frac": 0.0126,
+    "trunk_dia_ratio_vs_mature": 0.573,
+    "foliage": "scale_spray",
+    "built": {
+     "H_m": 7.7,
+     "W_m_min": 4.04,
+     "W_m_max": 4.67,
+     "W_over_H_min": 0.525,
+     "W_over_H_max": 0.606,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.24,
+    "crown_width_frac": 0.34,
+    "height_to_width": 2.94,
+    "dbh_radius_frac": 0.022,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "scale_spray",
+    "built": {
+     "H_m": 35.0,
+     "W_m_min": 11.47,
+     "W_m_max": 13.04,
+     "W_over_H_min": 0.328,
+     "W_over_H_max": 0.373,
+     "cb_built": 0.24
+    }
+   },
+   "old_growth": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.47,
+    "crown_width_frac": 0.4,
+    "height_to_width": 2.5,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.364,
+    "foliage": "scale_spray",
+    "built": {
+     "H_m": 38.5,
+     "W_m_min": 15.27,
+     "W_m_max": 16.61,
+     "W_over_H_min": 0.397,
+     "W_over_H_max": 0.431,
+     "cb_built": 0.47
+    }
+   }
+  },
+  "shore_pine": {
+   "young": {
+    "height_m_default": 12.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.62,
+    "height_to_width": 1.61,
+    "dbh_radius_frac": 0.0154,
+    "trunk_dia_ratio_vs_mature": 0.77,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 3.5,
+     "W_m_min": 2.15,
+     "W_m_max": 2.35,
+     "W_over_H_min": 0.616,
+     "W_over_H_max": 0.671,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 12.0,
+    "crown_base_frac": 0.22,
+    "crown_width_frac": 0.5,
+    "height_to_width": 2.0,
+    "dbh_radius_frac": 0.02,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 12.0,
+     "W_m_min": 5.96,
+     "W_m_max": 6.49,
+     "W_over_H_min": 0.497,
+     "W_over_H_max": 0.541,
+     "cb_built": 0.22
+    }
+   },
+   "old_growth": {
+    "height_m_default": 12.0,
+    "crown_base_frac": 0.35,
+    "crown_width_frac": 0.6,
+    "height_to_width": 1.67,
+    "dbh_radius_frac": 0.038,
+    "trunk_dia_ratio_vs_mature": 1.9,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 13.2,
+     "W_m_min": 7.92,
+     "W_m_max": 8.61,
+     "W_over_H_min": 0.6,
+     "W_over_H_max": 0.652,
+     "cb_built": 0.35
+    }
+   }
+  },
+  "ponderosa_pine": {
+   "young": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.62,
+    "height_to_width": 1.61,
+    "dbh_radius_frac": 0.014,
+    "trunk_dia_ratio_vs_mature": 0.583,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 7.7,
+     "W_m_min": 4.66,
+     "W_m_max": 5.15,
+     "W_over_H_min": 0.605,
+     "W_over_H_max": 0.669,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.42,
+    "crown_width_frac": 0.48,
+    "height_to_width": 2.08,
+    "dbh_radius_frac": 0.024,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 35.0,
+     "W_m_min": 16.65,
+     "W_m_max": 18.14,
+     "W_over_H_min": 0.476,
+     "W_over_H_max": 0.518,
+     "cb_built": 0.42
+    }
+   },
+   "old_growth": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.55,
+    "crown_width_frac": 0.5,
+    "height_to_width": 2.0,
+    "dbh_radius_frac": 0.032,
+    "trunk_dia_ratio_vs_mature": 1.333,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 38.5,
+     "W_m_min": 18.89,
+     "W_m_max": 21.01,
+     "W_over_H_min": 0.491,
+     "W_over_H_max": 0.546,
+     "cb_built": 0.55
+    }
+   }
+  },
+  "subalpine_fir": {
+   "young": {
+    "height_m_default": 22.0,
+    "crown_base_frac": 0.0,
+    "crown_width_frac": 0.25,
+    "height_to_width": 4.0,
+    "dbh_radius_frac": 0.0091,
+    "trunk_dia_ratio_vs_mature": 0.569,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 4.84,
+     "W_m_min": 1.18,
+     "W_m_max": 1.34,
+     "W_over_H_min": 0.244,
+     "W_over_H_max": 0.276,
+     "cb_built": 0.0
+    }
+   },
+   "mature": {
+    "height_m_default": 22.0,
+    "crown_base_frac": 0.03,
+    "crown_width_frac": 0.2,
+    "height_to_width": 5.0,
+    "dbh_radius_frac": 0.016,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 22.0,
+     "W_m_min": 4.25,
+     "W_m_max": 4.88,
+     "W_over_H_min": 0.193,
+     "W_over_H_max": 0.222,
+     "cb_built": 0.03
+    }
+   },
+   "old_growth": {
+    "height_m_default": 22.0,
+    "crown_base_frac": 0.15,
+    "crown_width_frac": 0.185,
+    "height_to_width": 5.41,
+    "dbh_radius_frac": 0.02,
+    "trunk_dia_ratio_vs_mature": 1.25,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 24.2,
+     "W_m_min": 4.3,
+     "W_m_max": 5.01,
+     "W_over_H_min": 0.178,
+     "W_over_H_max": 0.207,
+     "cb_built": 0.15
+    }
+   }
+  },
+  "grand_fir": {
+   "young": {
+    "height_m_default": 45.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.56,
+    "height_to_width": 1.79,
+    "dbh_radius_frac": 0.0098,
+    "trunk_dia_ratio_vs_mature": 0.544,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 9.9,
+     "W_m_min": 5.34,
+     "W_m_max": 6.09,
+     "W_over_H_min": 0.539,
+     "W_over_H_max": 0.615,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 45.0,
+    "crown_base_frac": 0.06,
+    "crown_width_frac": 0.27,
+    "height_to_width": 3.7,
+    "dbh_radius_frac": 0.018,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 45.0,
+     "W_m_min": 11.6,
+     "W_m_max": 13.35,
+     "W_over_H_min": 0.258,
+     "W_over_H_max": 0.297,
+     "cb_built": 0.06
+    }
+   },
+   "old_growth": {
+    "height_m_default": 45.0,
+    "crown_base_frac": 0.35,
+    "crown_width_frac": 0.22,
+    "height_to_width": 4.55,
+    "dbh_radius_frac": 0.024,
+    "trunk_dia_ratio_vs_mature": 1.333,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 49.5,
+     "W_m_min": 13.29,
+     "W_m_max": 15.48,
+     "W_over_H_min": 0.268,
+     "W_over_H_max": 0.313,
+     "cb_built": 0.35
+    }
+   }
+  },
+  "douglas_fir": {
+   "young": {
+    "height_m_default": 50.0,
+    "crown_base_frac": 0.03,
+    "crown_width_frac": 0.56,
+    "height_to_width": 1.79,
+    "dbh_radius_frac": 0.0154,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 11.0,
+     "W_m_min": 5.93,
+     "W_m_max": 6.85,
+     "W_over_H_min": 0.539,
+     "W_over_H_max": 0.623,
+     "cb_built": 0.03
+    }
+   },
+   "mature": {
+    "height_m_default": 50.0,
+    "crown_base_frac": 0.22,
+    "crown_width_frac": 0.24,
+    "height_to_width": 4.17,
+    "dbh_radius_frac": 0.022,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 50.0,
+     "W_m_min": 11.74,
+     "W_m_max": 13.29,
+     "W_over_H_min": 0.235,
+     "W_over_H_max": 0.266,
+     "cb_built": 0.22
+    }
+   },
+   "old_growth": {
+    "height_m_default": 50.0,
+    "crown_base_frac": 0.62,
+    "crown_width_frac": 0.25,
+    "height_to_width": 4.0,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.364,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 55.0,
+     "W_m_min": 13.35,
+     "W_m_max": 15.21,
+     "W_over_H_min": 0.243,
+     "W_over_H_max": 0.277,
+     "cb_built": 0.62
+    }
+   }
+  },
+  "engelmann_spruce": {
+   "young": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.4,
+    "height_to_width": 2.5,
+    "dbh_radius_frac": 0.014,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 7.7,
+     "W_m_min": 3.0,
+     "W_m_max": 3.39,
+     "W_over_H_min": 0.389,
+     "W_over_H_max": 0.44,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.03,
+    "crown_width_frac": 0.171,
+    "height_to_width": 5.85,
+    "dbh_radius_frac": 0.02,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 35.0,
+     "W_m_min": 5.78,
+     "W_m_max": 6.63,
+     "W_over_H_min": 0.165,
+     "W_over_H_max": 0.19,
+     "cb_built": 0.03
+    }
+   },
+   "old_growth": {
+    "height_m_default": 35.0,
+    "crown_base_frac": 0.2,
+    "crown_width_frac": 0.16,
+    "height_to_width": 6.25,
+    "dbh_radius_frac": 0.026,
+    "trunk_dia_ratio_vs_mature": 1.3,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 38.5,
+     "W_m_min": 6.11,
+     "W_m_max": 6.97,
+     "W_over_H_min": 0.159,
+     "W_over_H_max": 0.181,
+     "cb_built": 0.2
+    }
+   }
+  },
+  "sitka_spruce": {
+   "young": {
+    "height_m_default": 55.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.52,
+    "height_to_width": 1.92,
+    "dbh_radius_frac": 0.0196,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 12.1,
+     "W_m_min": 6.19,
+     "W_m_max": 6.86,
+     "W_over_H_min": 0.512,
+     "W_over_H_max": 0.567,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 55.0,
+    "crown_base_frac": 0.15,
+    "crown_width_frac": 0.36,
+    "height_to_width": 2.78,
+    "dbh_radius_frac": 0.028,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 55.0,
+     "W_m_min": 19.51,
+     "W_m_max": 21.55,
+     "W_over_H_min": 0.355,
+     "W_over_H_max": 0.392,
+     "cb_built": 0.15
+    }
+   },
+   "old_growth": {
+    "height_m_default": 55.0,
+    "crown_base_frac": 0.3,
+    "crown_width_frac": 0.329,
+    "height_to_width": 3.04,
+    "dbh_radius_frac": 0.034,
+    "trunk_dia_ratio_vs_mature": 1.214,
+    "foliage": "bottlebrush",
+    "built": {
+     "H_m": 60.5,
+     "W_m_min": 22.45,
+     "W_m_max": 24.67,
+     "W_over_H_min": 0.371,
+     "W_over_H_max": 0.408,
+     "cb_built": 0.3
+    }
+   }
+  },
+  "lodgepole_pine": {
+   "young": {
+    "height_m_default": 25.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.62,
+    "height_to_width": 1.61,
+    "dbh_radius_frac": 0.0091,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 5.5,
+     "W_m_min": 3.41,
+     "W_m_max": 3.7,
+     "W_over_H_min": 0.619,
+     "W_over_H_max": 0.673,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 25.0,
+    "crown_base_frac": 0.56,
+    "crown_width_frac": 0.2,
+    "height_to_width": 5.0,
+    "dbh_radius_frac": 0.013,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 25.0,
+     "W_m_min": 4.9,
+     "W_m_max": 5.42,
+     "W_over_H_min": 0.196,
+     "W_over_H_max": 0.217,
+     "cb_built": 0.56
+    }
+   },
+   "old_growth": {
+    "height_m_default": 25.0,
+    "crown_base_frac": 0.7,
+    "crown_width_frac": 0.2,
+    "height_to_width": 5.0,
+    "dbh_radius_frac": 0.016,
+    "trunk_dia_ratio_vs_mature": 1.231,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 27.5,
+     "W_m_min": 5.67,
+     "W_m_max": 6.22,
+     "W_over_H_min": 0.206,
+     "W_over_H_max": 0.226,
+     "cb_built": 0.7
+    }
+   }
+  },
+  "western_hemlock": {
+   "young": {
+    "height_m_default": 40.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.51,
+    "height_to_width": 1.96,
+    "dbh_radius_frac": 0.014,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 8.8,
+     "W_m_min": 4.34,
+     "W_m_max": 4.34,
+     "W_over_H_min": 0.493,
+     "W_over_H_max": 0.493,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 40.0,
+    "crown_base_frac": 0.08,
+    "crown_width_frac": 0.37,
+    "height_to_width": 2.7,
+    "dbh_radius_frac": 0.02,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 40.0,
+     "W_m_min": 14.41,
+     "W_m_max": 14.41,
+     "W_over_H_min": 0.36,
+     "W_over_H_max": 0.36,
+     "cb_built": 0.08
+    }
+   },
+   "old_growth": {
+    "height_m_default": 40.0,
+    "crown_base_frac": 0.35,
+    "crown_width_frac": 0.37,
+    "height_to_width": 2.7,
+    "dbh_radius_frac": 0.028,
+    "trunk_dia_ratio_vs_mature": 1.4,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 44.0,
+     "W_m_min": 15.64,
+     "W_m_max": 15.64,
+     "W_over_H_min": 0.356,
+     "W_over_H_max": 0.356,
+     "cb_built": 0.35
+    }
+   }
+  },
+  "alpine_larch": {
+   "young": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.22,
+    "height_to_width": 4.55,
+    "dbh_radius_frac": 0.0126,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "tufted_needle"
+   },
+   "mature": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.1,
+    "crown_width_frac": 0.15,
+    "height_to_width": 6.67,
+    "dbh_radius_frac": 0.018,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "tufted_needle"
+   },
+   "old_growth": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.22,
+    "crown_width_frac": 0.4,
+    "height_to_width": 2.5,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.667,
+    "foliage": "tufted_needle"
+   }
+  },
+  "pacific_silver_fir": {
+   "young": {
+    "height_m_default": 45.0,
+    "crown_base_frac": 0.02,
+    "crown_width_frac": 0.54,
+    "height_to_width": 1.85,
+    "dbh_radius_frac": 0.0119,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 9.9,
+     "W_m_min": 5.12,
+     "W_m_max": 5.88,
+     "W_over_H_min": 0.517,
+     "W_over_H_max": 0.594,
+     "cb_built": 0.02
+    }
+   },
+   "mature": {
+    "height_m_default": 45.0,
+    "crown_base_frac": 0.08,
+    "crown_width_frac": 0.24,
+    "height_to_width": 4.17,
+    "dbh_radius_frac": 0.017,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 45.0,
+     "W_m_min": 10.39,
+     "W_m_max": 11.81,
+     "W_over_H_min": 0.231,
+     "W_over_H_max": 0.263,
+     "cb_built": 0.08
+    }
+   },
+   "old_growth": {
+    "height_m_default": 45.0,
+    "crown_base_frac": 0.08,
+    "crown_width_frac": 0.24,
+    "height_to_width": 4.17,
+    "dbh_radius_frac": 0.017,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "flat_needle",
+    "built": {
+     "H_m": 49.5,
+     "W_m_min": 12.01,
+     "W_m_max": 13.67,
+     "W_over_H_min": 0.243,
+     "W_over_H_max": 0.276,
+     "cb_built": 0.08
+    }
+   }
+  },
+  "western_larch": {
+   "young": {
+    "height_m_default": 50.0,
+    "crown_base_frac": 0.03,
+    "crown_width_frac": 0.22,
+    "height_to_width": 4.55,
+    "dbh_radius_frac": 0.014,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "tufted_needle"
+   },
+   "mature": {
+    "height_m_default": 50.0,
+    "crown_base_frac": 0.4,
+    "crown_width_frac": 0.15,
+    "height_to_width": 6.67,
+    "dbh_radius_frac": 0.02,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "tufted_needle",
+    "built": {
+     "H_m": 50.0,
+     "W_m_min": 7.29,
+     "W_m_max": 7.29,
+     "W_over_H_min": 0.146,
+     "W_over_H_max": 0.146,
+     "cb_built": 0.4
+    }
+   },
+   "old_growth": {
+    "height_m_default": 50.0,
+    "crown_base_frac": 0.6,
+    "crown_width_frac": 0.13,
+    "height_to_width": 7.69,
+    "dbh_radius_frac": 0.028,
+    "trunk_dia_ratio_vs_mature": 1.4,
+    "foliage": "tufted_needle"
+   }
+  },
+  "bigleaf_maple": {
+   "young": {
+    "height_m_default": 25.0,
+    "crown_base_frac": 0.22,
+    "crown_width_frac": 0.48,
+    "height_to_width": 2.08,
+    "dbh_radius_frac": 0.021,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "broadleaf"
+   },
+   "mature": {
+    "height_m_default": 25.0,
+    "crown_base_frac": 0.15,
+    "crown_width_frac": 0.85,
+    "height_to_width": 1.18,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf"
+   },
+   "old_growth": {
+    "height_m_default": 25.0,
+    "crown_base_frac": 0.18,
+    "crown_width_frac": 1.0,
+    "height_to_width": 1.0,
+    "dbh_radius_frac": 0.04,
+    "trunk_dia_ratio_vs_mature": 1.333,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 27.5,
+     "W_m_min": 26.16,
+     "W_m_max": 26.16,
+     "W_over_H_min": 0.951,
+     "W_over_H_max": 0.951,
+     "cb_built": 0.18
+    }
+   }
+  },
+  "garry_oak": {
+   "young": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.22,
+    "crown_width_frac": 0.8,
+    "height_to_width": 1.25,
+    "dbh_radius_frac": 0.0225,
+    "trunk_dia_ratio_vs_mature": 0.75,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 6.3,
+     "W_m_min": 4.82,
+     "W_m_max": 5.54,
+     "W_over_H_min": 0.766,
+     "W_over_H_max": 0.88,
+     "cb_built": 0.22
+    }
+   },
+   "mature": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.2,
+    "crown_width_frac": 0.9,
+    "height_to_width": 1.11,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 18.0,
+     "W_m_min": 15.55,
+     "W_m_max": 17.59,
+     "W_over_H_min": 0.864,
+     "W_over_H_max": 0.977,
+     "cb_built": 0.2
+    }
+   },
+   "old_growth": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.2,
+    "crown_width_frac": 1.45,
+    "height_to_width": 0.69,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 18.0,
+     "W_m_min": 25.02,
+     "W_m_max": 28.47,
+     "W_over_H_min": 1.39,
+     "W_over_H_max": 1.582,
+     "cb_built": 0.2
+    }
+   }
+  },
+  "pacific_madrone": {
+   "young": {
+    "height_m_default": 16.0,
+    "crown_base_frac": 0.2,
+    "crown_width_frac": 0.5,
+    "height_to_width": 2.0,
+    "dbh_radius_frac": 0.021,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 3.52,
+     "W_m_min": 1.88,
+     "W_m_max": 1.88,
+     "W_over_H_min": 0.533,
+     "W_over_H_max": 0.533,
+     "cb_built": 0.2
+    }
+   },
+   "mature": {
+    "height_m_default": 16.0,
+    "crown_base_frac": 0.2,
+    "crown_width_frac": 0.8,
+    "height_to_width": 1.25,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf"
+   },
+   "old_growth": {
+    "height_m_default": 16.0,
+    "crown_base_frac": 0.22,
+    "crown_width_frac": 0.95,
+    "height_to_width": 1.05,
+    "dbh_radius_frac": 0.04,
+    "trunk_dia_ratio_vs_mature": 1.333,
+    "foliage": "broadleaf"
+   }
+  },
+  "red_alder": {
+   "young": {
+    "height_m_default": 22.0,
+    "crown_base_frac": 0.2,
+    "crown_width_frac": 0.32,
+    "height_to_width": 3.12,
+    "dbh_radius_frac": 0.014,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 4.84,
+     "W_m_min": 1.52,
+     "W_m_max": 1.67,
+     "W_over_H_min": 0.314,
+     "W_over_H_max": 0.344,
+     "cb_built": 0.2
+    }
+   },
+   "mature": {
+    "height_m_default": 22.0,
+    "crown_base_frac": 0.28,
+    "crown_width_frac": 0.38,
+    "height_to_width": 2.63,
+    "dbh_radius_frac": 0.02,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 22.0,
+     "W_m_min": 8.21,
+     "W_m_max": 8.93,
+     "W_over_H_min": 0.373,
+     "W_over_H_max": 0.406,
+     "cb_built": 0.28
+    }
+   },
+   "old_growth": {
+    "height_m_default": 22.0,
+    "crown_base_frac": 0.35,
+    "crown_width_frac": 0.6,
+    "height_to_width": 1.67,
+    "dbh_radius_frac": 0.028,
+    "trunk_dia_ratio_vs_mature": 1.4,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 24.2,
+     "W_m_min": 14.23,
+     "W_m_max": 15.53,
+     "W_over_H_min": 0.588,
+     "W_over_H_max": 0.642,
+     "cb_built": 0.35
+    }
+   }
+  },
+  "trembling_aspen": {
+   "young": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.2,
+    "crown_width_frac": 0.32,
+    "height_to_width": 3.12,
+    "dbh_radius_frac": 0.014,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 3.96,
+     "W_m_min": 1.3,
+     "W_m_max": 1.43,
+     "W_over_H_min": 0.327,
+     "W_over_H_max": 0.361,
+     "cb_built": 0.2
+    }
+   },
+   "mature": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.42,
+    "crown_width_frac": 0.3,
+    "height_to_width": 3.33,
+    "dbh_radius_frac": 0.02,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 18.0,
+     "W_m_min": 5.35,
+     "W_m_max": 5.82,
+     "W_over_H_min": 0.297,
+     "W_over_H_max": 0.324,
+     "cb_built": 0.42
+    }
+   },
+   "old_growth": {
+    "height_m_default": 18.0,
+    "crown_base_frac": 0.48,
+    "crown_width_frac": 0.34,
+    "height_to_width": 2.94,
+    "dbh_radius_frac": 0.024,
+    "trunk_dia_ratio_vs_mature": 1.2,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 19.8,
+     "W_m_min": 6.67,
+     "W_m_max": 7.31,
+     "W_over_H_min": 0.337,
+     "W_over_H_max": 0.369,
+     "cb_built": 0.48
+    }
+   }
+  },
+  "vine_maple": {
+   "young": {
+    "height_m_default": 6.0,
+    "crown_base_frac": 0.1,
+    "crown_width_frac": 0.85,
+    "height_to_width": 1.18,
+    "dbh_radius_frac": 0.0175,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 3.5,
+     "W_m_min": 2.84,
+     "W_m_max": 3.24,
+     "W_over_H_min": 0.812,
+     "W_over_H_max": 0.926,
+     "cb_built": 0.1
+    }
+   },
+   "mature": {
+    "height_m_default": 6.0,
+    "crown_base_frac": 0.15,
+    "crown_width_frac": 1.15,
+    "height_to_width": 0.87,
+    "dbh_radius_frac": 0.025,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 6.0,
+     "W_m_min": 6.73,
+     "W_m_max": 7.54,
+     "W_over_H_min": 1.121,
+     "W_over_H_max": 1.257,
+     "cb_built": 0.15
+    }
+   },
+   "old_growth": {
+    "height_m_default": 6.0,
+    "crown_base_frac": 0.15,
+    "crown_width_frac": 1.3,
+    "height_to_width": 0.77,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.2,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 6.6,
+     "W_m_min": 8.31,
+     "W_m_max": 9.31,
+     "W_over_H_min": 1.259,
+     "W_over_H_max": 1.411,
+     "cb_built": 0.15
+    }
+   }
+  },
+  "paper_birch": {
+   "young": {
+    "height_m_default": 20.0,
+    "crown_base_frac": 0.22,
+    "crown_width_frac": 0.3,
+    "height_to_width": 3.33,
+    "dbh_radius_frac": 0.014,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 4.4,
+     "W_m_min": 1.28,
+     "W_m_max": 1.41,
+     "W_over_H_min": 0.292,
+     "W_over_H_max": 0.321,
+     "cb_built": 0.22
+    }
+   },
+   "mature": {
+    "height_m_default": 20.0,
+    "crown_base_frac": 0.25,
+    "crown_width_frac": 0.42,
+    "height_to_width": 2.38,
+    "dbh_radius_frac": 0.02,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 20.0,
+     "W_m_min": 8.37,
+     "W_m_max": 9.12,
+     "W_over_H_min": 0.418,
+     "W_over_H_max": 0.456,
+     "cb_built": 0.25
+    }
+   },
+   "old_growth": {
+    "height_m_default": 20.0,
+    "crown_base_frac": 0.3,
+    "crown_width_frac": 0.62,
+    "height_to_width": 1.61,
+    "dbh_radius_frac": 0.028,
+    "trunk_dia_ratio_vs_mature": 1.4,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 22.0,
+     "W_m_min": 13.32,
+     "W_m_max": 14.62,
+     "W_over_H_min": 0.605,
+     "W_over_H_max": 0.665,
+     "cb_built": 0.3
+    }
+   }
+  },
+  "black_cottonwood": {
+   "young": {
+    "height_m_default": 38.0,
+    "crown_base_frac": 0.3,
+    "crown_width_frac": 0.34,
+    "height_to_width": 2.94,
+    "dbh_radius_frac": 0.0154,
+    "trunk_dia_ratio_vs_mature": 0.7,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 8.36,
+     "W_m_min": 2.79,
+     "W_m_max": 3.06,
+     "W_over_H_min": 0.334,
+     "W_over_H_max": 0.366,
+     "cb_built": 0.3
+    }
+   },
+   "mature": {
+    "height_m_default": 38.0,
+    "crown_base_frac": 0.38,
+    "crown_width_frac": 0.55,
+    "height_to_width": 1.82,
+    "dbh_radius_frac": 0.022,
+    "trunk_dia_ratio_vs_mature": 1.0,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 38.0,
+     "W_m_min": 20.48,
+     "W_m_max": 22.6,
+     "W_over_H_min": 0.539,
+     "W_over_H_max": 0.595,
+     "cb_built": 0.38
+    }
+   },
+   "old_growth": {
+    "height_m_default": 38.0,
+    "crown_base_frac": 0.45,
+    "crown_width_frac": 0.62,
+    "height_to_width": 1.61,
+    "dbh_radius_frac": 0.03,
+    "trunk_dia_ratio_vs_mature": 1.364,
+    "foliage": "broadleaf",
+    "built": {
+     "H_m": 41.8,
+     "W_m_min": 25.58,
+     "W_m_max": 28.15,
+     "W_over_H_min": 0.612,
+     "W_over_H_max": 0.673,
+     "cb_built": 0.45
+    }
+   }
+  }
+ }
+}

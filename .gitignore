@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Build and package outputs (keep /build icons for electron-builder)
+dist/
+dist-electron/
+/release/
+out/
+*.tsbuildinfo
+
+# Backups and logs
+.backups/
+**/.backups/
+*.log
+
+# Texgen model weights, venv, and generated work
+texgen/models/
+texgen/.venv/
+texgen/work/
+
+# Model weight / binary ML extensions (any path)
+*.safetensors
+*.ckpt
+*.gguf
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Large binary exports (keep small test fixtures)
+*.fbx
+*.tga
+*.dds
+*.exe
+*.zip
+*.7z
+*.rar
+!scripts/fixtures/*.fbx
+
+# Exporter local dumps, version snapshots, and duplicate refs
+tree_exporter/_crown_test/
+tree_exporter/backups/
+tree_exporter/examples_out/
+tree_exporter/texgen_bush_refs/
+tree_exporter/_v288/
+
+# User data, caches, and local tool state
+.impeccable/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional local content packs (textures and Darcy's PNW pack). Not part of the public app.
+/packs/
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.local
+config.local.json
+**/config.local.json
+secrets/
+*.pem
+*.key
+id_rsa
+id_ed25519
+*.pfx
+*.p12

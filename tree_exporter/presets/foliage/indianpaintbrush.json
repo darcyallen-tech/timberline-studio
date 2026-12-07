@@ -1,0 +1,226 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "indianpaintbrush",
+ "display_name": "Indian paintbrush",
+ "category": "flowers",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.42,
+  "spread_m": 0.07
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "spike",
+  "head_dome": 0.0,
+  "season": "bloom",
+  "base": "stem"
+ },
+ "silhouette": {
+  "overall_shape": "Kara: red is on the bracts, gradient red top fading to green lower"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/indianpaintbrush_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 0.34
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 0.5
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "indianpaintbrush",
+  "variant_names": [
+   "indianpaintbrush_1",
+   "indianpaintbrush_2"
+  ],
+  "tf3_category": "pnw_fl_indianpaintbrush",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_indianpaintbrush",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Castilleja miniata. Kara: red is on the bracts, gradient red top fading to green lower; single spike card over spiky lobed leaves; loose clump 3-5 stems 0.3-0.5 m; reddish stem.",
+ "exporter": {
+  "preset": "indianpaintbrush",
+  "label": "Indian paintbrush",
+  "height_m": 0.42,
+  "spread_m": 0.07,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "stem",
+  "head_shape": "spike",
+  "ref": "indianpaintbrush_imagine.png",
+  "height_range": [
+   0.25,
+   0.55
+  ],
+  "lean_deg": [
+   6,
+   14
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "lobed",
+   "leafB": "lance",
+   "basal": "lance",
+   "basal2": "lance",
+   "bract": "bract",
+   "collar": "bract"
+  },
+  "head_cells": {
+   "head": "spike"
+  },
+  "colours": {
+   "spike_lo": [
+    0.4,
+    0.42,
+    0.2
+   ],
+   "spike_hi": [
+    1.0,
+    0.12,
+    0.05
+   ],
+   "grad_lo": 0.05,
+   "grad_hi": 0.55,
+   "leaf": [
+    0.32,
+    0.42,
+    0.2
+   ],
+   "stem": [
+    0.48,
+    0.3,
+    0.22
+   ]
+  },
+  "stem_rgb": [
+   0.48,
+   0.3,
+   0.22
+  ],
+  "stem_leaves": 10,
+  "leaf_pattern": "alternate",
+  "leaf_span": [
+   0.06,
+   0.74
+  ],
+  "leaf_len": 0.06,
+  "leaf_w": 0.022,
+  "leaf_taper": 0.3,
+  "leaf_elev": [
+   35,
+   60
+  ],
+  "basal": 9,
+  "basal_len": 0.09,
+  "basal_w": 0.03,
+  "basal_elev": [
+   30,
+   55
+  ],
+  "stem_r": 0.0035,
+  "head_frac": 0.34,
+  "head_w_m": 0.075,
+  "head_box": [
+   0.3,
+   0.02,
+   0.7,
+   0.15
+  ],
+  "leaf_box": [
+   0.35,
+   0.4,
+   0.65,
+   0.8
+  ],
+  "clumps": {
+   "small": {
+    "stems": 3,
+    "height_m": 0.34,
+    "spread_m": 0.04
+   },
+   "large": {
+    "stems": 5,
+    "height_m": 0.5,
+    "spread_m": 0.07
+   }
+  }
+ }
+}

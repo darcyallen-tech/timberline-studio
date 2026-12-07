@@ -1,0 +1,157 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "heathermat",
+ "display_name": "Heather mat",
+ "category": "groundcover",
+ "rig": "mat",
+ "rig_code": "R6",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.2,
+  "spread_m": 1.0
+ },
+ "density": 1.0,
+ "rig_params": {
+  "card_m": 0.2,
+  "rim_frac": 0.3,
+  "runners": 5,
+  "dome": 0.6,
+  "lobes": 3
+ },
+ "silhouette": {
+  "branch_angle_deg": 80,
+  "leaf_size": "needle",
+  "openness": 0.2,
+  "overall_shape": "low mat"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "heathermat",
+  "variant_names": [
+   "heathermat_1",
+   "heathermat_2"
+  ],
+  "tf3_category": "pnw_fl_heathermat",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_heathermat",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "replaces_existing"
+  }
+ },
+ "notes": "pink tint",
+ "exporter": {
+  "preset": "heathermat",
+  "label": "Heather mat",
+  "height_m": 0.2,
+  "spread_m": 1.0,
+  "density": 1.0,
+  "seed": 1,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1150,
+  "leaf_size": "needle",
+  "openness": 0.2,
+  "leaf_rgb": [
+   0.24,
+   0.34,
+   0.17
+  ],
+  "bark_rgb": [
+   0.38,
+   0.28,
+   0.2
+  ],
+  "accent_rgb": [
+   0.85,
+   0.45,
+   0.65
+  ],
+  "accent_frac": 0.5,
+  "accent_px": 3,
+  "crown_density": 2.2,
+  "card_m": 0.2,
+  "rim_frac": 0.3,
+  "runners": 5,
+  "dome": 0.6,
+  "lobes": 3,
+  "lobe_style": "creep",
+  "lobe_len": [
+   0.5,
+   1.0
+  ],
+  "lobe_floor": 0.32
+ },
+ "polish_0126c": "Kara (0.1.26c): heather outline lobed like the other mats - lobes=3, lobe_style=creep, lobe_len=[0.5, 1.0], lobe_floor=0.32"
+}

@@ -1,0 +1,12 @@
+Reference images (Wikimedia Commons, 960px thumbnails, fetched 2026-10-27):
+ref_fern.jpg  File:02 Sword fern 6870.jpg  (Category:Polystichum munitum)  CC BY-SA 4.0  https://commons.wikimedia.org/wiki/File:02_Sword_fern_6870.jpg
+ref_bark.jpg  File:Douglas Fir bark, Dawyck.JPG  Public domain (User:Rosser1954)  https://commons.wikimedia.org/wiki/File:Douglas_Fir_bark,_Dawyck.JPG
+ref_rock.jpg  File:Granite, Edmunds, Washington glacial erratic closeup.JPG  CC BY-SA 4.0  https://commons.wikimedia.org/wiki/File:Granite,_Edmunds,_Washington_glacial_erratic_closeup.JPG
+Used only as test conditioning images; not shipped.
+Crops (*_crop.png): fern = right 2/3 without the trail post; bark = centre; rock = upper speckled area.
+
+ref_fir.jpg / ref_fir_crop.png: Wikimedia Commons "2023-06-29 18 55 34 Douglas Fir foliage along Windybush Way in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg" by Famartin, CC BY-SA 4.0 (1280px thumb, centre crop 512).
+
+ref_cedar.jpg / ref_cedar_crop.png: 'Thuja plicata foliage.JPG' by Crusier, Wikimedia Commons, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Thuja_plicata_foliage.JPG (1280px thumb; crop = centre square resized to 512)
+
+shape_flat_spray.png / shape_low_mounded_bush.png: Kara's silhouette init images (07_flat_spray, 03_low_mounded_bush), project-made, used as Klein second-reference shape guides for cedar / low bush.

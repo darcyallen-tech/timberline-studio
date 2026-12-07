@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "_doc": "Texture generator model registry. Add a model = add an entry here + a runner in texgen_service.py RUNNERS (keyed by 'runner'). Paths are relative to texgen/. sizeGB = decimal GB of the download (diffusers files only). vramGB = measured peak reserved on an RTX 5070 Ti (CPU offload where noted).",
+  "useCases": {
+    "surface": { "label": "Surfaces (tileable ground, rock, bark)", "suggested": "sd15", "presetSuggested": { "ground": "flux2-klein-4b" } },
+    "foliage": { "label": "Foliage cards (grass, fern, shrubs)", "suggested": "flux2-klein-4b" }
+  },
+  "models": [
+    {
+      "id": "sd15",
+      "name": "Stable Diffusion 1.5",
+      "runner": "sd15",
+      "sizeGB": 2.13,
+      "licence": "CreativeML Open RAIL-M",
+      "vramGB": 5.5,
+      "path": "models/sd15",
+      "check": ["model_index.json", "unet/diffusion_pytorch_model.fp16.safetensors"],
+      "source": { "type": "hf", "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+        "allow": ["model_index.json", "scheduler/*", "tokenizer/*", "text_encoder/config.json", "text_encoder/model.fp16.safetensors", "unet/config.json", "unet/diffusion_pytorch_model.fp16.safetensors", "vae/config.json", "vae/diffusion_pytorch_model.fp16.safetensors", "feature_extractor/*"] },
+      "capabilities": { "t2i": true, "reference": true, "referenceVia": "ip-adapter", "tile": true, "controlnet": true, "negativePrompt": true },
+      "suggestedFor": ["surface"],
+      "removable": false,
+      "notes": "Native tiling (circular padding), LCM fast preview, inpaint Make tileable, ControlNet silhouettes and IP-Adapter use the extra SD1.5 folders (sd15-inpaint, lcm-lora-sdv1-5, controlnet-scribble, ip-adapter)."
+    },
+    {
+      "id": "flux2-klein-4b",
+      "name": "FLUX.2 [klein] 4B",
+      "runner": "klein",
+      "sizeGB": 15.98,
+      "licence": "Apache 2.0",
+      "vramGB": 9.4,
+      "path": "models/flux2-klein-4b",
+      "check": ["model_index.json", "transformer/config.json", "vae/config.json"],
+      "source": { "type": "hf", "repo": "black-forest-labs/FLUX.2-klein-4B",
+        "allow": ["model_index.json", "LICENSE.md", "README.md", "scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "vae/*"] },
+      "capabilities": { "t2i": true, "reference": true, "referenceVia": "image", "tile": false, "controlnet": false, "negativePrompt": false },
+      "defaults": { "steps": 4, "guidance": 1.0, "dtype": "bfloat16", "offload": "model" },
+      "suggestedFor": ["foliage"],
+      "removable": true,
+      "notes": "bf16 + model CPU offload, 4 steps, guidance 1.0, no negative prompt. Reference photo passed directly. Surfaces: Make tileable + seam check + lighting-gradient check always run (no native tiling)."
+    },
+    {
+      "id": "moss",
+      "name": "MOSS-Image SFT",
+      "runner": "moss",
+      "sizeGB": 7.34,
+      "licence": "Apache-2.0",
+      "vramGB": 6,
+      "path": "models/moss",
+      "externalWeights": true,
+      "removable": false,
+      "check": [],
+      "weights": {
+        "rootEnv": "TIMBERLINE_MOSS_ROOT",
+        "roots": [],
+        "transformer": "diffusion_models/moss_image_sft_int8_convrot.safetensors",
+        "vae": "vae/flux2-vae_small.safetensors",
+        "textEncoder": "text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+        "tokenizerDir": "text_encoders/qwen3.5_9b_tokenizer"
+      },
+      "source": { "type": "hf", "repo": "Comfy-Org/MOSS-Image", "allow": ["text_encoders/qwen3.5_9b_w4a8_gptq.safetensors"] },
+      "capabilities": { "t2i": true, "reference": true, "referenceVia": "prompt-rewriter", "tile": false, "controlnet": false, "negativePrompt": false },
+      "defaults": { "steps": 20, "guidance": 3.0, "offload": "block", "ditMode": "auto", "schedule": "standard", "enhancer": false, "rewriterMode": "auto" },
+      "memory": { "loadRamGB": 22, "ramTotalMinGB": 24, "ramTotalGB": 32, "ramFreeMinGB": 20, "ramFreeGB": 24, "ceilingPct": 80, "residentFreeGB": 12 },
+      "lora": {
+        "id": "dmd8",
+        "name": "MOSS-Image SFT 8-step DMD",
+        "repo": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+        "file": "lora.safetensors",
+        "dest": "loras/moss_image_sft_8step_dmd.safetensors",
+        "licence": "Apache-2.0",
+        "base": "OpenMOSS-Team/MOSS-Image-SFT",
+        "steps": 8,
+        "guidance": 1.0,
+        "strength": 1.0
+      },
+      "suggestedFor": [],
+      "notes": "Apache-2.0. Reuses the ComfyUI INT8 DiT and FLUX.2 small VAE; the W4A8 Qwen3.5 encoder stays in that folder and is not copied. Prompt Rewriter defaults off. When the panel toggle is on, Qwen rewrites the positive prompt with the LM head in qwen3.5_9b_w4a8_gptq.safetensors. The language model, LM head, and vision tower are one cached copy shared with the text encoder. Keep model loaded retains that copy; turning it off releases it after the rewrite. Auto keeps that rewrite on the GPU, with KV cache, when about 9 GB is free after the DiT is offloaded; otherwise it streams one layer at a time. A reference photo is read by the Qwen3.5 vision tower inside the Prompt Rewriter. Not the default model. Auto keeps the dequantized DiT on the GPU for 512 and 512x768 when about 12 GB of VRAM is free, and uses block offload for 1024 or a smaller GPU. The optional 8-step DMD LoRA is Apache-2.0 from lodestones and is a separate download on the ComfyUI disk."
+    }
+  ]
+}

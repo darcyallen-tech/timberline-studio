@@ -1,0 +1,353 @@
+{
+ "generated": "2026-11-18",
+ "source": "published staging_area packs pnw_conifers_interior, pnw_conifers_coastal, pnw_broadleaf_shrubs, pnw_ground_assets",
+ "models": 407,
+ "bases": {
+  "alpinelarch": 6100,
+  "antelopebrush": 6301,
+  "arrowleafbalsamroot": 6303,
+  "beaverdam": 7261,
+  "beaverlodge": 7261,
+  "bigleafmaple": 6120,
+  "bigsagebrush": 6305,
+  "blackcottonwood": 6140,
+  "blackhuckleberry": 6307,
+  "bluebunchwheatgrass": 6309,
+  "browneyedsusan": 6311,
+  "cattail": 6313,
+  "columbiatigerlily": 6315,
+  "commonjuniper": 6317,
+  "deciduousshrub": 6319,
+  "douglasfir": 6160,
+  "dwarfwillow": 6321,
+  "engelmannspruce": 6180,
+  "evergreenshrub": 6323,
+  "fern": 6325,
+  "fireweed": 6327,
+  "floweringbush": 6329,
+  "foxglove": 6331,
+  "garryoak": 6200,
+  "grandfir": 6220,
+  "grassclump": 6333,
+  "grasssedgetussock": 6335,
+  "hairymanzanita": 6337,
+  "heathermat": 6339,
+  "himalayanblackberry": 6469,
+  "horsetail": 6341,
+  "indianpaintbrush": 6343,
+  "kinggentian": 6345,
+  "kinnikinnick": 6347,
+  "labradortea": 6349,
+  "leafybractaster": 6351,
+  "lodgepolepine": 6240,
+  "lowgroundcovermat": 6353,
+  "meadowarnica": 6355,
+  "oregongrape": 6357,
+  "pacificdogwood": 6359,
+  "pacificmadrone": 6260,
+  "pacificsilverfir": 6368,
+  "paperbirch": 6280,
+  "pinegrass": 6377,
+  "pnw_driftwood": 7364,
+  "pnw_log_knotted": 7301,
+  "pnw_log_natural": 7304,
+  "pnw_log_sawn": 7307,
+  "pnw_rock_cliff_overhang_boulder_massive": 7310,
+  "pnw_rock_cliff_overhang_boulder_medium": 7313,
+  "pnw_rock_cliff_overhang_boulder_small": 7316,
+  "pnw_rock_coast_big": 7377,
+  "pnw_rock_coast_mid": 7375,
+  "pnw_rock_coast_small": 7373,
+  "pnw_rock_faceted_chunk_boulder_medium": 7320,
+  "pnw_rock_granite_boulder_medium": 7323,
+  "pnw_rock_granite_boulder_small": 7326,
+  "pnw_rock_kootenay_big": 7383,
+  "pnw_rock_kootenay_mid": 7381,
+  "pnw_rock_kootenay_small": 7379,
+  "pnw_rock_lumpy_boulder_boulder_large": 7329,
+  "pnw_rock_lumpy_boulder_boulder_medium": 7333,
+  "pnw_rock_lumpy_boulder_boulder_small": 7334,
+  "pnw_rock_okanagan_big": 7389,
+  "pnw_rock_okanagan_mid": 7387,
+  "pnw_rock_okanagan_small": 7385,
+  "pnw_rock_shale_boulder_medium": 7338,
+  "pnw_rock_shale_boulder_small": 7341,
+  "pnw_rock_shale_talus_medium": 7344,
+  "pnw_rock_volcanic_boulder_large": 7347,
+  "pnw_rock_volcanic_boulder_medium": 7349,
+  "pnw_rock_volcanic_boulder_small": 7352,
+  "pnw_snag": 7367,
+  "pnw_stump_knotted": 7355,
+  "pnw_stump_natural": 7358,
+  "pnw_stump_sawn": 7361,
+  "ponderosapine": 6300,
+  "pricklypear": 6379,
+  "pricklyrose": 6381,
+  "rabbitbrush": 6472,
+  "redalder": 6320,
+  "redhuckleberry": 6383,
+  "redosierdogwood": 6385,
+  "salal": 6387,
+  "salmonberry": 6389,
+  "saskatoon": 6391,
+  "scoulershawkweed": 6393,
+  "sedgetussock": 6395,
+  "shootingstar": 6397,
+  "shorepine": 6340,
+  "sitkaspruce": 6360,
+  "sitkavalerian": 6399,
+  "skunkcabbage": 6401,
+  "snowberry": 6403,
+  "snowbrush": 6405,
+  "subalpinefir": 6380,
+  "swordfern": 6407,
+  "thimbleberry": 6409,
+  "treebranch": 7181,
+  "tremblingaspen": 6400,
+  "vinemaple": 6420,
+  "vinemapleshrub": 6411,
+  "westernhemlock": 6440,
+  "westernlarch": 6413,
+  "westernpasqueflower": 6422,
+  "westernredcedar": 6460,
+  "willowclump": 6424,
+  "yarrow": 6426
+ },
+ "layouts": {
+  "pacificdogwood": [
+   "mature",
+   "oldgrowth",
+   "young"
+  ],
+  "pacificsilverfir": [
+   "mature",
+   "oldgrowth",
+   "young"
+  ],
+  "westernlarch": [
+   "mature",
+   "oldgrowth",
+   "young"
+  ]
+ },
+ "mismatches": [],
+ "duplicates": [
+  {
+   "order": "pnw_conifers_coastal:6368",
+   "models": [
+    "pacificsilverfir_mature_01",
+    "sitkaspruce_young_03"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6320",
+   "models": [
+    "deciduousshrub_02",
+    "redalder_oldgrowth_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6321",
+   "models": [
+    "dwarfwillow_01",
+    "redalder_oldgrowth_02"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6322",
+   "models": [
+    "dwarfwillow_02",
+    "redalder_oldgrowth_03"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6323",
+   "models": [
+    "evergreenshrub_01",
+    "redalder_mature_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6324",
+   "models": [
+    "evergreenshrub_02",
+    "redalder_mature_02"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6325",
+   "models": [
+    "fern_01",
+    "redalder_mature_03"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6326",
+   "models": [
+    "fern_02",
+    "redalder_young_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6327",
+   "models": [
+    "fireweed_01",
+    "redalder_young_02"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6328",
+   "models": [
+    "fireweed_02",
+    "redalder_young_03"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6400",
+   "models": [
+    "sitkavalerian_02",
+    "tremblingaspen_oldgrowth_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6401",
+   "models": [
+    "skunkcabbage_01",
+    "tremblingaspen_oldgrowth_02"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6402",
+   "models": [
+    "skunkcabbage_02",
+    "tremblingaspen_oldgrowth_03"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6403",
+   "models": [
+    "snowberry_01",
+    "tremblingaspen_mature_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6404",
+   "models": [
+    "snowberry_02",
+    "tremblingaspen_mature_02"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6405",
+   "models": [
+    "snowbrush_01",
+    "tremblingaspen_mature_03"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6406",
+   "models": [
+    "snowbrush_02",
+    "tremblingaspen_young_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6407",
+   "models": [
+    "swordfern_01",
+    "tremblingaspen_young_02"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6408",
+   "models": [
+    "swordfern_02",
+    "tremblingaspen_young_03"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6423",
+   "models": [
+    "vinemaple_mature_01",
+    "westernpasqueflower_02"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6424",
+   "models": [
+    "vinemaple_mature_02",
+    "willowclump_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6425",
+   "models": [
+    "vinemaple_mature_03",
+    "willowclump_02"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6422",
+   "models": [
+    "vinemaple_oldgrowth_03",
+    "westernpasqueflower_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6426",
+   "models": [
+    "vinemaple_young_01",
+    "yarrow_01"
+   ]
+  },
+  {
+   "order": "pnw_broadleaf_shrubs:6427",
+   "models": [
+    "vinemaple_young_02",
+    "yarrow_02"
+   ]
+  },
+  {
+   "order": "pnw_ground_assets:7261",
+   "models": [
+    "beaverdam_1",
+    "beaverlodge_1"
+   ]
+  },
+  {
+   "order": "pnw_ground_assets:7262",
+   "models": [
+    "beaverdam_2",
+    "beaverlodge_2"
+   ]
+  },
+  {
+   "order": "pnw_ground_assets:7375",
+   "models": [
+    "pnw_rock_coast_mid_01",
+    "pnw_snag_09"
+   ]
+  },
+  {
+   "order": "pnw_ground_assets:7376",
+   "models": [
+    "pnw_rock_coast_mid_02",
+    "pnw_snag_10"
+   ]
+  },
+  {
+   "order": "pnw_ground_assets:7373",
+   "models": [
+    "pnw_rock_coast_small_01",
+    "pnw_snag_07"
+   ]
+  },
+  {
+   "order": "pnw_ground_assets:7374",
+   "models": [
+    "pnw_rock_coast_small_02",
+    "pnw_snag_08"
+   ]
+  }
+ ]
+}

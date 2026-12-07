@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rock_exporter/param_schema.json",
+  "title": "GN_Rock_Boulder_v01 export params",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seed",
+    "preset",
+    "size_x",
+    "size_y",
+    "size_z",
+    "smooth_jagged",
+    "overhang",
+    "cracks",
+    "face_budget"
+  ],
+  "properties": {
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "default": 42,
+      "description": "Deterministic seed for all GN noise / voronoi (and bake material offset)."
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "river_round_granite",
+        "volcanic",
+        "shale_slab",
+        "cliff_overhang",
+        "lumpy_boulder",
+        "faceted_chunk"
+      ],
+      "default": "river_round_granite",
+      "description": "Character DNA multipliers for jagged / overhang / crack / aniso. lumpy_boulder and faceted_chunk added 2026-10-23."
+    },
+    "size_x": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 1.0,
+      "description": "Metres (X)."
+    },
+    "size_y": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 1.0,
+      "description": "Metres (Y)."
+    },
+    "size_z": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 1.0,
+      "description": "Metres (Z)."
+    },
+    "smooth_jagged": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45,
+      "description": "0 = river-smooth, 1 = jagged rubble."
+    },
+    "overhang": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0,
+      "description": "Hillside outcrop strength (GN Overhang Bias \u00d7 preset gain): front shelf + undercut toward a seeded downhill direction (Blender +Y \u00b135\u00b0) and a thinning back wedge meant to be buried in the slope. 0 = identical to the pre-outcrop output."
+    },
+    "cracks": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.25,
+      "description": "Crack density; maps to GN Crack Density."
+    },
+    "face_budget": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 30000,
+      "default": 5000,
+      "description": "LOD0 face target (ico subdiv steps). Small rocks ~5k; cliff ~15\u201320k."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\-]+$",
+      "description": "Pack id / file stem. Material becomes {name}|PN. Default rock_{preset}_{seed}."
+    },
+    "out_dir": {
+      "type": "string",
+      "description": "Output root; pack written to {out_dir}/{name}/."
+    },
+    "texture_res": {
+      "type": "integer",
+      "enum": [
+        512,
+        1024,
+        2048
+      ],
+      "default": 1024,
+      "description": "Square bake resolution for alb/nrm/mga."
+    },
+    "rock_style": {
+      "type": "string",
+      "enum": ["classic", "jagged"],
+      "default": "classic",
+      "description": "Timberline 0.1.65. jagged = convex hull cut by 6-15 seeded planes, crisp edges split at sharp_angle, edge wear + crack AO in the bake (rock_fracture.py). classic / absent = the original GN rock (legacy rocks unchanged). The app defaults NEW rocks to jagged."
+    },
+    "jagged_slabs": {
+      "type": "string",
+      "enum": ["auto", "on", "off"],
+      "default": "auto",
+      "description": "jagged only: layered tilted slabs. auto = spires."
+    },
+    "sharp_angle": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 60,
+      "default": 30,
+      "description": "jagged only: edges sharper than this (degrees) get split normals."
+    },
+    "bake_samples": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 256,
+      "default": 24,
+      "description": "Cycles samples per bake pass (16\u201332 for a faster bake)."
+    },
+    "bury_depth": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 2.0,
+      "default": 0.0,
+      "description": "Metres, typically <= 0. Origin stays ground-centre XY (0,0,0); mesh is translated by (0,0,bury_depth) after grounding so z_min \u2248 bury_depth. 0 = flush on ground; -0.5 = sunk half a metre (hillside / half-buried). Small positive (<=2) floats it; values outside range are clamped by export_rock.py."
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "boulder",
+        "slab",
+        "columnar_basalt",
+        "talus",
+        "tor",
+        "split_boulder",
+        "cliff_chunk",
+        "spire",
+        "stepped_block",
+        "stacked_ledge",
+        "pebble_pile",
+        "boulder_cluster",
+        "rubble_scatter"
+      ],
+      "default": "boulder",
+      "description": "Base shape family. boulder = original GN ico path (unchanged). Others are built by rock_shapes.py (unit-box base, voxel-remeshed to ~face_budget tris) and fed to the same GN noise / cracks / outcrop / grounding. Multi-piece shapes always export ONE joined mesh `rock` per LOD."
+    },
+    "piece_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "default": 0,
+      "description": "Pieces for multi-piece shapes; 0 = auto (seeded). slab layers 3\u20134, columnar_basalt columns 3\u201319 (7), talus fragments 1\u20136 (1), tor blocks 2\u20134 (3), stepped_block tiers 2\u20134 (3), stacked_ledge slabs 2\u20133, pebble_pile stones 2\u20134, boulder_cluster boulders 3\u20135, rubble_scatter debris 3\u201316 (8). Ignored by boulder, split_boulder, cliff_chunk, spire. Out-of-range values are clamped per shape."
+    },
+    "split_gap": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.3,
+      "description": "split_boulder only: base gap between halves, fraction of width (0..0.3). Default 0.16 when split_angle is 0 (old look), 0 when split_angle > 0 (closed wedge base)."
+    },
+    "split_angle": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30,
+      "default": 12,
+      "description": "split_boulder only: wedge-crack opening in degrees. Each half pivots by +-angle/2 about a hinge line on the split plane at ground level (z=0), so the crack is a V open at the top and closed at the base; each half is then re-grounded to z_min 0 before bury. 0 = old parallel split. Halves may fuse at the base under remesh. Clamped to 0..30."
+    },
+    "slope_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "description": "PREVIEW ONLY (Rock Studio viewport ground tilt). Ignored by export_rock.py and not written to the pack params.json; the rock is always authored upright and TF3 handles placement."
+    },
+    "cluster_spread": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5,
+      "description": "boulder_cluster only: satellite spacing. Distance = (main radius + satellite half-size) * 0.85*(0.45+0.6*spread). 0 = fused single lump, 0.5 = separate boulders touching at the base (default), 1 = small gaps (each boulder its own grounded island). Ignored by other shapes."
+    }
+  }
+}

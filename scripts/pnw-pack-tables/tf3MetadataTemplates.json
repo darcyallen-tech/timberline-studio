@@ -1,0 +1,452 @@
+{
+ "generated": "2026-11-18",
+ "source": "published staging_area packs pnw_conifers_interior, pnw_conifers_coastal, pnw_broadleaf_shrubs",
+ "rule": "per species: oldgrowth, mature, young, then lowest number (same as the in-pack sibling fallback)",
+ "models": 308,
+ "species": {
+  "alpinelarch": {
+   "folder": "alpinelarch_oldgrowth_01",
+   "pack": "pnw_conifers_interior",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_alpinelarch\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Alpine larch oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6100,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "antelopebrush": {
+   "folder": "antelopebrush_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_bigsagebrush\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Antelopebrush 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6301, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "arrowleafbalsamroot": {
+   "folder": "arrowleafbalsamroot_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_arrowleafbalsamroot\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Arrowleafbalsamroot 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6303, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "bigleafmaple": {
+   "folder": "bigleafmaple_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_bigleafmaple\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Bigleaf maple oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6120,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "bigsagebrush": {
+   "folder": "bigsagebrush_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_bigsagebrush\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Bigsagebrush 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6305, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "blackcottonwood": {
+   "folder": "blackcottonwood_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_blackcottonwood\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Black cottonwood oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6140,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "blackhuckleberry": {
+   "folder": "blackhuckleberry_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_blackhuckleberry\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Blackhuckleberry 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6307, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "bluebunchwheatgrass": {
+   "folder": "bluebunchwheatgrass_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_bluebunchwheatgrass\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Bluebunchwheatgrass 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6309, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "browneyedsusan": {
+   "folder": "browneyedsusan_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_arrowleafbalsamroot\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"BrowneyedSusan 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6311, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "cattail": {
+   "folder": "cattail_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_cattail\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Cattail 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6313, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "columbiatigerlily": {
+   "folder": "columbiatigerlily_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_pinegrass\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Columbiatigerlily 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6315, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "commonjuniper": {
+   "folder": "commonjuniper_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_commonjuniper\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Commonjuniper 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6317, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "deciduousshrub": {
+   "folder": "deciduousshrub_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_snowberry\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Deciduousshrub 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6319, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "douglasfir": {
+   "folder": "douglasfir_oldgrowth_01",
+   "pack": "pnw_conifers_coastal",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_douglasfir\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Douglas-fir oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6160,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "dwarfwillow": {
+   "folder": "dwarfwillow_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_dwarfwillow\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Dwarfwillow 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6321, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "engelmannspruce": {
+   "folder": "engelmannspruce_oldgrowth_01",
+   "pack": "pnw_conifers_interior",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_engelmannspruce\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Engelmann spruce oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6180,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "evergreenshrub": {
+   "folder": "evergreenshrub_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_oregongrape\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Evergreenshrub 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6323, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "fern": {
+   "folder": "fern_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_swordfern\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Fern 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6325, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "fireweed": {
+   "folder": "fireweed_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_fireweed\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Fireweed 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6327, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "floweringbush": {
+   "folder": "floweringbush_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_saskatoon\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Floweringbush 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6329, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "foxglove": {
+   "folder": "foxglove_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_fireweed\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Foxglove 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6331, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "garryoak": {
+   "folder": "garryoak_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_whiteoak\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Garry oak oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6200,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "grandfir": {
+   "folder": "grandfir_oldgrowth_01",
+   "pack": "pnw_conifers_coastal",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_grandfir\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Grand fir oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6220,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "grassclump": {
+   "folder": "grassclump_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_grassclump\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Grassclump 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6333, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "grasssedgetussock": {
+   "folder": "grasssedgetussock_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_sedgetussock\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Grasssedgetussock 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6335, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "hairymanzanita": {
+   "folder": "hairymanzanita_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_kinnikinnick\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Hairymanzanita 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6337, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "heathermat": {
+   "folder": "heathermat_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_heathermat\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Heathermat 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6339, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "himalayanblackberry": {
+   "folder": "himalayanblackberry_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_himalayanblackberry\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Himalayanblackberry 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6469, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "horsetail": {
+   "folder": "horsetail_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_horsetail\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Horsetail 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6341, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "indianpaintbrush": {
+   "folder": "indianpaintbrush_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_heathermat\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Indianpaintbrush 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6343, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "kinggentian": {
+   "folder": "kinggentian_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_heathermat\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Kinggentian 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6345, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "kinnikinnick": {
+   "folder": "kinnikinnick_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_kinnikinnick\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Kinnikinnick 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6347, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "labradortea": {
+   "folder": "labradortea_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_labradortea\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Labradortea 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6349, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "leafybractaster": {
+   "folder": "leafybractaster_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_sedgetussock\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Leafybractaster 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6351, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "lodgepolepine": {
+   "folder": "lodgepolepine_oldgrowth_01",
+   "pack": "pnw_conifers_interior",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_lodgepole\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Lodgepole pine oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6240,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "lowgroundcovermat": {
+   "folder": "lowgroundcovermat_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_kinnikinnick\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Lowgroundcovermat 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6353, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "meadowarnica": {
+   "folder": "meadowarnica_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_heathermat\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Meadowarnica 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6355, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "oregongrape": {
+   "folder": "oregongrape_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_oregongrape\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Oregongrape 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6357, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "pacificdogwood": {
+   "folder": "pacificdogwood_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_sp_vinemaple\", \"large\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"PacificDogwood oldgrowth 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6362, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "pacificmadrone": {
+   "folder": "pacificmadrone_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_pacificmadrone\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Pacific madrone oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6260,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "pacificsilverfir": {
+   "folder": "pacificsilverfir_oldgrowth_01",
+   "pack": "pnw_conifers_coastal",
+   "age": "oldgrowth",
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_sp_pacificsilverfir\", \"large\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"PacificSilverFir oldgrowth 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6371, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "paperbirch": {
+   "folder": "paperbirch_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_paperbirch\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Paper birch oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6280,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "pinegrass": {
+   "folder": "pinegrass_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_pinegrass\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Pinegrass 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6377, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "ponderosapine": {
+   "folder": "ponderosapine_oldgrowth_01",
+   "pack": "pnw_conifers_interior",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_ponderosapine\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Ponderosa pine oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6300,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "pricklypear": {
+   "folder": "pricklypear_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_pricklypear\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Pricklypear 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6379, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "pricklyrose": {
+   "folder": "pricklyrose_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_saskatoon\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Pricklyrose 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6381, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "rabbitbrush": {
+   "folder": "rabbitbrush_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_rabbitbrush\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Rabbitbrush 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6472, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "redalder": {
+   "folder": "redalder_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_redalder\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Red alder oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6320,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "redhuckleberry": {
+   "folder": "redhuckleberry_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_redhuckleberry\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Redhuckleberry 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6383, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "redosierdogwood": {
+   "folder": "redosierdogwood_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_willowclump\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Redosierdogwood 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6385, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "salal": {
+   "folder": "salal_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_salal\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Salal 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6387, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "salmonberry": {
+   "folder": "salmonberry_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_salmonberry\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Salmonberry 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6389, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "saskatoon": {
+   "folder": "saskatoon_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_saskatoon\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Saskatoon 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6391, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "scoulershawkweed": {
+   "folder": "scoulershawkweed_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_bluebunchwheatgrass\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Scoulershawkweed 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6393, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "sedgetussock": {
+   "folder": "sedgetussock_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_sedgetussock\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Sedgetussock 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6395, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "shootingstar": {
+   "folder": "shootingstar_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_arrowleafbalsamroot\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Shootingstar 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6397, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "shorepine": {
+   "folder": "shorepine_oldgrowth_01",
+   "pack": "pnw_conifers_coastal",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_shorepine_tall\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Shore pine oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6340,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "sitkaspruce": {
+   "folder": "sitkaspruce_oldgrowth_01",
+   "pack": "pnw_conifers_coastal",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_sitkaspruce\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Sitka spruce oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6360,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "sitkavalerian": {
+   "folder": "sitkavalerian_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_heathermat\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Sitkavalerian 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6399, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "skunkcabbage": {
+   "folder": "skunkcabbage_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_skunkcabbage\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Skunkcabbage 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6401, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "snowberry": {
+   "folder": "snowberry_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_snowberry\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Snowberry 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6403, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "snowbrush": {
+   "folder": "snowbrush_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_commonjuniper\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Snowbrush 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6405, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "subalpinefir": {
+   "folder": "subalpinefir_oldgrowth_01",
+   "pack": "pnw_conifers_interior",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_subalpinefir\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Subalpine fir oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6380,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "swordfern": {
+   "folder": "swordfern_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_swordfern\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Swordfern 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6407, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "thimbleberry": {
+   "folder": "thimbleberry_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_thimbleberry\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Thimbleberry 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6409, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "tremblingaspen": {
+   "folder": "tremblingaspen_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_tremblingaspen\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Trembling aspen oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6400,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "vinemaple": {
+   "folder": "vinemaple_oldgrowth_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_vinemaple\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Vine maple oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6420,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "vinemapleshrub": {
+   "folder": "vinemapleshrub_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_thimbleberry\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Vinemapleshrub 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6411, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "westernhemlock": {
+   "folder": "westernhemlock_oldgrowth_01",
+   "pack": "pnw_conifers_coastal",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_westernhemlock\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Western hemlock oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6440,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "westernlarch": {
+   "folder": "westernlarch_oldgrowth_01",
+   "pack": "pnw_conifers_interior",
+   "age": "oldgrowth",
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_sp_westernlarch\", \"large\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"WesternLarch oldgrowth 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6416, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "westernpasqueflower": {
+   "folder": "westernpasqueflower_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_heathermat\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Westernpasqueflower 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6422, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "westernredcedar": {
+   "folder": "westernredcedar_oldgrowth_01",
+   "pack": "pnw_conifers_coastal",
+   "age": "oldgrowth",
+   "metadata": "metadata = { \n\t\t\tcategoryList = { \n\t\t\t\tcategories = { \"pnw_flora\", \"pnw_sp_westernredcedar\", \"large\", \"temperate.clima\", },\n\t\t\t},\n\t\t\tdescription = { \n\t\t\t\ticon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t\tname = _(\"Western redcedar oldgrowth 1\"),\n\t\t\t\tpreviewIcon = \"::/assets/vegetation/tmp_vegetation.tga\",\n\t\t\t},\n\t\t\temissions = { \n\t\t\t\tnoise = { },\n\t\t\t\tpollution = { \n\t\t\t\t\tidle = -0.1,\n\t\t\t\t},\n\t\t\t},\n\t\t\tmenuCategory = { \n\t\t\t\tcategories = {\n\t\t\t\t\t{ \n\t\t\t\t\t\tcategory = \"landscaping_vegetation\",\n\t\t\t\t\t\tfilterCategories = { \"tree\", },\n\t\t\t\t\t\torder = 6460,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tsoundConfig = { \n\t\t\t\tbuilderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\",\n\t\t\t\tsoundSet = { \n\t\t\t\t\tname = \"\",\n\t\t\t\t},\n\t\t\t},\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "willowclump": {
+   "folder": "willowclump_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_willowclump\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Willowclump 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6424, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  },
+  "yarrow": {
+   "folder": "yarrow_01",
+   "pack": "pnw_broadleaf_shrubs",
+   "age": null,
+   "metadata": "metadata = {\n\t\t\tcategoryList = { categories = { \"pnw_flora\", \"pnw_fl_bluebunchwheatgrass\", \"small\", \"temperate.clima\", }, },\n\t\t\tdescription = { name = _(\"Yarrow 01\"), icon = \"::/assets/vegetation/tmp_vegetation.tga\", previewIcon = \"::/assets/vegetation/tmp_vegetation.tga\", },\n\t\t\temissions = { noise = { }, pollution = { idle = -0.1, }, },\n\t\t\tmenuCategory = { categories = { { category = \"landscaping_vegetation\", filterCategories = { \"tree\", }, order = 6426, }, }, },\n\t\t\tsoundConfig = { builderAudioRes = \"::/gui/construction/sound/buildoze_tree.builder_audio\", soundSet = { name = \"\", }, },\n\t\t\ttree = { },\n\t\t},\n\t\t"
+  }
+ }
+}

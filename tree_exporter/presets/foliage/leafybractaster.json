@@ -1,0 +1,227 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "leafybractaster",
+ "display_name": "Leafybract aster",
+ "category": "flowers",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.51,
+  "spread_m": 0.11
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "daisy",
+  "head_dome": 0.0,
+  "season": "bloom",
+  "base": "stem"
+ },
+ "silhouette": {
+  "overall_shape": "Kara: loose, slightly sprawling clump of 4-6 stems reading as a violet patch"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/leafybractaster_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 0.42
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 0.6
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "leafybractaster",
+  "variant_names": [
+   "leafybractaster_1",
+   "leafybractaster_2"
+  ],
+  "tf3_category": "pnw_fl_leafybractaster",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_leafybractaster",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Symphyotrichum (Aster) foliaceum. Kara: loose, slightly sprawling clump of 4-6 stems reading as a violet patch; texture from the single-stem ref.",
+ "exporter": {
+  "preset": "leafybractaster",
+  "label": "Leafybract aster",
+  "height_m": 0.51,
+  "spread_m": 0.11,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "stem",
+  "head_shape": "daisy",
+  "ref": "leafybractaster_imagine.png",
+  "height_range": [
+   0.3,
+   0.7
+  ],
+  "lean_deg": [
+   14,
+   30
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "lance",
+   "leafB": "lance",
+   "basal": "lance",
+   "basal2": "lance",
+   "bract": "bract",
+   "collar": "fern"
+  },
+  "head_cells": {
+   "disc": "disc"
+  },
+  "colours": {
+   "ray_in": [
+    0.313,
+    0.135,
+    0.9
+   ],
+   "ray_out": [
+    0.326,
+    0.135,
+    0.9
+   ],
+   "disc": [
+    0.92,
+    0.717,
+    0.138
+   ],
+   "rays": 22,
+   "disc_r": 0.28,
+   "leaf": [
+    0.28,
+    0.44,
+    0.2
+   ],
+   "stem": [
+    0.32,
+    0.4,
+    0.22
+   ]
+  },
+  "stem_rgb": [
+   0.32,
+   0.4,
+   0.22
+  ],
+  "head_m": 0.0975,
+  "heads_per_stem": 2,
+  "stem_leaves": 8,
+  "leaf_pattern": "alternate",
+  "leaf_span": [
+   0.08,
+   0.85
+  ],
+  "leaf_len": 0.09,
+  "leaf_w": 0.035,
+  "leaf_taper": 0.35,
+  "basal": 3,
+  "basal_len": 0.1,
+  "basal_w": 0.04,
+  "stem_r": 0.0035,
+  "branch_at": 0.84,
+  "pedicel": 0.06,
+  "arch": 0.75,
+  "leaf_tint": 0.5,
+  "head_box": [
+   0.3,
+   0.01,
+   0.75,
+   0.14
+  ],
+  "leaf_box": [
+   0.3,
+   0.55,
+   0.7,
+   0.9
+  ],
+  "clumps": {
+   "small": {
+    "stems": 4,
+    "height_m": 0.42,
+    "spread_m": 0.07
+   },
+   "large": {
+    "stems": 6,
+    "height_m": 0.6,
+    "spread_m": 0.11
+   }
+  }
+ }
+}

@@ -1,0 +1,753 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "export_tree.py params (v2.6.3)",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "default": "western_redcedar_01",
+      "description": "Pack id; pack written to <out>/<name>/; prefixes files and materials. v2.6: default null -> \"<species|family>_<seed:02d>\"."
+    },
+    "out_dir": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Output root (overridden by --out)."
+    },
+    "species": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "grand_fir",
+        "subalpine_fir",
+        "douglas_fir",
+        "engelmann_spruce",
+        "sitka_spruce",
+        "ponderosa_pine",
+        "shore_pine",
+        "lodgepole_pine",
+        "western_hemlock",
+        "western_redcedar",
+        "alpine_larch",
+        "bigleaf_maple",
+        "garry_oak",
+        "pacific_madrone",
+        "red_alder",
+        "trembling_aspen",
+        "vine_maple",
+        "paper_birch",
+        "black_cottonwood",
+        "pacific_silver_fir",
+        "western_larch",
+        "pacific_dogwood",
+        "weeping_willow",
+        "fan_palm",
+        null
+      ],
+      "default": null,
+      "description": "v2.6 species preset (applied on top of family defaults; explicit params win). species only -> family derived from x-family. family+species conflict -> species wins, checks.warnings.family_species_conflict. Neither -> legacy western_redcedar output (unchanged). The 4 legacy species (western_redcedar, shore_pine, subalpine_fir, ponderosa_pine) reproduce v2.5.2 output exactly.",
+      "x-foliage-archetype": {
+        "western_redcedar": "scale_spray",
+        "shore_pine": "tufted_needle",
+        "subalpine_fir": "flat_needle",
+        "ponderosa_pine": "tufted_needle"
+      },
+      "x-family": {
+        "grand_fir": "fir",
+        "subalpine_fir": "fir",
+        "douglas_fir": "fir",
+        "engelmann_spruce": "spruce",
+        "sitka_spruce": "spruce",
+        "ponderosa_pine": "pine",
+        "shore_pine": "pine",
+        "lodgepole_pine": "pine",
+        "western_hemlock": "hemlock",
+        "western_redcedar": "cedar",
+        "alpine_larch": "larch",
+        "bigleaf_maple": "spreading_broadleaf",
+        "garry_oak": "spreading_broadleaf",
+        "pacific_madrone": "spreading_broadleaf",
+        "red_alder": "clump_broadleaf",
+        "trembling_aspen": "clump_broadleaf",
+        "vine_maple": "clump_broadleaf",
+        "paper_birch": "clump_broadleaf",
+        "black_cottonwood": "tall_broadleaf",
+        "pacific_silver_fir": "fir",
+        "western_larch": "larch",
+        "pacific_dogwood": "clump_broadleaf",
+        "weeping_willow": "spreading_broadleaf",
+        "fan_palm": "palm"
+      }
+    },
+    "seed": {
+      "type": "integer",
+      "default": 1
+    },
+    "height_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 3,
+      "maximum": 90,
+      "default": null,
+      "description": "null = species default (redcedar 35)."
+    },
+    "crown_width_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Crown diameter in metres; null = age-preset crown_width_frac x height (redcedar mature 0.34, young 0.26, old_growth 0.40). Legacy key crown_width accepted."
+    },
+    "crown_base": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 0.8,
+      "default": null,
+      "description": "Height of lowest limb as a fraction of height; null = age preset (mature 0.10, young 0.05, old_growth 0.47)."
+    },
+    "fork_chance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "default": null,
+      "description": "Probability (seeded) of a candelabra fork; 1 = always. null = age preset (mature 0.15, young 0.05, old_growth 0.30)."
+    },
+    "fork_height": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.08,
+      "description": "Fork height as a fraction of tree height (clamped 0.03..0.6)."
+    },
+    "flare_radius_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Root-lobe tip radius at z=0; null = age-preset flare_mult x DBH radius (mature 1.9 x 0.022h)."
+    },
+    "design_slope_deg": {
+      "type": "number",
+      "default": 25
+    },
+    "sink_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Buried skirt depth below the lowest root-lobe point; null = (max(0.0125*h, flare*tan(slope)) + 0.05) * 1.2."
+    },
+    "tri_budget": {
+      "type": "integer",
+      "minimum": 1500,
+      "default": 8000,
+      "description": "LOD0 triangles. Cuts foliage detail only; limbs/trunk are fixed."
+    },
+    "lod_ratios": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        1,
+        0.25,
+        0.05
+      ],
+      "description": "LOD1 target = budget*ratio[1]. LOD2 is always 3 crossed billboards (6 tris); ratio[2] is ignored in v1."
+    },
+    "bark_texture": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "PNG path; null = procedural stringy redcedar bark. Luminance drives normal/AO."
+    },
+    "leaf_texture": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "PNG with alpha (one spray); null = procedural spray."
+    },
+    "leaf_atlas": {
+      "type": ["object", "null"],
+      "description": "v2.8.9: leaf texture is a C x C grid of square tiles (one twig spray each): {grid:[C,C], tiles, pivot:[u,v] tile-local UV, v=0 at the stem, kind}. null = read <leaf>.atlas.json or the library set.json 'atlas' beside the leaf texture; none = single-spray texture."
+    },
+    "twig_leaf_m": {
+      "type": ["number", "null"],
+      "description": "v2.8.10: cap on the drawn leaf length (m) for big-leaf twig-spray atlases (leaf >= 0.2 of the tile). null = species/age default (bigleaf_maple 0.50 mature, 0.45 young, 0.75 old growth)."
+    },
+    "twig_spray_geo": {
+      "type": ["boolean", "null"],
+      "description": "v2.8.9: twig-spray card layout (2-tri cards, ~2x count, half the twig tubes, random yaw, cards kept on outer limbs) when the leaf atlas kind is twig_spray. null = species default (bigleaf_maple on)."
+    },
+    "leaf_pivot": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": null,
+      "description": "[u,v] in UV space (Blender/FBX): u right, v up, v=0 at the stem end. null = auto-detect the narrow alpha end (fallback bottom-centre, i.e. [0.5, 0.0])."
+    },
+    "texture_res": {
+      "type": "integer",
+      "enum": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "default": 1024
+    },
+    "preview_res": {
+      "type": "integer",
+      "default": 512
+    },
+    "render_samples": {
+      "type": "integer",
+      "default": 12,
+      "description": "Cycles samples for impostor + previews."
+    },
+    "previews": {
+      "type": "boolean",
+      "default": true
+    },
+    "age_class": {
+      "type": "string",
+      "enum": [
+        "young",
+        "mature",
+        "old_growth"
+      ],
+      "default": "mature",
+      "description": "Species age preset. mature = v2.0 behaviour. Preset fills only params left null (crown_base, crown_width_m, flare_radius_m, fork_chance, snag_top_chance); explicit values win. Also sets internal limb droop/thickness/density, buttress lobing and DBH. western_redcedar old_growth: crown_base 0.47, crown_width 0.40*h, flare 2.6*DBH r (DBH r 0.030*h), 6-8 sharper lobes, heavier drooping limbs, sparser lower crown, fork_chance 0.30, snag_top_chance 0.5. young: crown_base 0.05, crown_width 0.26*h, flare 1.35*DBH r (0.018*h), fork_chance 0.05, no snag. v2.4 ponderosa_pine: young crown_base 0.15, mature 0.42, crown 0.48*h, level-droop-upturn limbs, 4-7 dead trunk stubs (x2.2 size), old_growth crown_base 0.55, width 0.50*h, 6-10 stubs, strong flat top, kink cap x1.35. shore_pine/subalpine_fir have their own young/old_growth tables."
+    },
+    "snag_top_chance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "default": null,
+      "description": "Probability (seeded, deterministic) of a dead spike top: live crown stops 10-16% below the top and 2-4 bare candelabra leaders (bark material, no foliage) rise to full height. null = age preset (old_growth 0.5, else 0)."
+    },
+    "branch_texture": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Albedo image (PNG/TGA) for limb/snag bark. When set, the <name>_bark|PN textures become an atlas: u 0..0.5 trunk bark (1 tile around the trunk), u 0.5..1 branch bark; no extra material. null = branches reuse bark_texture (v2.0 behaviour)."
+    },
+    "branch_texture_nrm": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Optional branch normal map (OpenGL/TF3 layout, PNG/TGA); null = derived from branch_texture luminance."
+    },
+    "branch_texture_mga": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Optional branch metal/gloss/AO map (TF3 mga layout); null = derived."
+    },
+    "bark_texture_nrm": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Optional trunk bark normal map (OpenGL/TF3 layout, PNG/TGA); null = derived from bark_texture luminance."
+    },
+    "bark_texture_mga": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Optional trunk bark metal/gloss/AO map (TF3 mga layout, PNG/TGA); null = derived. Remap gloss to ~0.04-0.18 for dry bark."
+    },
+    "trunk_kink": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "description": "v2.3. Seeded trunk bends: the seed picks 0-3 gentle bends (smoothstep over ~4% of height) at random heights between 15% and 90% of height. The angle is trunk_kink x per-species cap (redcedar/hemlock/firs 4 deg, spruce/Douglas-fir 6, ponderosa 8, aspen/cottonwood 10, shore pine/maple/Garry oak 18, others 6). Branches, cards and the leader follow the centreline; base, flare, sink and origin are unchanged. 0 = v2.2 geometry. v2.4: species may scale the cap (ponderosa_pine old_growth x1.35 -> 10.8 deg)."
+    },
+    "branch_density": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "description": "v2.4. Scales the number of primary limbs along the trunk: multiplier 2^(2*(d-0.5)) = 0.5x at 0, 1x at 0.5 (v2.3 geometry), 2x at 1. tri_budget stays fixed: when it gets tight the exporter first folds branchlets into their limbs, then drops hex cards to quads, and only then drops whole limbs (shortest first; reported as branch_density.limbs_dropped_for_budget, plus a warning)."
+    },
+    "leaf_fullness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "description": "v2.4. Scales foliage per branch: area multiplier 2^(2*(f-0.5)) (0.5x..2x; 0.5 = v2.3 geometry). The LOD0 triangle budget is fixed, so the card count stays at the budget and higher fullness gives larger cards (card-size cap raised by sqrt(mult)), not more triangles. Below 0.5 a seeded share of branchlets (up to 70% at 0) carries no foliage, giving an open, clumpy crown. Applies to the LOD1 clumps too."
+    },
+    "foliage_archetype": {
+      "type": "string",
+      "readOnly": true,
+      "enum": [
+        "scale_spray",
+        "flat_needle",
+        "bottlebrush",
+        "tufted_needle",
+        "broadleaf"
+      ],
+      "description": "v2.4, output only (set by species; echoed in params.json and manifest.foliage_archetype so the app can pick a matching leaf texture). scale_spray: cedar flat drooping fans along limb+branchlets. flat_needle: fir/hemlock, cards lie level along the twig, two-ranked comb, level tiers. bottlebrush: spruce, cards radiate all round the twig. tufted_needle: pine/larch, crossed radial 3-card clusters at the twig tips, bare inner branch. broadleaf: maple/aspen/cottonwood/oak, 3-card leaf clusters at the twig tips. Textures still come from leaf_texture."
+    },
+    "growth_form": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "sheltered",
+        "exposed",
+        "coastal_bluff"
+      ],
+      "default": "auto",
+      "description": "v2.4, shore_pine only (ignored by other species). sheltered: upright, 10-20 m, single straight-ish leader, narrow conical crown 0.38*h, short upturned limbs with tip tufts, lean 0.02 / sweep 0.03, kink cap x0.5. exposed: 7-13 m, crown 0.55*h, mostly single leader (fork 0.15, twin), lean 0.35 / sweep 0.40. coastal_bluff: 4-8 m, crown 0.85*h, always 2-4 leaders, lean 0.75 / sweep 0.80, flat horizontal foliage pads. auto: seeded pick, 50/30/20 sheltered/exposed/coastal_bluff. Height is a seeded value in the form's range when height_m is null. Explicit trunk_lean, wind_sweep, wind_dir, crown_*, fork_* override the preset. Manifest: growth_form, growth_form_requested."
+    },
+    "trunk_lean": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "default": null,
+      "description": "v2.4. Trunk lean towards wind_dir: horizontal offset 0.40*h*trunk_lean at the top, quadratic from 0 at z=0, so origin, flare, sink and base stay put. null = species/growth-form preset (shore_pine sheltered 0.02, exposed 0.35, coastal_bluff 0.75; other species 0)."
+    },
+    "wind_sweep": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "default": null,
+      "description": "v2.4. Crown wind-sweep: limb azimuths pulled downwind and downwind limbs up to +45% longer, windward up to -45%. null = preset (shore_pine sheltered 0.03, exposed 0.40, coastal_bluff 0.80; others 0). crown_bounds_m and crown_offset_m report the real offset crown."
+    },
+    "wind_dir": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "v2.4. Degrees CCW from +X (Blender) that the crown leans/sweeps towards. null = seeded from seed (own stream). Manifest wind.dir_deg / dir_seeded."
+    },
+    "debug_vflip_impostor": {
+      "type": "boolean",
+      "default": false,
+      "description": "v2.5 test hook: v-flip the impostor TGAs on disk after writing; vflip check must then fail."
+    },
+    "family": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "fir",
+        "spruce",
+        "pine",
+        "hemlock",
+        "cedar",
+        "larch",
+        "spreading_broadleaf",
+        "clump_broadleaf",
+        "tall_broadleaf",
+        "palm",
+        null
+      ],
+      "default": null,
+      "x-ui-labels": {
+        "Fir": "fir",
+        "Spruce": "spruce",
+        "Pine": "pine",
+        "Hemlock": "hemlock",
+        "Cedar": "cedar",
+        "Larch": "larch",
+        "Maple": "spreading_broadleaf",
+        "Oak": "spreading_broadleaf",
+        "Madrone": "spreading_broadleaf",
+        "Alder": "clump_broadleaf",
+        "Aspen": "clump_broadleaf",
+        "Vine maple": "clump_broadleaf",
+        "Birch": "clump_broadleaf",
+        "Cottonwood": "tall_broadleaf",
+        "Willow": "spreading_broadleaf",
+        "Palm": "palm"
+      },
+      "description": "v2.6 family. Also accepts the UI labels in x-ui-labels (case-insensitive). Family-only uses family defaults (cedar family-only == legacy redcedar hash)."
+    },
+    "stem_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 6,
+      "default": null,
+      "description": "v2.6 stems sharing one root flare (forced low fork). null = family/species default (1 for legacy)."
+    },
+    "stem_splay": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 45,
+      "default": null,
+      "description": "v2.6 stem splay from vertical, degrees (multi-stem only)."
+    },
+    "limb_crook": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "default": null,
+      "description": "v2.6 elbowed/crooked limbs amount (0 = straight, legacy)."
+    },
+    "leader_droop": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "default": null,
+      "description": "v2.6 nodding leader (hemlock ~0.6). 0 = legacy."
+    },
+    "trunk_fork_height": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "default": null,
+      "description": "v2.6 trunk fork height as fraction of height; when set it forces fork_chance=1 unless fork_chance is explicit."
+    },
+    "bark_tile": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": null,
+      "description": "v2.6.4: world metres of trunk/limb length per vertical bark texture repeat (CLI --bark-tile). null = size-scaled species preset: bark_tile = 2*pi*1.12*dbh_radius_frac*height_m / 1.5 * aspect(H/W), i.e. the tile is ~1.5 wraps around the trunk at breast height (1-2 whole wraps after snapping), so big trees get big tiles (old-growth redcedar 4.9 m at 35 m, 7.0 m at 50 m; vine maple 0.7 m). Per-species defaults at the preset height for each age class: x-species-bark-tile-default (scales linearly with height_m). Clamped to 0.1-10. Wrap count is chosen once per trunk side-count section (at breast height), once per stem/leader and once per limb tube (no horizontal seams); each segment's v rate = circumference/wraps*aspect so texels stay square. UVs only."
+    }
+  },
+  "additionalProperties": true,
+  "x-manifest-resolved": "v2.6.3 output only: manifest.resolved.{stem_count,stem_splay,limb_crook,leader_droop,trunk_fork_height,fork_chance,bark_tile} = {value, source, ...}; see TREE_EXPORT_CONTRACT.md.",
+  "x-species-bark-tile-default": {
+    "unit": "m per vertical texture repeat",
+    "note": "value when bark_tile is null, at the species preset height_m, procedural 1:1 bark; scales linearly with height_m and with the bark image H/W aspect",
+    "formula": "clamp(2*pi*1.12*dbh_radius_frac*height_m/1.5*aspect_hw, 0.1, 10)",
+    "species": {
+      "alpine_larch": {
+        "young": {
+          "height_m": 18.0,
+          "bark_tile_m": 1.52
+        },
+        "mature": {
+          "height_m": 18.0,
+          "bark_tile_m": 1.52
+        },
+        "old_growth": {
+          "height_m": 18.0,
+          "bark_tile_m": 1.52
+        }
+      },
+      "bigleaf_maple": {
+        "young": {
+          "height_m": 25.0,
+          "bark_tile_m": 3.519
+        },
+        "mature": {
+          "height_m": 25.0,
+          "bark_tile_m": 3.519
+        },
+        "old_growth": {
+          "height_m": 25.0,
+          "bark_tile_m": 3.519
+        }
+      },
+      "black_cottonwood": {
+        "young": {
+          "height_m": 38.0,
+          "bark_tile_m": 3.922
+        },
+        "mature": {
+          "height_m": 38.0,
+          "bark_tile_m": 3.922
+        },
+        "old_growth": {
+          "height_m": 38.0,
+          "bark_tile_m": 3.922
+        }
+      },
+      "douglas_fir": {
+        "young": {
+          "height_m": 50.0,
+          "bark_tile_m": 5.161
+        },
+        "mature": {
+          "height_m": 50.0,
+          "bark_tile_m": 5.161
+        },
+        "old_growth": {
+          "height_m": 50.0,
+          "bark_tile_m": 7.037
+        }
+      },
+      "engelmann_spruce": {
+        "young": {
+          "height_m": 35.0,
+          "bark_tile_m": 3.284
+        },
+        "mature": {
+          "height_m": 35.0,
+          "bark_tile_m": 3.284
+        },
+        "old_growth": {
+          "height_m": 35.0,
+          "bark_tile_m": 4.269
+        }
+      },
+      "garry_oak": {
+        "young": {
+          "height_m": 18.0,
+          "bark_tile_m": 2.533
+        },
+        "mature": {
+          "height_m": 18.0,
+          "bark_tile_m": 2.533
+        },
+        "old_growth": {
+          "height_m": 18.0,
+          "bark_tile_m": 2.533
+        }
+      },
+      "grand_fir": {
+        "young": {
+          "height_m": 45.0,
+          "bark_tile_m": 2.956
+        },
+        "mature": {
+          "height_m": 45.0,
+          "bark_tile_m": 3.8
+        },
+        "old_growth": {
+          "height_m": 45.0,
+          "bark_tile_m": 5.067
+        }
+      },
+      "lodgepole_pine": {
+        "young": {
+          "height_m": 25.0,
+          "bark_tile_m": 1.525
+        },
+        "mature": {
+          "height_m": 25.0,
+          "bark_tile_m": 1.525
+        },
+        "old_growth": {
+          "height_m": 25.0,
+          "bark_tile_m": 1.877
+        }
+      },
+      "pacific_madrone": {
+        "young": {
+          "height_m": 16.0,
+          "bark_tile_m": 2.252
+        },
+        "mature": {
+          "height_m": 16.0,
+          "bark_tile_m": 2.252
+        },
+        "old_growth": {
+          "height_m": 16.0,
+          "bark_tile_m": 2.252
+        }
+      },
+      "paper_birch": {
+        "young": {
+          "height_m": 20.0,
+          "bark_tile_m": 1.877
+        },
+        "mature": {
+          "height_m": 20.0,
+          "bark_tile_m": 1.877
+        },
+        "old_growth": {
+          "height_m": 20.0,
+          "bark_tile_m": 1.877
+        }
+      },
+      "ponderosa_pine": {
+        "young": {
+          "height_m": 35.0,
+          "bark_tile_m": 3.284
+        },
+        "mature": {
+          "height_m": 35.0,
+          "bark_tile_m": 3.941
+        },
+        "old_growth": {
+          "height_m": 35.0,
+          "bark_tile_m": 5.254
+        }
+      },
+      "red_alder": {
+        "young": {
+          "height_m": 22.0,
+          "bark_tile_m": 2.064
+        },
+        "mature": {
+          "height_m": 22.0,
+          "bark_tile_m": 2.064
+        },
+        "old_growth": {
+          "height_m": 22.0,
+          "bark_tile_m": 2.064
+        }
+      },
+      "shore_pine": {
+        "young": {
+          "height_m": 13.53,
+          "bark_tile_m": 1.396
+        },
+        "mature": {
+          "height_m": 13.53,
+          "bark_tile_m": 1.016
+        },
+        "old_growth": {
+          "height_m": 13.53,
+          "bark_tile_m": 2.412
+        }
+      },
+      "sitka_spruce": {
+        "young": {
+          "height_m": 55.0,
+          "bark_tile_m": 7.225
+        },
+        "mature": {
+          "height_m": 55.0,
+          "bark_tile_m": 7.225
+        },
+        "old_growth": {
+          "height_m": 55.0,
+          "bark_tile_m": 6.709
+        }
+      },
+      "subalpine_fir": {
+        "young": {
+          "height_m": 22.0,
+          "bark_tile_m": 1.342
+        },
+        "mature": {
+          "height_m": 22.0,
+          "bark_tile_m": 1.651
+        },
+        "old_growth": {
+          "height_m": 22.0,
+          "bark_tile_m": 2.064
+        }
+      },
+      "trembling_aspen": {
+        "young": {
+          "height_m": 18.0,
+          "bark_tile_m": 1.689
+        },
+        "mature": {
+          "height_m": 18.0,
+          "bark_tile_m": 1.689
+        },
+        "old_growth": {
+          "height_m": 18.0,
+          "bark_tile_m": 1.689
+        }
+      },
+      "vine_maple": {
+        "young": {
+          "height_m": 6.0,
+          "bark_tile_m": 0.704
+        },
+        "mature": {
+          "height_m": 6.0,
+          "bark_tile_m": 0.704
+        },
+        "old_growth": {
+          "height_m": 6.0,
+          "bark_tile_m": 0.704
+        }
+      },
+      "western_hemlock": {
+        "young": {
+          "height_m": 40.0,
+          "bark_tile_m": 3.753
+        },
+        "mature": {
+          "height_m": 40.0,
+          "bark_tile_m": 3.753
+        },
+        "old_growth": {
+          "height_m": 40.0,
+          "bark_tile_m": 3.753
+        }
+      },
+      "western_redcedar": {
+        "young": {
+          "height_m": 35.0,
+          "bark_tile_m": 2.956
+        },
+        "mature": {
+          "height_m": 35.0,
+          "bark_tile_m": 3.612
+        },
+        "old_growth": {
+          "height_m": 35.0,
+          "bark_tile_m": 4.926
+        }
+      }
+    }
+  }
+}

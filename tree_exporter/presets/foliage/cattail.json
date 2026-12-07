@@ -1,0 +1,146 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "cattail",
+ "display_name": "Cattail",
+ "category": "ferns_wetland",
+ "rig": "tussock",
+ "rig_code": "R7",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 2.0,
+  "spread_m": 0.9
+ },
+ "density": 1.0,
+ "rig_params": {
+  "mode": "cattail",
+  "splay_deg": 8,
+  "arch": 0.1,
+  "base_r": 0.12,
+  "card_w": 0.22,
+  "straps": 9
+ },
+ "silhouette": {
+  "branch_angle_deg": 5,
+  "leaf_size": "blade",
+  "openness": 0.5,
+  "overall_shape": "upright rods + blades"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "cattail",
+  "variant_names": [
+   "cattail_1",
+   "cattail_2"
+  ],
+  "tf3_category": "pnw_fl_cattail",
+  "model_path_pattern": "content/assets/vegetation/grass/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_cattail",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "replaces_existing"
+  }
+ },
+ "notes": "rod mode: crossed vertical cards, no droop; seed head = 6-sided tube; watch tris with 20+ stems",
+ "exporter": {
+  "preset": "cattail",
+  "label": "Cattail",
+  "height_m": 2.0,
+  "spread_m": 0.9,
+  "density": 1.0,
+  "seed": 1,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1150,
+  "mode": "cattail",
+  "blade_rgb": [
+   0.35,
+   0.46,
+   0.22
+  ],
+  "tip_rgb": [
+   0.55,
+   0.52,
+   0.32
+  ],
+  "seed_rgb": null,
+  "splay_deg": 12,
+  "arch": 0.1,
+  "base_r": 0.15,
+  "card_w": 0.26,
+  "rods": 9,
+  "straps": 11,
+  "strap_h": 0.95
+ },
+ "polish_0123": "Kara shape polish (0.1.23): spread_m=0.9, splay_deg=12, card_w=0.26, straps=11, rods=9, base_r=0.15"
+}

@@ -1,0 +1,159 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "commonjuniper",
+ "display_name": "Common juniper",
+ "category": "groundcover",
+ "rig": "mat",
+ "rig_code": "R6",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.4,
+  "spread_m": 1.8
+ },
+ "density": 1.0,
+ "rig_params": {
+  "card_m": 0.38,
+  "rim_frac": 0.4,
+  "runners": 4,
+  "dome": 0.5,
+  "lobes": 2
+ },
+ "silhouette": {
+  "branch_angle_deg": 80,
+  "leaf_size": "needle",
+  "openness": 0.1,
+  "overall_shape": "low spreading mat"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "commonjuniper",
+  "variant_names": [
+   "commonjuniper_1",
+   "commonjuniper_2"
+  ],
+  "tf3_category": "pnw_fl_commonjuniper",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_commonjuniper",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "replaces_existing"
+  }
+ },
+ "notes": "low, overlapping dense mat cards; needle texture only (no modelled needles), blue-grey tint, edge break-up + darker interior",
+ "exporter": {
+  "preset": "commonjuniper",
+  "label": "Common juniper",
+  "height_m": 0.4,
+  "spread_m": 1.8,
+  "density": 1.0,
+  "seed": 1,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1150,
+  "leaf_size": "needle",
+  "openness": 0.1,
+  "leaf_rgb": [
+   0.22,
+   0.32,
+   0.27
+  ],
+  "bark_rgb": [
+   0.42,
+   0.3,
+   0.22
+  ],
+  "accent_rgb": [
+   0.35,
+   0.4,
+   0.55
+  ],
+  "accent_frac": 0.12,
+  "accent_px": 3,
+  "crown_density": 2.4,
+  "card_m": 0.38,
+  "rim_frac": 0.4,
+  "runners": 4,
+  "dome": 0.5,
+  "lobes": 3,
+  "lobe_floor": 0.28,
+  "rim_frac_lod1": 0.55,
+  "lod1_card_scale": 1.3,
+  "lobe_style": "creep",
+  "lobe_len": [
+   0.55,
+   1.0
+  ]
+ },
+ "polish_0123": "Kara shape polish (0.1.23): lobe_style=creep, lobes=3, lobe_len=[0.55, 1.0], lobe_floor=0.28"
+}

@@ -1,0 +1,46 @@
+// Weeping willow app wiring (Timberline 0.1.84, exporter v2.9.0; 0.1.86: v2.9.2 / twig_spray 1.5.0).  node scripts/test-willow-species.cjs
+// Checks: picker group/family/texture fallback, per-age heights + ratios, schema/presets/exporter/twig_spray/foliage-tree
+// entries, and that adding the species leaves every other species' built entry identical.
+'use strict';
+const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict'), eb = require('esbuild');
+const root = path.join(__dirname, '..');
+const load = (f) => { const o = eb.buildSync({ entryPoints: [path.join(root, f)], bundle: true, format: 'cjs', platform: 'node', write: false }); const m = { exports: {} }; new Function('module', 'exports', 'require', o.outputFiles[0].text)(m, m.exports, require); return m.exports; };
+const G = load('src/lib/treeGroups.ts'), P = load('src/lib/treeParams.ts');
+let n = 0; const ok = (c, msg) => { assert.ok(c, msg); n++; };
+const schema = JSON.parse(fs.readFileSync(path.join(root, 'tree_exporter/tree_param_schema.json'), 'utf8'));
+const presets = JSON.parse(fs.readFileSync(path.join(root, 'tree_exporter/tree_species_presets.json'), 'utf8'));
+const sp = schema.properties.species;
+ok(sp.enum.includes('weeping_willow'), 'schema species enum has weeping_willow');
+ok(sp['x-family'].weeping_willow === 'spreading_broadleaf', 'schema x-family');
+ok(schema.properties.family['x-ui-labels'].Willow === 'spreading_broadleaf', 'schema x-ui-labels Willow');
+ok(!!presets.species.weepingwillow && presets.species.weepingwillow.height_m[1] === 17, 'presets weepingwillow');
+const g = G.TREE_GROUPS.find((x) => x.id === 'willow');
+ok(g && g.species.length === 1 && g.species[0].key === 'weepingwillow' && g.species[0].exporter === 'weeping_willow', 'Willow group / Weeping chip');
+ok(G.groupOf('weepingwillow')?.id === 'willow' && G.familyOf('weepingwillow') === 'spreading_broadleaf', 'group + family');
+ok(G.texFolderCandidates('weepingwillow', ['WeepingWillow']).folders[1] === 'BlackCottonwood', 'bark/leaf folder fallback = BlackCottonwood (stand-in)');
+const supported = sp.enum.filter((s) => typeof s === 'string' && !schema.properties.family.enum.includes(s));
+const info = (list) => ({ supportedSpecies: list, exporterVersion: 'tree_exporter v2.9.0', presets, supportsV24: true });
+const all = P.buildSpecies(info(supported));
+const ww = all.find((s) => s.scriptSpecies === 'weeping_willow');
+ok(ww && ww.label === 'Weeping willow' && ww.crownWidthRatio === 1 && ww.crownBaseRatio === 0.08, 'built entry label + mature ratios');
+const h = (a) => P.speciesForAge(ww, a);
+ok(h('young').defaultHeight === 3.5 && h('mature').defaultHeight === 12 && h('old_growth').defaultHeight === 17, 'per-age heights 3.5 / 12 / 17');
+ok(h('young').crownWidthRatio === 0.62 && h('old_growth').crownWidthRatio === 1.12 && h('old_growth').crownBaseRatio === 0.06, 'per-age ratios');
+const without = P.buildSpecies(info(supported.filter((s) => s !== 'weeping_willow')));
+const strip = (l) => JSON.stringify(l.filter((s) => s.scriptSpecies !== 'weeping_willow' && s.key !== 'weepingwillow'));
+const diff = JSON.parse(strip(all)).filter((s, i) => JSON.stringify(s) !== JSON.stringify(JSON.parse(strip(without))[i])).map((s) => s.key);
+ok(strip(all) === strip(without), `every other species entry unchanged by the willow (differs: ${diff.join(', ')})`);
+const ex = fs.readFileSync(path.join(root, 'tree_exporter/export_tree.py'), 'utf8');
+ok(/^VERSION = "tree_exporter v2\.9\.[0-9]"/m.test(ex) && ex.includes('SPECIES["weeping_willow"]') && ex.includes('def build_skeleton_willow'), 'exporter v2.9.x has the willow');
+const tw = fs.readFileSync(path.join(root, 'tree_exporter/twig_spray.py'), 'utf8');
+ok(/VERSION = "twig_spray 1\.(4|5)\.\d+"/.test(tw) && /SPECIES\["weeping_willow"\][^\n]*"layout": "strand"/.test(tw), 'twig_spray 1.4+ strand layout');
+ok(/def strand_atlas_from_cards\(/.test(tw), 'twig_spray 1.5.0: strand atlas from a plain leaf / twig card (0.1.86)');
+const ft = JSON.parse(fs.readFileSync(path.join(root, 'src/data/foliage-tree.json'), 'utf8'));
+const leaf = ft.categories.find((c) => c.id === 'leaf');
+const node = leaf.levels.species.find((s) => s.id === 'weeping_willow');
+const ids = new Set(Object.values(leaf.levels).flat().map((x) => x.id).concat(['leaf']));
+ok(node && Object.values(node.implies).every((v) => ids.has(v)), 'foliage-tree willow node implies existing ids');
+ok(leaf.levels.reproductive.find((r) => r.id === 'leaf_rp_catkins').next.includes('weeping_willow'), 'catkins -> weeping_willow');
+const tws = fs.readFileSync(path.join(root, 'src/components/TreeWorkspace.tsx'), 'utf8');
+ok(/TWIG_SPRAY_SPECIES = \[[^\]]*'weeping_willow'/.test(tws), 'Strand atlas button offered for the willow');
+console.log(`test-willow-species: OK (${n} checks)`);

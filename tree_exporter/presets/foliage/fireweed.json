@@ -1,0 +1,123 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "fireweed",
+ "display_name": "Fireweed",
+ "category": "flowers",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 1.6,
+  "spread_m": 0.16
+ },
+ "density": 1.0,
+ "rig_params": {
+  "leaf_droop": 0.35,
+  "season": "bloom",
+  "pods": false,
+  "flower_shift": 0.0
+ },
+ "silhouette": {
+  "branch_angle_deg": 8,
+  "leaf_size": "narrow",
+  "openness": 0.6,
+  "overall_shape": "upright spire clump"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/fireweed_spire_grey.jpg",
+  "bark": "procedural (bush_cards)",
+  "bloom": "in leaf atlas (spike cells)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 7
+  },
+  {
+   "n": 2,
+   "seed": 19
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "fireweed",
+  "variant_names": [
+   "fireweed_1",
+   "fireweed_2"
+  ],
+  "tf3_category": "pnw_fl_fireweed",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_fireweed",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "",
+ "exporter": {
+  "preset": "fireweed",
+  "label": "Fireweed",
+  "height_m": 1.6,
+  "spread_m": 0.16,
+  "density": 1.0,
+  "leaf_droop": 0.35,
+  "seed": 7,
+  "season": "bloom",
+  "pods": false,
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ]
+ }
+}

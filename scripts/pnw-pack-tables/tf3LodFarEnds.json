@@ -1,0 +1,589 @@
+{
+ "generated": "2026-11-18",
+ "source": "published staging_area packs pnw_conifers_interior, pnw_conifers_coastal, pnw_broadleaf_shrubs, pnw_ground_assets",
+ "rule": "floor100(far end of the lowest-numbered published model per species/age); ageFallback = median per age",
+ "models": 202,
+ "farEnds": {
+  "alpinelarch": {
+   "young": 500,
+   "mature": 1100,
+   "oldgrowth": 2400
+  },
+  "bigleafmaple": {
+   "young": 1200,
+   "mature": 5000,
+   "oldgrowth": 5000
+  },
+  "blackcottonwood": {
+   "young": 1800,
+   "mature": 5000,
+   "oldgrowth": 5000
+  },
+  "douglasfir": {
+   "young": 3800,
+   "mature": 5000,
+   "oldgrowth": 5000
+  },
+  "engelmannspruce": {
+   "young": 1700,
+   "mature": 2600,
+   "oldgrowth": 3400
+  },
+  "garryoak": {
+   "young": 2400,
+   "mature": 4200,
+   "oldgrowth": 5000
+  },
+  "grandfir": {
+   "young": 3400,
+   "mature": 4500,
+   "oldgrowth": 5000
+  },
+  "lodgepolepine": {
+   "young": 1500,
+   "mature": 2000,
+   "oldgrowth": 2700
+  },
+  "pacificdogwood": {
+   "young": 700,
+   "mature": 1700,
+   "oldgrowth": 3600
+  },
+  "pacificmadrone": {
+   "young": 900,
+   "mature": 3700,
+   "oldgrowth": 5000
+  },
+  "pacificsilverfir": {
+   "young": 2600,
+   "mature": 3800,
+   "oldgrowth": 4700
+  },
+  "paperbirch": {
+   "young": 900,
+   "mature": 2700,
+   "oldgrowth": 4700
+  },
+  "ponderosapine": {
+   "young": 2400,
+   "mature": 4900,
+   "oldgrowth": 5000
+  },
+  "redalder": {
+   "young": 1200,
+   "mature": 3000,
+   "oldgrowth": 5000
+  },
+  "shorepine": {
+   "young": 500,
+   "mature": 1900,
+   "oldgrowth": 3900
+  },
+  "sitkaspruce": {
+   "young": 3300,
+   "mature": 5000,
+   "oldgrowth": 5000
+  },
+  "subalpinefir": {
+   "young": 800,
+   "mature": 1800,
+   "oldgrowth": 2500
+  },
+  "tremblingaspen": {
+   "young": 800,
+   "mature": 2200,
+   "oldgrowth": 2800
+  },
+  "vinemaple": {
+   "young": 600,
+   "mature": 1600,
+   "oldgrowth": 2200
+  },
+  "westernhemlock": {
+   "young": 2500,
+   "mature": 5000,
+   "oldgrowth": 5000
+  },
+  "westernlarch": {
+   "young": 1000,
+   "mature": 3000,
+   "oldgrowth": 3500
+  },
+  "westernredcedar": {
+   "young": 2600,
+   "mature": 4100,
+   "oldgrowth": 5000
+  }
+ },
+ "ageFallback": {
+  "young": 1200,
+  "mature": 3000,
+  "oldgrowth": 4700
+ },
+ "spread": [
+  {
+   "species": "alpinelarch",
+   "age": "oldgrowth",
+   "table": 2400,
+   "published": [
+    "alpinelarch_oldgrowth_01=2405.3",
+    "alpinelarch_oldgrowth_02=2388.85",
+    "alpinelarch_oldgrowth_03=2300.77"
+   ]
+  },
+  {
+   "species": "bigleafmaple",
+   "age": "young",
+   "table": 1200,
+   "published": [
+    "bigleafmaple_young_01=1222.51",
+    "bigleafmaple_young_02=1280.39",
+    "bigleafmaple_young_03=1434.16"
+   ]
+  },
+  {
+   "species": "blackcottonwood",
+   "age": "young",
+   "table": 1800,
+   "published": [
+    "blackcottonwood_young_01=1875.58",
+    "blackcottonwood_young_02=2148.53",
+    "blackcottonwood_young_03=2427.79"
+   ]
+  },
+  {
+   "species": "douglasfir",
+   "age": "young",
+   "table": 3800,
+   "published": [
+    "douglasfir_young_01=3875.59",
+    "douglasfir_young_02=4063.62",
+    "douglasfir_young_03=3401.88"
+   ]
+  },
+  {
+   "species": "douglasfir",
+   "age": "mature",
+   "table": 5000,
+   "published": [
+    "douglasfir_mature_01=5000",
+    "douglasfir_mature_02=4757.39",
+    "douglasfir_mature_03=5000"
+   ]
+  },
+  {
+   "species": "engelmannspruce",
+   "age": "mature",
+   "table": 2600,
+   "published": [
+    "engelmannspruce_mature_01=2629.95",
+    "engelmannspruce_mature_02=2796.33",
+    "engelmannspruce_mature_03=2729.2"
+   ]
+  },
+  {
+   "species": "engelmannspruce",
+   "age": "oldgrowth",
+   "table": 3400,
+   "published": [
+    "engelmannspruce_oldgrowth_01=3435.91",
+    "engelmannspruce_oldgrowth_02=3826.68",
+    "engelmannspruce_oldgrowth_03=4013.44"
+   ]
+  },
+  {
+   "species": "garryoak",
+   "age": "young",
+   "table": 2400,
+   "published": [
+    "garryoak_young_01=2446.31",
+    "garryoak_young_02=2489.54",
+    "garryoak_young_03=2593.13"
+   ]
+  },
+  {
+   "species": "garryoak",
+   "age": "mature",
+   "table": 4200,
+   "published": [
+    "garryoak_mature_01=4274.35",
+    "garryoak_mature_02=4043.22",
+    "garryoak_mature_03=3960.23"
+   ]
+  },
+  {
+   "species": "grandfir",
+   "age": "young",
+   "table": 3400,
+   "published": [
+    "grandfir_young_01=3429.4",
+    "grandfir_young_02=3405.98",
+    "grandfir_young_03=3313.49"
+   ]
+  },
+  {
+   "species": "lodgepolepine",
+   "age": "young",
+   "table": 1500,
+   "published": [
+    "lodgepolepine_young_01=1571.66",
+    "lodgepolepine_young_02=1539.3",
+    "lodgepolepine_young_03=1627.35"
+   ]
+  },
+  {
+   "species": "lodgepolepine",
+   "age": "mature",
+   "table": 2000,
+   "published": [
+    "lodgepolepine_mature_01=2011.27",
+    "lodgepolepine_mature_02=1917.34",
+    "lodgepolepine_mature_03=2032.14",
+    "lodgepolepine_mature_04=2000",
+    "lodgepolepine_mature_05=2000"
+   ]
+  },
+  {
+   "species": "lodgepolepine",
+   "age": "oldgrowth",
+   "table": 2700,
+   "published": [
+    "lodgepolepine_oldgrowth_01=2744.28",
+    "lodgepolepine_oldgrowth_02=2624.58",
+    "lodgepolepine_oldgrowth_03=2700.51",
+    "lodgepolepine_oldgrowth_04=2700",
+    "lodgepolepine_oldgrowth_05=2700"
+   ]
+  },
+  {
+   "species": "pacificdogwood",
+   "age": "young",
+   "table": 700,
+   "published": [
+    "pacificdogwood_young_01=741.005",
+    "pacificdogwood_young_02=772.452",
+    "pacificdogwood_young_03=910.582"
+   ]
+  },
+  {
+   "species": "pacificdogwood",
+   "age": "mature",
+   "table": 1700,
+   "published": [
+    "pacificdogwood_mature_01=1745.72",
+    "pacificdogwood_mature_02=2593.27",
+    "pacificdogwood_mature_03=3075.83"
+   ]
+  },
+  {
+   "species": "pacificdogwood",
+   "age": "oldgrowth",
+   "table": 3600,
+   "published": [
+    "pacificdogwood_oldgrowth_01=3645.08",
+    "pacificdogwood_oldgrowth_02=3955.43",
+    "pacificdogwood_oldgrowth_03=4419.52"
+   ]
+  },
+  {
+   "species": "pacificmadrone",
+   "age": "young",
+   "table": 900,
+   "published": [
+    "pacificmadrone_young_01=981.973",
+    "pacificmadrone_young_02=909.309",
+    "pacificmadrone_young_03=887.784"
+   ]
+  },
+  {
+   "species": "pacificmadrone",
+   "age": "mature",
+   "table": 3700,
+   "published": [
+    "pacificmadrone_mature_01=3793.61",
+    "pacificmadrone_mature_02=3785.85",
+    "pacificmadrone_mature_03=5000"
+   ]
+  },
+  {
+   "species": "pacificsilverfir",
+   "age": "young",
+   "table": 2600,
+   "published": [
+    "pacificsilverfir_young_01=2692.89",
+    "pacificsilverfir_young_02=2704.8",
+    "pacificsilverfir_young_03=2801.84"
+   ]
+  },
+  {
+   "species": "pacificsilverfir",
+   "age": "mature",
+   "table": 3800,
+   "published": [
+    "pacificsilverfir_mature_01=3891.13",
+    "pacificsilverfir_mature_02=4269.84",
+    "pacificsilverfir_mature_03=4432.05"
+   ]
+  },
+  {
+   "species": "pacificsilverfir",
+   "age": "oldgrowth",
+   "table": 4700,
+   "published": [
+    "pacificsilverfir_oldgrowth_01=4780.22",
+    "pacificsilverfir_oldgrowth_02=5000",
+    "pacificsilverfir_oldgrowth_03=5000"
+   ]
+  },
+  {
+   "species": "paperbirch",
+   "age": "young",
+   "table": 900,
+   "published": [
+    "paperbirch_young_01=936.898",
+    "paperbirch_young_02=1033.96",
+    "paperbirch_young_03=1210.01"
+   ]
+  },
+  {
+   "species": "paperbirch",
+   "age": "mature",
+   "table": 2700,
+   "published": [
+    "paperbirch_mature_01=2779.58",
+    "paperbirch_mature_02=2848.7",
+    "paperbirch_mature_03=2922.02"
+   ]
+  },
+  {
+   "species": "paperbirch",
+   "age": "oldgrowth",
+   "table": 4700,
+   "published": [
+    "paperbirch_oldgrowth_01=4792.09",
+    "paperbirch_oldgrowth_02=4263.67",
+    "paperbirch_oldgrowth_03=5000"
+   ]
+  },
+  {
+   "species": "ponderosapine",
+   "age": "young",
+   "table": 2400,
+   "published": [
+    "ponderosapine_young_01=2400.89",
+    "ponderosapine_young_02=2409.95",
+    "ponderosapine_young_03=2526.39"
+   ]
+  },
+  {
+   "species": "ponderosapine",
+   "age": "mature",
+   "table": 4900,
+   "published": [
+    "ponderosapine_mature_01=4946.8",
+    "ponderosapine_mature_02=4818.87",
+    "ponderosapine_mature_03=4561.42"
+   ]
+  },
+  {
+   "species": "redalder",
+   "age": "young",
+   "table": 1200,
+   "published": [
+    "redalder_young_01=1291.17",
+    "redalder_young_02=1402.29",
+    "redalder_young_03=1712.82"
+   ]
+  },
+  {
+   "species": "redalder",
+   "age": "mature",
+   "table": 3000,
+   "published": [
+    "redalder_mature_01=3039.26",
+    "redalder_mature_02=3165.79",
+    "redalder_mature_03=3773.13"
+   ]
+  },
+  {
+   "species": "shorepine",
+   "age": "young",
+   "table": 500,
+   "published": [
+    "shorepine_young_01=508.105",
+    "shorepine_young_02=486.853",
+    "shorepine_young_03=557.932"
+   ]
+  },
+  {
+   "species": "shorepine",
+   "age": "mature",
+   "table": 1900,
+   "published": [
+    "shorepine_mature_01=1956.96",
+    "shorepine_mature_02=1162.12",
+    "shorepine_mature_03=1466.18"
+   ]
+  },
+  {
+   "species": "shorepine",
+   "age": "oldgrowth",
+   "table": 3900,
+   "published": [
+    "shorepine_oldgrowth_01=3933.44",
+    "shorepine_oldgrowth_02=2476.1",
+    "shorepine_oldgrowth_03=3513.28"
+   ]
+  },
+  {
+   "species": "sitkaspruce",
+   "age": "young",
+   "table": 3300,
+   "published": [
+    "sitkaspruce_young_01=3314.17",
+    "sitkaspruce_young_02=3392.53",
+    "sitkaspruce_young_03=3666.61"
+   ]
+  },
+  {
+   "species": "subalpinefir",
+   "age": "mature",
+   "table": 1800,
+   "published": [
+    "subalpinefir_mature_01=1856.59",
+    "subalpinefir_mature_02=1961.89",
+    "subalpinefir_mature_03=2046.85"
+   ]
+  },
+  {
+   "species": "subalpinefir",
+   "age": "oldgrowth",
+   "table": 2500,
+   "published": [
+    "subalpinefir_oldgrowth_01=2551.26",
+    "subalpinefir_oldgrowth_02=2544.38",
+    "subalpinefir_oldgrowth_03=2483.59"
+   ]
+  },
+  {
+   "species": "tremblingaspen",
+   "age": "young",
+   "table": 800,
+   "published": [
+    "tremblingaspen_young_01=896.508",
+    "tremblingaspen_young_02=1087.67",
+    "tremblingaspen_young_03=1294.22"
+   ]
+  },
+  {
+   "species": "tremblingaspen",
+   "age": "mature",
+   "table": 2200,
+   "published": [
+    "tremblingaspen_mature_01=2213.74",
+    "tremblingaspen_mature_02=2381.46",
+    "tremblingaspen_mature_03=2815.85"
+   ]
+  },
+  {
+   "species": "tremblingaspen",
+   "age": "oldgrowth",
+   "table": 2800,
+   "published": [
+    "tremblingaspen_oldgrowth_01=2896.91",
+    "tremblingaspen_oldgrowth_02=2810.4",
+    "tremblingaspen_oldgrowth_03=3048.53"
+   ]
+  },
+  {
+   "species": "vinemaple",
+   "age": "young",
+   "table": 600,
+   "published": [
+    "vinemaple_young_01=661.581",
+    "vinemaple_young_02=722.859",
+    "vinemaple_young_03=697.395"
+   ]
+  },
+  {
+   "species": "vinemaple",
+   "age": "mature",
+   "table": 1600,
+   "published": [
+    "vinemaple_mature_01=1605.71",
+    "vinemaple_mature_02=1744.55",
+    "vinemaple_mature_03=1787.63"
+   ]
+  },
+  {
+   "species": "vinemaple",
+   "age": "oldgrowth",
+   "table": 2200,
+   "published": [
+    "vinemaple_oldgrowth_01=2267.7",
+    "vinemaple_oldgrowth_02=2643.42",
+    "vinemaple_oldgrowth_03=3589.16"
+   ]
+  },
+  {
+   "species": "westernhemlock",
+   "age": "young",
+   "table": 2500,
+   "published": [
+    "westernhemlock_young_01=2565.69",
+    "westernhemlock_young_02=2326.89",
+    "westernhemlock_young_03=2724.78"
+   ]
+  },
+  {
+   "species": "westernlarch",
+   "age": "young",
+   "table": 1000,
+   "published": [
+    "westernlarch_young_01=1073.24",
+    "westernlarch_young_02=1042.59",
+    "westernlarch_young_03=1295.49"
+   ]
+  },
+  {
+   "species": "westernlarch",
+   "age": "mature",
+   "table": 3000,
+   "published": [
+    "westernlarch_mature_01=3079.9",
+    "westernlarch_mature_02=3170.41",
+    "westernlarch_mature_03=3505.43"
+   ]
+  },
+  {
+   "species": "westernlarch",
+   "age": "oldgrowth",
+   "table": 3500,
+   "published": [
+    "westernlarch_oldgrowth_01=3586.29",
+    "westernlarch_oldgrowth_02=4187.96",
+    "westernlarch_oldgrowth_03=4305.79"
+   ]
+  },
+  {
+   "species": "westernredcedar",
+   "age": "young",
+   "table": 2600,
+   "published": [
+    "westernredcedar_young_01=2611.1",
+    "westernredcedar_young_02=2681.25",
+    "westernredcedar_young_03=2513.75"
+   ]
+  },
+  {
+   "species": "westernredcedar",
+   "age": "mature",
+   "table": 4100,
+   "published": [
+    "westernredcedar_mature_01=4122.66",
+    "westernredcedar_mature_02=4388.93",
+    "westernredcedar_mature_03=4091.55"
+   ]
+  }
+ ]
+}

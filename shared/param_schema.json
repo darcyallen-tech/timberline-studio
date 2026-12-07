@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rock_exporter/param_schema.json",
+  "title": "GN_Rock_Boulder_v01 export params",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seed",
+    "preset",
+    "size_x",
+    "size_y",
+    "size_z",
+    "smooth_jagged",
+    "overhang",
+    "cracks",
+    "face_budget"
+  ],
+  "properties": {
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "default": 42,
+      "description": "Deterministic seed for all GN noise / voronoi (and bake material offset)."
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "river_round_granite",
+        "volcanic",
+        "shale_slab",
+        "cliff_overhang"
+      ],
+      "default": "river_round_granite",
+      "description": "Character DNA multipliers for jagged / overhang / crack / aniso."
+    },
+    "size_x": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 1.0,
+      "description": "Metres (X)."
+    },
+    "size_y": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 1.0,
+      "description": "Metres (Y)."
+    },
+    "size_z": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 1.0,
+      "description": "Metres (Z)."
+    },
+    "smooth_jagged": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45,
+      "description": "0 = river-smooth, 1 = jagged rubble."
+    },
+    "overhang": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0,
+      "description": "Overhang bias toward +Y with height; maps to GN Overhang Bias."
+    },
+    "cracks": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.25,
+      "description": "Crack density; maps to GN Crack Density."
+    },
+    "face_budget": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 30000,
+      "default": 5000,
+      "description": "LOD0 face target (ico subdiv steps). Small rocks ~5k; cliff ~15–20k."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\-]+$",
+      "description": "Pack id / file stem. Material becomes {name}|PN. Default rock_{preset}_{seed}."
+    },
+    "out_dir": {
+      "type": "string",
+      "description": "Output root; pack written to {out_dir}/{name}/."
+    },
+    "texture_res": {
+      "type": "integer",
+      "enum": [
+        512,
+        1024,
+        2048
+      ],
+      "default": 1024,
+      "description": "Square bake resolution for alb/nrm/mga."
+    },
+    "rock_style": {
+      "type": "string",
+      "enum": ["classic", "jagged"],
+      "default": "classic",
+      "description": "Timberline 0.1.65. jagged = convex hull cut by 6-15 seeded planes, crisp edges split at sharp_angle, edge wear + crack AO in the bake (rock_fracture.py). classic / absent = the original GN rock (legacy rocks unchanged). The app defaults NEW rocks to jagged."
+    },
+    "jagged_slabs": {
+      "type": "string",
+      "enum": ["auto", "on", "off"],
+      "default": "auto",
+      "description": "jagged only: layered tilted slabs. auto = spires."
+    },
+    "sharp_angle": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 60,
+      "default": 30,
+      "description": "jagged only: edges sharper than this (degrees) get split normals."
+    },
+    "bake_samples": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 256,
+      "default": 24,
+      "description": "Cycles samples per bake pass (16–32 for a faster bake)."
+    },
+    "bury_depth": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 2.0,
+      "default": 0.0,
+      "description": "Metres, typically <= 0. Origin stays ground-centre XY (0,0,0); mesh is translated by (0,0,bury_depth) after grounding so z_min ≈ bury_depth. 0 = flush on ground; -0.5 = sunk half a metre (hillside / half-buried). Small positive (<=2) floats it; values outside range are clamped by export_rock.py."
+    }
+  }
+}

@@ -1,0 +1,239 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "foxglove",
+ "display_name": "Foxglove",
+ "category": "flowers",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 1.25,
+  "spread_m": 0.1
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "nodding_bell",
+  "head_dome": 0.0,
+  "season": "bloom",
+  "base": "stem"
+ },
+ "silhouette": {
+  "overall_shape": "Kara: tallest wildflower 1-1.5 m"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/foxglove_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 1.05
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 1.45
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "foxglove",
+  "variant_names": [
+   "foxglove_1",
+   "foxglove_2"
+  ],
+  "tf3_category": "pnw_fl_foxglove",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_foxglove",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Digitalis purpurea (naturalised). Kara: tallest wildflower 1-1.5 m; one-sided raceme of nodding bells (nodding card), tapering to a green bud spike; wide rosette of big soft leaves shrinking up the stem; dark specks only on the bell mouth.",
+ "exporter": {
+  "preset": "foxglove",
+  "label": "Foxglove",
+  "height_m": 1.25,
+  "spread_m": 0.1,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "stem",
+  "head_shape": "nodding_bell",
+  "ref": "foxglove_imagine.png",
+  "height_range": [
+   1.0,
+   1.55
+  ],
+  "lean_deg": [
+   4,
+   10
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "oval",
+   "leafB": "oval",
+   "basal": "oval",
+   "basal2": "oval",
+   "bract": "bract",
+   "collar": "bract"
+  },
+  "head_cells": {
+   "bell": "foxbell",
+   "bell2": "foxbell",
+   "head": "foxbud"
+  },
+  "colours": {
+   "bell": [
+    0.8,
+    0.38,
+    0.66
+   ],
+   "speck": [
+    0.35,
+    0.08,
+    0.22
+   ],
+   "calyx": [
+    0.36,
+    0.48,
+    0.24
+   ],
+   "leaf": [
+    0.3,
+    0.45,
+    0.22
+   ],
+   "stem": [
+    0.33,
+    0.42,
+    0.24
+   ]
+  },
+  "stem_rgb": [
+   0.33,
+   0.42,
+   0.24
+  ],
+  "stem_leaves": 6,
+  "leaf_pattern": "alternate",
+  "leaf_span": [
+   0.05,
+   0.45
+  ],
+  "leaf_len": 0.16,
+  "leaf_w": 0.07,
+  "leaf_taper": 1.2,
+  "leaf_elev": [
+   25,
+   45
+  ],
+  "basal": 9,
+  "basal_len": 0.26,
+  "basal_w": 0.12,
+  "basal_elev": [
+   15,
+   35
+  ],
+  "stem_r": 0.0065,
+  "pedicel": 0.03,
+  "pedicel_drop": -0.3,
+  "bell_mode": "raceme",
+  "bells": 16,
+  "bell_len": 0.075,
+  "bell_w": 0.05,
+  "bell_lift": 0.1,
+  "bell_tilt": 0.45,
+  "head_frac": 0.5,
+  "head_w_m": 0.045,
+  "head_box": [
+   0.38,
+   0.08,
+   0.62,
+   0.48
+  ],
+  "leaf_box": [
+   0.12,
+   0.72,
+   0.88,
+   0.96
+  ],
+  "clumps": {
+   "small": {
+    "stems": 1,
+    "height_m": 1.05,
+    "spread_m": 0.03
+   },
+   "large": {
+    "stems": 2,
+    "height_m": 1.45,
+    "spread_m": 0.1
+   }
+  }
+ }
+}

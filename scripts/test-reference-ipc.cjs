@@ -1,0 +1,34 @@
+// CPU-only real Electron IPC handler tests; filesystem is a unique temporary test folder.
+const fs=require('fs'),fsp=fs.promises,path=require('path'),os=require('os'),assert=require('assert/strict');
+const bridge=require('../electron/texgen.cjs');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'timberline-reference-cpu-')),user=path.join(root,'user'),work=path.join(user,'texgen-work');
+fs.mkdirSync(work,{recursive:true});
+const helpers=fs.readFileSync('electron/main.cjs','utf8').split(/\r?\n/).find(x=>x.startsWith('const isInside ='));
+const isInside=new Function('path',helpers+';return isInside')(path);
+const handlers={},events={};
+const app={isPackaged:false,on:(e,f)=>events[e]=f,getPath:k=>k==='userData'?user:root};
+let checks=0,runs=0,restarts=[],reply={ok:true};const ok=(v,msg)=>{assert(v,msg);checks++};
+const run0=bridge.Service.prototype.run,restart0=bridge.Service.prototype.restart;
+bridge.Service.prototype.run=async()=>{runs++;return structuredClone(reply)};bridge.Service.prototype.restart=async reason=>restarts.push(reason);
+bridge.register({handle:(k,f)=>handlers[k]=f},{app,PNW_MOD_ROOT:path.join(root,'PNW mod'),PNW_INSTALLED_ROOT:path.join(root,'staging_area'),PNW_INSTALLED_MATERIALS:path.join(root,'materials'),isInside,fixLegacyPath:x=>x,ensureDir:p=>fsp.mkdir(p,{recursive:true}),pathExists:async p=>fs.existsSync(p),writeJson:async()=>{}});
+const invoke=(cmd,args)=>handlers['texgen:run'](null,{cmd,args});
+(async()=>{try{
+ const signature=Buffer.from([137,80,78,71,13,10,26,10]),bytes=Buffer.concat([signature,Buffer.from('CPU snapshot fixture')]);const src=path.join(work,'albedo.png');fs.writeFileSync(src,bytes);
+ const snap=await invoke('useAsReference',{path:src});ok(snap.ok&&fs.existsSync(snap.path),'actual IPC snapshots generated PNG');ok(!isInside(snap.path,work),'reference is outside mutable work outputs');ok((await handlers['texgen:readPng'](null,snap.path)).startsWith('data:image/png;base64,'),'managed snapshot readable for thumbnail');ok(await handlers['texgen:readPng'](null,path.join(root,'outside.png'))===null,'preview cannot read outside approved roots');
+ fs.writeFileSync(src,Buffer.concat([signature,Buffer.from('rerender same seed')]));ok(fs.readFileSync(snap.path).equals(bytes),'same-seed output overwrite cannot change reference');
+ const again=await invoke('useAsReference',{path:src});ok(again.ok&&again.path!==snap.path,'new content has a distinct reference');
+ const same=await invoke('useAsReference',{path:src});ok(same.path===again.path,'identical image snapshot reused safely');
+ const outside=path.join(root,'outside.png');fs.writeFileSync(outside,bytes);ok(!(await invoke('useAsReference',{path:outside})).ok,'outside-work PNG rejected');
+ const missing=await invoke('useAsReference',{path:path.join(work,'missing.png')});ok(!missing.ok,'missing source gives honest error');
+ const target=path.join(root,'escape-target');fs.mkdirSync(target);fs.writeFileSync(path.join(target,'secret.png'),bytes);const link=path.join(work,'junction');fs.symlinkSync(target,link,process.platform==='win32'?'junction':'dir');ok(!(await invoke('useAsReference',{path:path.join(link,'secret.png')})).ok,'junction escape rejected after canonical path resolution');ok(await handlers['texgen:readPng'](null,path.join(link,'secret.png'))===null,'thumbnail read rejects junction escape');
+ const bad=path.join(work,'bad.png');fs.writeFileSync(bad,'not a png');ok(!(await invoke('useAsReference',{path:bad})).ok,'non-PNG content rejected');
+ const text=path.join(work,'secret.txt');fs.writeFileSync(text,bytes);ok(!(await invoke('useAsReference',{path:text})).ok,'non-PNG extension rejected');
+ const forbidden=path.join(work,'PNW mod','file.png');fs.mkdirSync(path.dirname(forbidden),{recursive:true});fs.writeFileSync(forbidden,bytes);ok(!(await invoke('useAsReference',{path:forbidden})).ok,'forbidden mod-name source rejected');
+ const large=path.join(work,'large.png');const fd=fs.openSync(large,'w');fs.ftruncateSync(fd,64*1024*1024+1);fs.closeSync(fd);ok(!(await invoke('useAsReference',{path:large})).ok,'oversized reference rejected before read');
+ ok(runs===0&&restarts.length===0,'snapshot action never launches or restarts service');
+ reply={ok:true,recycle:true,recycleInfo:{reason:'projected system RAM exceeds 80%',rssBytes:18*2**30}};
+ const r=await invoke('generate',{keepLoaded:true});ok(restarts.at(-1)==='memory recycle'&&!r.modelStatus.loaded,'pressure recycle still restarts service and clears loaded status');
+ reply={ok:true};const before=restarts.length;await invoke('generate',{keepLoaded:true});ok(restarts.length===before,'healthy keep-loaded result does not restart');
+ await invoke('generate',{keepLoaded:false});ok(restarts.at(-1)==='keep-loaded off','keep-off always restarts for real memory release');
+ console.log(`PASS ${checks} actual Electron reference/memory-recycle IPC assertions; no service/model/GPU started.`);
+}finally{bridge.Service.prototype.run=run0;bridge.Service.prototype.restart=restart0;fs.rmSync(root,{recursive:true,force:true})}})().catch(e=>{console.error(e);process.exitCode=1});

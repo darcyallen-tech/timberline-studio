@@ -1,0 +1,52 @@
+{
+  "insert": [
+    {
+      "category": "bush",
+      "level": "species",
+      "node": {
+        "id": "salal",
+        "level": "species",
+        "label": "Salal",
+        "prompt": "salal, Gaultheria shallon",
+        "allowCustom": true,
+        "next": [
+          "bush_sa_unripe",
+          "bush_sa_mostly_ripe",
+          "bush_sa_fully_ripe",
+          "bush_sa_flowering",
+          "bush_sa_budding",
+          "bush_sa_autumn"
+        ],
+        "sets": {
+          "lua": {
+            "widthM": 1.2,
+            "heightM": 0.6,
+            "density": 2.7,
+            "category": "low_bush"
+          },
+          "shapeGuide": "low_bush"
+        },
+        "defaultState": "bush_sa_fully_ripe",
+        "implies": {
+          "category": "bush",
+          "growthForm": "bush_gf_spreading",
+          "sizeDensity": "bush_sz_med",
+          "structure": "bush_st_smooth",
+          "leaf": "bush_lf_leathery",
+          "reproductive": "bush_rp_single_berries"
+        },
+        "aliases": [
+          "gaultheria shallon"
+        ]
+      }
+    }
+  ],
+  "nextLinks": [
+    {
+      "id": "bush_rp_single_berries",
+      "add": [
+        "salal"
+      ]
+    }
+  ]
+}

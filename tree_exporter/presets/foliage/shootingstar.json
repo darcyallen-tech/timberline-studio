@@ -1,0 +1,223 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "shootingstar",
+ "display_name": "Shooting star",
+ "category": "flowers",
+ "rig": "broadleaf_rosette",
+ "rig_code": "R4",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.36,
+  "spread_m": 0.05
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "nodding_bell",
+  "head_dome": 0.0,
+  "season": "bloom",
+  "base": "rosette"
+ },
+ "silhouette": {
+  "overall_shape": "Kara: blue-green smooth basal leaves, bare reddish scape, 5-7 flowers on arched pedicels"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/shootingstar_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 0.3
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 0.42
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "shootingstar",
+  "variant_names": [
+   "shootingstar_1",
+   "shootingstar_2"
+  ],
+  "tf3_category": "pnw_fl_shootingstar",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_shootingstar",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Dodecatheon (Primula) pulchellum. Kara: blue-green smooth basal leaves, bare reddish scape, 5-7 flowers on arched pedicels; cards point down, magenta + yellow band + dark tip (painted, no modelled petals).",
+ "exporter": {
+  "preset": "shootingstar",
+  "label": "Shooting star",
+  "height_m": 0.36,
+  "spread_m": 0.05,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "rosette",
+  "head_shape": "nodding_bell",
+  "ref": "shootingstar_imagine.png",
+  "height_range": [
+   0.22,
+   0.5
+  ],
+  "lean_deg": [
+   6,
+   14
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "oval",
+   "leafB": "oval",
+   "basal": "oval",
+   "basal2": "lance",
+   "bract": "bract",
+   "collar": "bract"
+  },
+  "head_cells": {
+   "bell": "shoot"
+  },
+  "colours": {
+   "bell": [
+    0.82,
+    0.22,
+    0.6
+   ],
+   "band": [
+    0.98,
+    0.85,
+    0.25
+   ],
+   "tip": [
+    0.18,
+    0.1,
+    0.16
+   ],
+   "leaf": [
+    0.32,
+    0.46,
+    0.4
+   ],
+   "stem": [
+    0.5,
+    0.25,
+    0.22
+   ]
+  },
+  "stem_rgb": [
+   0.5,
+   0.25,
+   0.22
+  ],
+  "stem_leaves": 0,
+  "basal": 10,
+  "basal_len": 0.12,
+  "basal_w": 0.045,
+  "basal_elev": [
+   20,
+   45
+  ],
+  "stem_r": 0.0025,
+  "pedicel": 0.035,
+  "pedicel_drop": -0.25,
+  "bell_mode": "umbel",
+  "bells": 6,
+  "bell_len": 0.042,
+  "bell_w": 0.028,
+  "bell_lift": 0.3,
+  "bell_tilt": 0.15,
+  "head_box": [
+   0.35,
+   0.05,
+   0.65,
+   0.25
+  ],
+  "leaf_box": [
+   0.12,
+   0.7,
+   0.88,
+   0.95
+  ],
+  "clumps": {
+   "small": {
+    "stems": 1,
+    "height_m": 0.3,
+    "spread_m": 0.02
+   },
+   "large": {
+    "stems": 3,
+    "height_m": 0.42,
+    "spread_m": 0.05
+   }
+  }
+ }
+}

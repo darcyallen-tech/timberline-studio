@@ -1,0 +1,225 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "kinggentian",
+ "display_name": "King gentian",
+ "category": "flowers",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.52,
+  "spread_m": 0.07
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "upright_bell",
+  "head_dome": 0.0,
+  "season": "bloom",
+  "base": "stem"
+ },
+ "silhouette": {
+  "overall_shape": "Kara: loose clump of 3-5 stems ~0.5 m"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/kinggentian_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 0.45
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 0.58
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "kinggentian",
+  "variant_names": [
+   "kinggentian_1",
+   "kinggentian_2"
+  ],
+  "tf3_category": "pnw_fl_kinggentian",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_kinggentian",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Gentiana sceptrum. Kara: loose clump of 3-5 stems ~0.5 m; upright mostly-closed blue bell cards bunched at the top among upper leaves; paired lance leaves all the way up; wet meadow (pair with cattail/horsetail).",
+ "exporter": {
+  "preset": "kinggentian",
+  "label": "King gentian",
+  "height_m": 0.52,
+  "spread_m": 0.07,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "stem",
+  "head_shape": "upright_bell",
+  "ref": "kinggentian_imagine.png",
+  "height_range": [
+   0.35,
+   0.65
+  ],
+  "lean_deg": [
+   6,
+   14
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "lance",
+   "leafB": "lance",
+   "basal": "lance",
+   "basal2": "lance",
+   "bract": "bract",
+   "collar": "fern"
+  },
+  "head_cells": {
+   "bell": "gbell"
+  },
+  "colours": {
+   "bell": [
+    0.1,
+    0.2,
+    0.85
+   ],
+   "calyx": [
+    0.3,
+    0.42,
+    0.22
+   ],
+   "leaf": [
+    0.26,
+    0.42,
+    0.22
+   ],
+   "stem": [
+    0.3,
+    0.4,
+    0.22
+   ]
+  },
+  "stem_rgb": [
+   0.3,
+   0.4,
+   0.22
+  ],
+  "stem_leaves": 12,
+  "leaf_pattern": "opposite",
+  "leaf_span": [
+   0.06,
+   0.78
+  ],
+  "leaf_len": 0.07,
+  "leaf_w": 0.028,
+  "leaf_taper": 0.2,
+  "leaf_elev": [
+   35,
+   55
+  ],
+  "basal": 10,
+  "basal_len": 0.11,
+  "basal_w": 0.04,
+  "basal_elev": [
+   25,
+   50
+  ],
+  "stem_r": 0.004,
+  "bells": 9,
+  "bell_len": 0.065,
+  "bell_w": 0.034,
+  "head_box": [
+   0.38,
+   0.03,
+   0.62,
+   0.33
+  ],
+  "leaf_box": [
+   0.3,
+   0.5,
+   0.7,
+   0.9
+  ],
+  "clumps": {
+   "small": {
+    "stems": 3,
+    "height_m": 0.45,
+    "spread_m": 0.04
+   },
+   "large": {
+    "stems": 5,
+    "height_m": 0.58,
+    "spread_m": 0.07
+   }
+  }
+ }
+}

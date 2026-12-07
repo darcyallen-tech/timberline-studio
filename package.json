@@ -1,0 +1,194 @@
+{
+  "name": "rock-studio",
+  "productName": "Timberline Studio",
+  "version": "1.0.0",
+  "description": "Timberline Studio, procedural trees, rocks and foliage for Transport Fever 3",
+  "author": "Darcy Allen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/darcyallen-tech/timberline-studio.git"
+  },
+  "homepage": "https://github.com/darcyallen-tech/timberline-studio#readme",
+  "bugs": {
+    "url": "https://github.com/darcyallen-tech/timberline-studio/issues"
+  },
+  "private": true,
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron -c cyan,magenta \"vite\" \"wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test-foliage-save": "node scripts/test-foliage-save.cjs",
+    "test-foliage-refs": "node scripts/test-foliage-refs.cjs",
+    "test-species-textures": "node scripts/test-species-textures.cjs && node scripts/test-species-tree-ui.cjs",
+    "test-conflicts": "node scripts/test-conflicts.mjs",
+    "test-texgen-restart": "node scripts/test-texgen-restart.cjs",
+    "test-seed-policy": "node scripts/test-seed-policy.mjs",
+    "test-retry-precheck": "texgen\\.venv\\Scripts\\python.exe scripts/test_retry_precheck.py",
+    "dist": "node scripts/test-extra-resources.cjs && npm run build && electron-builder --win portable --x64",
+    "test-surface-forms": "node scripts/test-surface-forms.cjs",
+    "test-biomes": "node scripts/test-biome-store.cjs && node scripts/test-biome-ui-ipc.cjs && node scripts/test-biome-roundtrip.cjs",
+    "test-biome-projects": "node scripts/test-biome-projects.cjs",
+    "test-surface-prompt": "node scripts/test-surface-prompt.cjs",
+    "test-deadwood": "node scripts/test-deadwood.mjs && node scripts/test-deadwood-hollow.mjs && node scripts/test-deadwood-snags.mjs && node scripts/test-deadwood-snags-ui.cjs && node scripts/test-deadwood-textures.cjs && node scripts/test-deadwood-natural.mjs && node scripts/test-deadwood-ui.cjs && node scripts/test-deadwood-export-view.cjs .backups/deadwood_natural_tests/real-3DPdxc/exports",
+    "test-foliage-library": "node scripts/test-foliage-library.cjs && node scripts/test-foliage-library-ui.cjs",
+    "test-deadwood-names": "node scripts/test-deadwood-names.cjs",
+    "test-migrate-dev-paths": "node scripts/test-migrate-dev-paths.cjs",
+    "test-extra-resources": "node scripts/test-extra-resources.cjs",
+    "test-app-paths": "node scripts/test-app-paths.cjs",
+    "test-model-download": "node scripts/test-model-download.cjs",
+    "test-scan-pack": "node scripts/test-scan-pack.cjs",
+    "test-tree-export-flow": "node scripts/test-tree-export-flow.cjs",
+    "test-exporter-version": "node scripts/test-exporter-version.cjs",
+    "test-coverage-mips": "node scripts/test-coverage-mips.cjs",
+    "test-tree-heights": "node scripts/test-tree-heights.cjs",
+    "test-willow": "node scripts/test-willow-species.cjs && node scripts/test-willow-export.cjs",
+    "test-tree-prompt": "node scripts/test-tree-prompt.cjs",
+    "test-moss-wiring": "texgen\\.venv\\Scripts\\python.exe texgen/test_moss_wiring.py",
+    "test-moss-modes": "node scripts/test-moss-modes.cjs",
+    "test-ux-phase1": "node scripts/test-ux-phase1.cjs",
+    "test-biome-cascade": "node scripts/test-biome-cascade.cjs",
+    "test-settings-page": "node scripts/test-settings-page.cjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "ca.darcyallen.rockstudio",
+    "productName": "Timberline Studio",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "shared/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true,
+      "forceCodeSigning": false
+    },
+    "portable": {
+      "artifactName": "TimberlineStudio-${version}-portable.exe"
+    },
+    "asarUnpack": [
+      "electron/deadwood_export.py",
+      "shared/deadwood.mjs"
+    ],
+    "extraResources": [
+      {
+        "from": "tree_exporter",
+        "to": "tree_exporter",
+        "filter": [
+          "**/*.py",
+          "**/*schema*.json",
+          "tree_species_presets.json",
+          "age_tables.json",
+          "presets/**/*.json",
+          "!**/test_*.py",
+          "!**/bench_*.py",
+          "!**/__pycache__{,/**}",
+          "!**/.venv{,/**}",
+          "!**/venv{,/**}",
+          "!**/env{,/**}",
+          "!**/work{,/**}",
+          "!**/output{,/**}",
+          "!**/outputs{,/**}",
+          "!**/models{,/**}",
+          "!**/.hf-home{,/**}",
+          "!**/.cache{,/**}",
+          "!**/huggingface{,/**}",
+          "!**/logs{,/**}",
+          "!**/backups{,/**}",
+          "!**/_crown_test{,/**}",
+          "!**/examples_out{,/**}",
+          "!**/_v288{,/**}",
+          "!**/texgen_bush_refs{,/**}",
+          "!**/*.{safetensors,ckpt,pt,pth,bin,onnx,gguf,pyc,pyo,log,exe,dll,pyd,so,zip,7z,fbx,tga,dds,png,blend}"
+        ]
+      },
+      {
+        "from": "rock_exporter",
+        "to": "rock_exporter",
+        "filter": [
+          "**/*.py",
+          "**/*schema*.json",
+          "!**/test_*.py",
+          "!**/bench_*.py",
+          "!**/__pycache__{,/**}",
+          "!**/.venv{,/**}",
+          "!**/venv{,/**}",
+          "!**/env{,/**}",
+          "!**/work{,/**}",
+          "!**/output{,/**}",
+          "!**/outputs{,/**}",
+          "!**/models{,/**}",
+          "!**/.hf-home{,/**}",
+          "!**/.cache{,/**}",
+          "!**/huggingface{,/**}",
+          "!**/logs{,/**}",
+          "!**/backups{,/**}",
+          "!**/*.{safetensors,ckpt,pt,pth,bin,onnx,gguf,pyc,pyo,log,exe,dll,pyd,so,zip,7z,fbx,tga,dds,blend}"
+        ]
+      },
+      {
+        "from": "texgen",
+        "to": "texgen",
+        "filter": [
+          "**/*.py",
+          "requirements.txt",
+          "models.json",
+          "silhouettes/**/*.png",
+          "silhouettes/**/*.json",
+          "klein/refs/**/*.png",
+          "klein/refs/**/*.txt",
+          "!**/test_*.py",
+          "!**/bench_*.py",
+          "!**/__pycache__{,/**}",
+          "!**/.venv{,/**}",
+          "!**/venv{,/**}",
+          "!**/env{,/**}",
+          "!**/work{,/**}",
+          "!**/output{,/**}",
+          "!**/outputs{,/**}",
+          "!**/models{,/**}",
+          "!**/.hf-home{,/**}",
+          "!**/.cache{,/**}",
+          "!**/huggingface{,/**}",
+          "!**/logs{,/**}",
+          "!**/*.{safetensors,ckpt,pt,pth,bin,onnx,gguf,pyc,pyo,log,exe,dll,pyd,so,zip,7z,fbx,tga,dds,blend}"
+        ]
+      }
+    ]
+  }
+}

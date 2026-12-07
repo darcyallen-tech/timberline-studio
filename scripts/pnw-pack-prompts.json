@@ -1,0 +1,134 @@
+{
+  "presets": {
+    "bark": {
+      "label": "Bark",
+      "subject": "douglas fir bark, deep vertical furrows, thick corky ridges, reddish brown",
+      "negExtra": "tree trunk, branch, leaves",
+      "scale": 1,
+      "tint": "#6b4a34",
+      "tintAmount": 0,
+      "roughness": 0.9,
+      "variation": 0.5,
+      "aoStrength": 1.5,
+      "klein": {
+        "subject": "Seamless tileable tree bark texture, viewed straight on, perfectly flat orthographic view. Irregular deep furrows, ridges of uneven width, broken and interlocking, weathered Douglas fir bark, uniform dark grey-brown and mid brown, matte. Uniform evenly lit surface with flat diffuse overcast light, shadowless, consistent brightness and colour from edge to edge, repeating pattern with no focal point. Albedo map for a 3D game.",
+        "full": true
+      }
+    },
+    "barkmoss": {
+      "label": "Bark + moss",
+      "subject": "western red cedar bark, fibrous vertical strips, patches of green moss, reddish grey, mossy, pacific northwest coast, damp dark green and grey",
+      "negExtra": "tree trunk, branch, leaves",
+      "scale": 1,
+      "tint": "#6b5040",
+      "tintAmount": 0,
+      "roughness": 0.9,
+      "variation": 0.5,
+      "chips": [],
+      "aoStrength": 1.5,
+      "klein": {
+        "subject": "Seamless tileable tree bark texture, viewed straight on, perfectly flat orthographic view. Fibrous stringy western redcedar bark peeling in long vertical strips, warm reddish-brown and silver-grey, with patches of green moss. Uniform evenly lit surface with flat diffuse overcast light, shadowless, consistent brightness and colour from edge to edge, repeating pattern with no focal point. Albedo map for a 3D game.",
+        "full": true
+      }
+    },
+    "fern": {
+      "label": "Fern frond",
+      "subject": "single western sword fern frond, entire frond within frame, pinnate leaflets, dark green, glossy, shaded forest understory",
+      "negExtra": "yellow, lime, autumn",
+      "scale": 1,
+      "tint": "#3E5A2E",
+      "tintAmount": 0.3,
+      "roughness": 0.8,
+      "variation": 1,
+      "klein": {
+        "subject": "A western sword fern, a full rosette of long arching fronds with many paired, finely toothed leaflets, deep glossy green with darker midribs, living and lush. A single isolated fern centred on a plain solid black background, base touching the bottom edge, fronds arching up and outward, every frond tip fully inside the frame. Botanical cutout photo, flat even soft light, sharp detail, game foliage texture.",
+        "full": true
+      },
+      "foliage": { "bg": "black", "canvas": "tall" }
+    },
+    "cedar": {
+      "label": "Cedar spray",
+      "subject": "western red cedar, flat fan-shaped scale-leaf spray, drooping lacy tips, no needles, deep yellow-green, paler underside, evergreen, whole branch in frame",
+      "negExtra": "autumn, orange, fern, needles, brown, lime",
+      "scale": 1,
+      "tint": "#3F5A2C",
+      "tintAmount": 0.3,
+      "roughness": 0.8,
+      "variation": 1,
+      "klein": {
+        "subject": "Western red cedar, an asymmetric flat branching spray, one main stem curving out from the left with uneven alternating side branchlets of different lengths, lopsided and irregular, drooping tips, scale-like fronds, deep green, living tree. A single isolated hanging spray on a plain solid black background, the cut stem entering from the left edge, the spray longer on one side than the other, every tip fully inside the frame. Botanical cutout photo, flat even soft light, sharp detail, game foliage texture.",
+        "tint": "#3A5A2E",
+        "full": true
+      },
+      "foliage": { "bg": "black", "cropExempt": "one" }
+    },
+    "twig": {
+      "label": "Twig spray (broadleaf)",
+      "subject": "bigleaf maple twig spray, short woody twig with 6 to 10 opposite five-lobed palmate leaves on long stalks, leaves at true size with gaps between them, deep olive green, whole twig in frame",
+      "negExtra": "autumn, orange, yellow, lime, pile of leaves, single leaf",
+      "scale": 1,
+      "tint": "#3F5A2C",
+      "tintAmount": 0.3,
+      "roughness": 0.7,
+      "variation": 1,
+      "klein": {
+        "subject": "A living bigleaf maple twig, one short woody grey-brown twig with 6 to 10 large five-lobed palmate leaves in opposite pairs on long reddish stalks, the leaves spread flat with clear gaps between them, deep olive green with paler veins. A single isolated twig on a plain solid black background, the cut stem entering from the bottom edge, every leaf tip fully inside the frame. Botanical cutout photo, flat even soft light, sharp detail, game foliage texture.",
+        "tint": "#3A5A2E",
+        "full": true
+      },
+      "foliage": { "bg": "black", "cropExempt": "bottom" }
+    },
+    "fir": {
+      "label": "Fir / hemlock needles",
+      "subject": "douglas fir and western hemlock sprig, short flat needles in two rows along the twig, dark yellow-green, paler underside, evergreen, whole branch in frame",
+      "negExtra": "autumn, orange, fern, brown, lime",
+      "scale": 1,
+      "tint": "#3F5A2C",
+      "tintAmount": 0.3,
+      "roughness": 0.8,
+      "variation": 1,
+      "seed": 1314979605,
+      "klein": {
+        "subject": "A living Douglas fir branch tip, short flat blunt needles about 2 cm long, soft and bottlebrush-dense, packed all around the twigs, deep forest green with brighter yellow-green new tips, dense needles hiding the stem. A single isolated hanging spray on a plain solid black background, the cut stem entering from the left edge and the branch fanning out to the right, every needle tip fully inside the frame. Botanical cutout photo, flat even soft light, sharp detail, game foliage texture.",
+        "tint": "#34502A",
+        "full": true
+      },
+      "foliage": { "bg": "black", "cropExempt": "one", "canvas": "tall" }
+    },
+    "salal": {
+      "label": "Salal leaf",
+      "subject": "three separate leathery thick oval salal leaves, pointed tip, finely toothed edge, waxy glossy dark green, red-brown stem, spaced apart",
+      "negExtra": "birch, nettle, jagged, lime, matte",
+      "scale": 1,
+      "tint": "#2F4A26",
+      "tintAmount": 0.3,
+      "roughness": 0.6,
+      "variation": 1,
+      "klein": {
+        "subject": "A cluster of 8–12 overlapping leathery salal leaves on short stems, filling the card. Broad oval leaves with pointed tips and finely toothed edges, waxy glossy dark green, red-brown stems, leaves overlapping each other in one wide dense leafy clump spreading across the whole frame, not separate leaves. A single isolated cluster on a plain solid black background, the leaves reaching close to every edge, every leaf tip fully inside the frame. Botanical cutout photo, flat even soft light, sharp detail, game foliage texture.",
+        "full": true
+      },
+      "foliage": { "bg": "black", "cropExempt": "one" }
+    }
+  },
+  "understory": [
+    {
+      "id": "salal",
+      "label": "Salal",
+      "type": "shrub",
+      "phrase": "leathery oval salal leaves, glossy dark green",
+      "biomes": ["temperate-forest", "coastal", "wetland"],
+      "card": "salal"
+    }
+  ],
+  "surfaceChips": {
+    "bark": [
+      { "label": "Material", "chips": [
+        { "label": "Douglas fir bark", "text": "Douglas fir bark" },
+        { "label": "western redcedar bark", "text": "western redcedar bark" },
+        { "label": "pine bark", "text": "pine bark" },
+        { "label": "hemlock bark", "text": "hemlock bark" }
+      ] }
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "genericforbspike",
+ "display_name": "Tall forb / flower spike",
+ "category": "generic",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": true,
+ "size": {
+  "height_m": 1.2,
+  "spread_m": 0.3
+ },
+ "density": 1.0,
+ "rig_params": {},
+ "silhouette": {
+  "branch_angle_deg": 10,
+  "leaf_size": "narrow",
+  "openness": 0.6,
+  "overall_shape": "upright spire"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small"
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large"
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "genericforbspike",
+  "variant_names": [
+   "genericforbspike_1",
+   "genericforbspike_2"
+  ],
+  "tf3_category": "pnw_fl_genericforbspike",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_genericforbspike",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "new"
+  }
+ },
+ "notes": "Generic tall forb / flower spike (not a named species): spire generic path, tapering purple-pink spike over alternate lance leaves and a basal tuft; procedural colours.",
+ "exporter": {
+  "preset": "genericforbspike",
+  "label": "Tall forb / flower spike",
+  "height_m": 1.2,
+  "spread_m": 0.08,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "stem",
+  "head_shape": "spike",
+  "ref": null,
+  "height_range": [
+   0.8,
+   1.5
+  ],
+  "lean_deg": [
+   4,
+   10
+  ],
+  "stagger": [
+   0.2,
+   0.32
+  ],
+  "leaf_kinds": {
+   "leafA": "lance",
+   "leafB": "lance",
+   "basal": "lance",
+   "basal2": "lance"
+  },
+  "head_cells": {
+   "head": "spike"
+  },
+  "colours": {
+   "spike_lo": [
+    0.42,
+    0.3,
+    0.55
+   ],
+   "spike_hi": [
+    0.74,
+    0.52,
+    0.86
+   ],
+   "grad_lo": 0.0,
+   "grad_hi": 0.8,
+   "leaf": [
+    0.3,
+    0.44,
+    0.22
+   ],
+   "stem": [
+    0.32,
+    0.4,
+    0.22
+   ]
+  },
+  "stem_rgb": [
+   0.32,
+   0.4,
+   0.22
+  ],
+  "stem_leaves": 8,
+  "leaf_pattern": "alternate",
+  "leaf_span": [
+   0.05,
+   0.6
+  ],
+  "leaf_len": 0.12,
+  "leaf_w": 0.03,
+  "leaf_taper": 0.6,
+  "leaf_elev": [
+   30,
+   55
+  ],
+  "basal": 6,
+  "basal_len": 0.18,
+  "basal_w": 0.04,
+  "basal_elev": [
+   25,
+   50
+  ],
+  "stem_r": 0.005,
+  "head_frac": 0.35,
+  "head_w_m": 0.06,
+  "clumps": {
+   "small": {
+    "stems": 3,
+    "height_m": 1.0,
+    "spread_m": 0.06
+   },
+   "large": {
+    "stems": 5,
+    "height_m": 1.35,
+    "spread_m": 0.1
+   }
+  }
+ }
+}

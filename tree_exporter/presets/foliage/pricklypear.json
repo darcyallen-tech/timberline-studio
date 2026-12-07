@@ -1,0 +1,147 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "pricklypear",
+ "display_name": "Prickly pear",
+ "category": "dry_interior",
+ "rig": "broadleaf_rosette",
+ "rig_code": "R4",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.22,
+  "spread_m": 0.5
+ },
+ "density": 1.0,
+ "rig_params": {
+  "mode": "opuntia",
+  "leaf_shape": "pad"
+ },
+ "silhouette": {
+  "branch_angle_deg": 55,
+  "leaf_size": "pad",
+  "openness": 0.5,
+  "overall_shape": "low spreading clump of jointed pads"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "pricklypear",
+  "variant_names": [
+   "pricklypear_1",
+   "pricklypear_2"
+  ],
+  "tf3_category": "pnw_fl_pricklypear",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_pricklypear",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "replaces_existing"
+  }
+ },
+ "notes": "Opuntia fragilis / polyacantha (BC dry interior). 0.1.58 rework: thick-but-flat obovate solid pads (|PN, own pad texture: glaucous green, areoles + spine tufts painted only) chained rim-to-base at narrow joints; 2-3 rooted pads, the rest lean out 35-80 deg into a low spreading clump; 3 cup-shaped yellow flowers (8 petal cards + stamen boss on a green ovary). Same pads on LOD0/LOD1.",
+ "exporter": {
+  "preset": "pricklypear",
+  "label": "Prickly pear",
+  "height_m": 0.22,
+  "spread_m": 0.5,
+  "density": 1.0,
+  "seed": 1,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1350,
+  "mode": "opuntia",
+  "leaf_shape": "pad",
+  "leaf_rgb": [
+   0.38,
+   0.5,
+   0.25
+  ],
+  "gloss": 0.4,
+  "base_r": 0.1,
+  "flowers": 3,
+  "pad_len": [
+   0.075,
+   0.12
+  ],
+  "pad_aspect": [
+   0.72,
+   0.88
+  ],
+  "pad_thick": 0.16,
+  "roots": 4,
+  "lean_deg": [
+   50,
+   85
+  ],
+  "upright_frac": 0.25
+ }
+}

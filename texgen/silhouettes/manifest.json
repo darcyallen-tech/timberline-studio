@@ -1,0 +1,92 @@
+{
+ "version": 3,
+ "note": "Team silhouettes v3 (Kara; short tuft and low bush rescaled to ~88% height). file = outline PNG (reference), control = filled/ PNG used as the ControlNet control image and for the QA overlap. 512x512, white on black, base on the bottom edge (drooping spray: stem on the left edge). Placed WITHOUT stretching on the 512x768 tall canvas (base down) with per-seed flip, 0.9-1.0 scale and nudge inside an 8% margin. strength = default ControlNet strength (0.7-0.9; slider overrides). Re-copy: replace PNGs with the same names in silhouettes\\ and silhouettes\\filled\\.",
+ "silhouettes": [
+  {
+   "key": "short_tuft",
+   "label": "Short tuft (sedges, short grass)",
+   "file": "01_short_tuft.png",
+   "canvas": "square",
+   "strength": 0.75,
+   "anchor": "bottom",
+   "presets": [],
+   "control": "filled/01_short_tuft.png",
+   "controlMode": "filled"
+  },
+  {
+   "key": "tall_tuft",
+   "label": "Tall tuft (wild rye, bunchgrass)",
+   "file": "02_tall_tuft.png",
+   "canvas": "tall",
+   "strength": 0.75,
+   "anchor": "bottom",
+   "presets": [
+    "grass"
+   ],
+   "control": "filled/02_tall_tuft.png",
+   "controlMode": "filled"
+  },
+  {
+   "key": "low_bush",
+   "label": "Low bush (broadleaf shrub)",
+   "file": "03_low_mounded_bush.png",
+   "canvas": "square",
+   "strength": 0.7,
+   "anchor": "bottom",
+   "presets": [
+    "salal"
+   ],
+   "control": "filled/03_low_mounded_bush.png",
+   "controlMode": "filled"
+  },
+  {
+   "key": "fern_rosette",
+   "label": "Fern rosette (sword fern, bracken)",
+   "file": "04_fern_rosette.png",
+   "canvas": "square",
+   "strength": 0.85,
+   "anchor": "bottom",
+   "presets": [
+    "fern"
+   ],
+   "control": "filled/04_fern_rosette.png",
+   "controlMode": "filled"
+  },
+  {
+   "key": "arching_canes",
+   "label": "Arching canes (thimbleberry, wild rose)",
+   "file": "05_arching_canes.png",
+   "canvas": "square",
+   "strength": 0.75,
+   "anchor": "bottom",
+   "presets": [],
+   "control": "filled/05_arching_canes.png",
+   "controlMode": "filled"
+  },
+  {
+   "key": "drooping_spray",
+   "label": "Drooping spray (cedar, hemlock), stem on the left edge",
+   "file": "07_flat_spray.png",
+   "canvas": "square",
+   "strength": 0.85,
+   "anchor": "left",
+   "presets": [
+    "cedar",
+    "fir"
+   ],
+   "control": "filled/07_flat_spray.png",
+   "controlMode": "filled"
+  },
+  {
+   "key": "upright_stalk",
+   "label": "Upright stalk (fireweed, lupine, balsamroot)",
+   "file": "08_upright_stalk.png",
+   "canvas": "tall",
+   "strength": 0.75,
+   "anchor": "bottom",
+   "presets": [],
+   "control": "filled/08_upright_stalk.png",
+   "controlMode": "filled"
+  }
+ ]
+}

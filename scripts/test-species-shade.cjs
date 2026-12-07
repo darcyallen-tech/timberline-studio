@@ -1,0 +1,12 @@
+const eb=require('esbuild'),path=require('path');
+const out=eb.buildSync({entryPoints:[path.join(process.cwd(),'src/lib/treeShade.ts')],bundle:true,format:'cjs',platform:'node',write:false});
+const m={exports:{}};new Function('module','exports','require',out.outputFiles[0].text)(m,m.exports,require);const t=m.exports;const a=require('assert');
+const darcy={shade:{leaf:{brightness:0.245,saturation:0.485,hue:9.79,value:-0.235},bark:{brightness:-0.04,saturation:0.5,hue:3.1,value:-0.24}}};
+const r=t.resetShadeToSpecies(darcy,'garryoak'); a.deepStrictEqual(r.leaf,{brightness:0.19,saturation:0.14,hue:9.79,value:0}); a.deepStrictEqual(r.bark,darcy.shade.bark);
+a.ok(t.shadeDiffersFromSpecies(darcy,'garryoak')); a.ok(!t.shadeDiffersFromSpecies({shade:r},'garryoak_s197116'));
+a.deepStrictEqual(t.resetShadeToSpecies(darcy,'redalder'),{}); a.ok(!t.shadeDiffersFromSpecies(darcy,'redalder'));
+global.localStorage={_s:{'rs.treeShade.v1':JSON.stringify({garryoak:darcy})},getItem(k){return this._s[k]??null},setItem(k,v){this._s[k]=v}};
+a.deepStrictEqual(t.loadTreeShade('garryoak').shade,darcy.shade);
+localStorage._s={'rs.treeShade.v1':'{}'}; a.deepStrictEqual(t.loadTreeShade('garryoak').shade.leaf,{brightness:0.19,saturation:0.14,hue:9.79,value:0});
+for (const seed of [804964,617963,96649]) console.log(seed, JSON.stringify(t.resolveShade({shade:r,species:'garryoak'},seed).groups.leaf));
+console.log('treeShade species-default tests passed');

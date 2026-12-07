@@ -1,0 +1,157 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "genericdeciduousshrub",
+ "display_name": "Deciduous shrub",
+ "category": "generic",
+ "rig": "upright_woody_shrub",
+ "rig_code": "R3",
+ "enabled": true,
+ "status": "ready",
+ "generic": true,
+ "size": {
+  "height_m": 2.0,
+  "spread_m": 1.5
+ },
+ "density": 1.0,
+ "rig_params": {
+  "crown": "ovoid",
+  "stems": 7,
+  "fork_n": 3,
+  "fork_depth": 2,
+  "crown_density": 1.0,
+  "bare_base_frac": 0.08,
+  "openness": 0.45,
+  "branch_angle_deg": 40,
+  "leader": 2,
+  "crown_fill": 0.3
+ },
+ "silhouette": {
+  "branch_angle_deg": 40,
+  "leaf_size": "medium",
+  "openness": 0.45,
+  "overall_shape": "ovoid"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   2000,
+   3300
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "genericdeciduousshrub",
+  "variant_names": [
+   "genericdeciduousshrub_1",
+   "genericdeciduousshrub_2"
+  ],
+  "tf3_category": "pnw_fl_genericdeciduousshrub",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_genericdeciduousshrub",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "new"
+  }
+ },
+ "notes": "",
+ "exporter": {
+  "preset": "genericdeciduousshrub",
+  "label": "Deciduous shrub",
+  "height_m": 2.0,
+  "spread_m": 1.5,
+  "density": 1.0,
+  "seed": 1,
+  "crown": "ovoid",
+  "stems": 7,
+  "fork_n": 3,
+  "fork_depth": 2,
+  "leaf_size": "medium",
+  "openness": 0.45,
+  "branch_angle_deg": 40,
+  "crown_density": 1.0,
+  "bare_base_frac": 0.08,
+  "base_r": 0.155,
+  "stem_r": 0.012,
+  "card_m": 0.44,
+  "leaf_rgb": [
+   0.22,
+   0.4,
+   0.14
+  ],
+  "bark_rgb": [
+   0.4,
+   0.32,
+   0.24
+  ],
+  "accent_rgb": null,
+  "accent_frac": 0.0,
+  "accent_px": 4,
+  "lod0_budget": [
+   2000,
+   3300
+  ],
+  "lod0_target": 2600,
+  "leader": 2,
+  "crown_fill": 0.3
+ }
+}

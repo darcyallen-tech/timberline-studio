@@ -1,0 +1,2183 @@
+{
+  "version": 1,
+  "note": "Original short bark and foliage descriptors for Timberline texture prompts. Citations point at USDA FEIS and Silvics of North America (Agriculture Handbook 654). Condition phrases are opt-in and are not part of the base templates.",
+  "modifiers": {
+    "mossy": {
+      "bark": ", with scattered green moss cushions in the furrows",
+      "foliage": ", with a few green moss flecks on the stem"
+    },
+    "wet": {
+      "bark": ", damp and slightly darkened, matte",
+      "foliage": ", damp, colours slightly darkened"
+    },
+    "old": {
+      "bark": ", old growth with deeper furrows",
+      "foliage": ", mature growth"
+    },
+    "young": {
+      "bark": ", young smoother bark",
+      "foliage": ", fresh brighter new growth"
+    },
+    "weathered": {
+      "bark": ", weathered with bleached worn ridges",
+      "foliage": ", weathered"
+    },
+    "dry": {
+      "bark": ", dry matte surface",
+      "foliage": ", dry matte surface"
+    }
+  },
+  "frames": {
+    "bottom": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+    "top": "The cut stem enters cleanly from the top center edge, hanging straight down naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+    "left": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges."
+  },
+  "fallback": {
+    "templates": {
+      "sd15_bark": "{query} bark, {bark_structure}, {bark_colour}{condition}",
+      "sd15_foliage": "studio photo of single {query} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+      "klein_bark": "Orthographic straight-on photograph of seamless tileable {query} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+      "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {query} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+      "moss_bark": "Orthographic straight-on photograph of seamless tileable {query} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+      "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {query} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+    },
+    "negatives": {
+      "bark": "tree trunk, branch, leaves, sky, text",
+      "foliage": "autumn, orange, brown, lime, flowers, fruit"
+    }
+  },
+  "groups": [
+    {
+      "id": "thuja",
+      "genus": "Thuja",
+      "label": "Thuja (arborvitae)",
+      "common": "Thuja",
+      "form": "scale-leaf Cupressaceae",
+      "card": "cedar",
+      "aliases": [
+        "thuja",
+        "arborvitae",
+        "arbovitae"
+      ],
+      "bark": {
+        "colour": "reddish brown to grey-brown",
+        "structure": "thin fibrous bark peeling in vertical strips",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "deep yellow-green to green, paler underneath",
+        "structure": "flat fan-shaped scale-leaf sprays with drooping lacy tips and no needles",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "spray",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/thupli/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/thuja/plicata.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "thuja-plicata",
+          "scientific": "Thuja plicata",
+          "common": "western redcedar",
+          "aliases": [
+            "western red cedar",
+            "western redcedar",
+            "western red-cedar",
+            "thuja plicata",
+            "canoe cedar",
+            "pacific red cedar",
+            "red cedar",
+            "redcedar",
+            "cedar"
+          ],
+          "bark": {
+            "colour": "warm reddish-brown and silver-grey",
+            "structure": "fibrous stringy bark peeling in long vertical strips"
+          },
+          "foliage": {
+            "colour": "deep green with a paler marked underside",
+            "structure": "an asymmetric flat branching spray of overlapping scale leaves, drooping tips, uneven side branchlets, no needles",
+            "negatives": "autumn, orange, fern, needles, brown, lime"
+          }
+        },
+        {
+          "id": "thuja-occidentalis",
+          "scientific": "Thuja occidentalis",
+          "common": "northern white-cedar",
+          "aliases": [
+            "northern white cedar",
+            "northern white-cedar",
+            "thuja occidentalis",
+            "eastern arborvitae",
+            "white cedar",
+            "swamp cedar"
+          ],
+          "bark": {
+            "colour": "grey-brown to reddish grey",
+            "structure": "thin shreddy fibrous bark in narrow vertical strips"
+          },
+          "foliage": {
+            "colour": "yellow-green, paler underneath",
+            "structure": "flattened scale-leaf fans, softer yellow-green than western redcedar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "callitropsis",
+      "genus": "Callitropsis",
+      "label": "Yellow-cedar",
+      "common": "yellow-cedar",
+      "form": "scale-leaf Cupressaceae",
+      "card": "cedar",
+      "aliases": [
+        "callitropsis",
+        "chamaecyparis nootkatensis",
+        "yellow cedar",
+        "alaska cedar"
+      ],
+      "bark": {
+        "colour": "grey-brown",
+        "structure": "thin scaly bark shredding in narrow vertical strips",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "bluish green",
+        "structure": "drooping sprays of pointed scale leaves, more pendulous than redcedar",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "spray",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/chanoo/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/chamaecyparis/nootkatensis.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "callitropsis-nootkatensis",
+          "scientific": "Callitropsis nootkatensis",
+          "common": "yellow-cedar",
+          "aliases": [
+            "yellow cedar",
+            "yellow-cedar",
+            "alaska cedar",
+            "alaska yellow cedar",
+            "nootka cedar",
+            "callitropsis nootkatensis",
+            "chamaecyparis nootkatensis",
+            "cupressus nootkatensis"
+          ],
+          "bark": {
+            "colour": "grey to grey-brown",
+            "structure": "thin bark shredding into narrow vertical fibrous strips"
+          },
+          "foliage": {
+            "colour": "bluish green",
+            "structure": "harsh pointed scale leaves on drooping sprays, not the flat fans of redcedar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calocedrus",
+      "genus": "Calocedrus",
+      "label": "Incense-cedar",
+      "common": "incense-cedar",
+      "form": "scale-leaf Cupressaceae",
+      "card": "cedar",
+      "aliases": [
+        "calocedrus",
+        "incense cedar",
+        "libocedrus"
+      ],
+      "bark": {
+        "colour": "cinnamon red to brown",
+        "structure": "thick fibrous bark with deep vertical furrows on old trunks",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "lustrous green",
+        "structure": "long flattened scale-leaf sprays",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "spray",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/caldec/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/libocedrus/decurrens.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "calocedrus-decurrens",
+          "scientific": "Calocedrus decurrens",
+          "common": "incense-cedar",
+          "aliases": [
+            "incense cedar",
+            "incense-cedar",
+            "calocedrus decurrens",
+            "california incense cedar",
+            "libocedrus decurrens"
+          ],
+          "bark": {
+            "colour": "cinnamon-red to rusty brown",
+            "structure": "thick fibrous bark split by deep vertical furrows"
+          },
+          "foliage": {
+            "colour": "glossy green",
+            "structure": "flattened aromatic scale-leaf sprays in long fans"
+          }
+        }
+      ]
+    },
+    {
+      "id": "juniperus",
+      "genus": "Juniperus",
+      "label": "Juniper",
+      "common": "juniper",
+      "form": "scale-leaf Cupressaceae",
+      "card": "cedar",
+      "aliases": [
+        "juniperus",
+        "juniper"
+      ],
+      "bark": {
+        "colour": "grey to reddish brown",
+        "structure": "thin shreddy fibrous bark in narrow strips",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "blue-green to grey-green",
+        "structure": "tight scale-leaf or awl-shaped sprays",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "spray",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/junsco/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/juniperus/scopulorum.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "juniperus-scopulorum",
+          "scientific": "Juniperus scopulorum",
+          "common": "Rocky Mountain juniper",
+          "aliases": [
+            "rocky mountain juniper",
+            "juniperus scopulorum",
+            "rocky mountain red cedar"
+          ],
+          "bark": {
+            "colour": "grey-brown to reddish",
+            "structure": "thin fibrous bark shredding in long narrow strips"
+          }
+        },
+        {
+          "id": "juniperus-virginiana",
+          "scientific": "Juniperus virginiana",
+          "common": "eastern redcedar",
+          "aliases": [
+            "eastern red cedar",
+            "eastern redcedar",
+            "juniperus virginiana"
+          ],
+          "bark": {
+            "colour": "reddish brown to grey",
+            "structure": "thin shreddy bark peeling in fibrous strips"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "tight scale leaves, sometimes awl-shaped on young shoots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pseudotsuga",
+      "genus": "Pseudotsuga",
+      "label": "Douglas-fir",
+      "common": "Douglas-fir",
+      "form": "needle conifer",
+      "card": "fir",
+      "aliases": [
+        "pseudotsuga",
+        "douglas fir",
+        "douglas-fir",
+        "douglasfir"
+      ],
+      "bark": {
+        "colour": "dark grey-brown and mid brown",
+        "structure": "irregular deep vertical furrows and thick corky ridges of uneven width, broken and interlocking",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "deep forest green with brighter yellow-green new tips",
+        "structure": "short flat blunt needles about 2 cm long, soft and bottlebrush-dense, packed all around the twigs",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "branch tip",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/psemen/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/pseudotsuga/menziesii.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "pseudotsuga-menziesii",
+          "scientific": "Pseudotsuga menziesii",
+          "common": "Douglas-fir",
+          "aliases": [
+            "douglas fir",
+            "douglas-fir",
+            "douglasfir",
+            "pseudotsuga menziesii",
+            "oregon pine"
+          ],
+          "bark": {
+            "colour": "dark grey-brown and mid reddish brown",
+            "structure": "irregular deep vertical furrows, thick corky ridges of uneven width, broken and interlocking"
+          },
+          "foliage": {
+            "colour": "deep forest green with bright yellow-green new tips and two pale stomatal bands below",
+            "structure": "short flat soft needles about 2 cm long, bottlebrush-dense all around the twig, hiding the stem",
+            "negatives": "autumn, orange, fern, brown, lime"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsuga",
+      "genus": "Tsuga",
+      "label": "Hemlock",
+      "common": "hemlock",
+      "form": "needle conifer",
+      "card": "fir",
+      "aliases": [
+        "tsuga",
+        "hemlock"
+      ],
+      "bark": {
+        "colour": "reddish brown to grey",
+        "structure": "scaly ridges with moderate furrows, thinner than Douglas-fir",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "dark green, paler underneath",
+        "structure": "short flat needles of uneven length, two white stomatal bands below, often two-ranked",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "spray",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/tsuhet/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/tsuga/heterophylla.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "tsuga-heterophylla",
+          "scientific": "Tsuga heterophylla",
+          "common": "western hemlock",
+          "aliases": [
+            "western hemlock",
+            "tsuga heterophylla",
+            "pacific hemlock"
+          ],
+          "bark": {
+            "colour": "reddish brown to grey-brown",
+            "structure": "scaly narrow ridges and shallow furrows"
+          },
+          "foliage": {
+            "colour": "glossy dark green with two bright white bands underneath",
+            "structure": "short flat needles of unequal length along a drooping twig"
+          }
+        },
+        {
+          "id": "tsuga-mertensiana",
+          "scientific": "Tsuga mertensiana",
+          "common": "mountain hemlock",
+          "aliases": [
+            "mountain hemlock",
+            "tsuga mertensiana",
+            "black hemlock"
+          ],
+          "bark": {
+            "colour": "purplish brown to grey",
+            "structure": "thick furrowed bark on old trunks, scaly ridges"
+          },
+          "foliage": {
+            "colour": "blue-green with stomata on both surfaces",
+            "structure": "short needles standing out all around the twig, not flattened into two rows"
+          }
+        },
+        {
+          "id": "tsuga-canadensis",
+          "scientific": "Tsuga canadensis",
+          "common": "eastern hemlock",
+          "aliases": [
+            "eastern hemlock",
+            "tsuga canadensis",
+            "canada hemlock"
+          ],
+          "bark": {
+            "colour": "cinnamon red to grey",
+            "structure": "thick bark with deep furrows and broad ridges"
+          },
+          "foliage": {
+            "colour": "dark green, pale beneath",
+            "structure": "short flat two-ranked needles with two white bands below"
+          }
+        }
+      ]
+    },
+    {
+      "id": "abies",
+      "genus": "Abies",
+      "label": "True fir",
+      "common": "fir",
+      "form": "needle conifer",
+      "card": "fir",
+      "aliases": [
+        "abies",
+        "true fir",
+        "fir"
+      ],
+      "bark": {
+        "colour": "grey to grey-brown",
+        "structure": "thin smooth bark with resin blisters when young, later hard flat plates",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "dark green with silvery stomatal bands",
+        "structure": "flat blunt needles attached by round bases, often two-ranked or upswept",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "branch tip",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/abigra/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/abies/grandis.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "abies-amabilis",
+          "scientific": "Abies amabilis",
+          "common": "Pacific silver fir",
+          "aliases": [
+            "pacific silver fir",
+            "abies amabilis",
+            "silver fir",
+            "amabilis fir"
+          ],
+          "bark": {
+            "colour": "grey to grey-brown",
+            "structure": "thin smooth bark with resin blisters, becoming scaly plates"
+          },
+          "foliage": {
+            "colour": "dark green above and chalky white below",
+            "structure": "flat needles brushed forward on top of the twig, notched tips"
+          }
+        },
+        {
+          "id": "abies-grandis",
+          "scientific": "Abies grandis",
+          "common": "grand fir",
+          "aliases": [
+            "grand fir",
+            "abies grandis",
+            "lowland fir"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "thin smooth resin-blistered bark becoming hard flat plates"
+          },
+          "foliage": {
+            "colour": "shiny dark green with two white bands underneath",
+            "structure": "flat two-ranked needles of mixed lengths, blunt and glossy"
+          }
+        },
+        {
+          "id": "abies-lasiocarpa",
+          "scientific": "Abies lasiocarpa",
+          "common": "subalpine fir",
+          "aliases": [
+            "subalpine fir",
+            "abies lasiocarpa",
+            "alpine fir"
+          ],
+          "bark": {
+            "colour": "light grey",
+            "structure": "thin smooth bark with resin blisters and shallow plates when old"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "short flat needles upswept along the twig, stomata on both sides"
+          }
+        },
+        {
+          "id": "abies-balsamea",
+          "scientific": "Abies balsamea",
+          "common": "balsam fir",
+          "aliases": [
+            "balsam fir",
+            "abies balsamea"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "thin smooth bark with resin blisters, later small scales"
+          },
+          "foliage": {
+            "colour": "dark green with two white bands below",
+            "structure": "flat blunt needles, mostly two-ranked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picea",
+      "genus": "Picea",
+      "label": "Spruce",
+      "common": "spruce",
+      "form": "needle conifer",
+      "card": "fir",
+      "aliases": [
+        "picea",
+        "spruce"
+      ],
+      "bark": {
+        "colour": "reddish brown to grey",
+        "structure": "thin scaly bark flaking in small plates",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "blue-green to dark green",
+        "structure": "stiff sharp needles on woody pegs, four-sided on most spruces",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "branch tip",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/picsit/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/picea/sitchensis.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "picea-sitchensis",
+          "scientific": "Picea sitchensis",
+          "common": "Sitka spruce",
+          "aliases": [
+            "sitka spruce",
+            "picea sitchensis",
+            "tideland spruce"
+          ],
+          "bark": {
+            "colour": "reddish brown to purplish grey",
+            "structure": "thin scaly bark flaking in irregular plates"
+          },
+          "foliage": {
+            "colour": "blue-green with two white bands",
+            "structure": "sharp flattened needles standing out from woody pegs"
+          }
+        },
+        {
+          "id": "picea-engelmannii",
+          "scientific": "Picea engelmannii",
+          "common": "Engelmann spruce",
+          "aliases": [
+            "engelmann spruce",
+            "picea engelmannii"
+          ],
+          "bark": {
+            "colour": "reddish brown to purplish grey",
+            "structure": "thin loose scales"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "four-sided sharp but fairly soft needles on woody pegs"
+          }
+        },
+        {
+          "id": "picea-alpina",
+          "scientific": "Picea engelmannii",
+          "common": "Alpine spruce",
+          "aliases": [
+            "alpine spruce",
+            "high elevation spruce",
+            "treeline spruce"
+          ],
+          "bark": {
+            "colour": "grey to purplish brown",
+            "structure": "fine loose scales"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "short stiff four-sided needles on woody pegs"
+          }
+        },
+        {
+          "id": "picea-glauca",
+          "scientific": "Picea glauca",
+          "common": "white spruce",
+          "aliases": [
+            "white spruce",
+            "picea glauca",
+            "canadian spruce"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "thin scaly flaky bark"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "stiff four-sided needles with a pale bloom"
+          }
+        },
+        {
+          "id": "picea-mariana",
+          "scientific": "Picea mariana",
+          "common": "black spruce",
+          "aliases": [
+            "black spruce",
+            "picea mariana",
+            "bog spruce"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "thin tight scales"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "short four-sided needles crowded on the twig"
+          }
+        },
+        {
+          "id": "picea-pungens",
+          "scientific": "Picea pungens",
+          "common": "Colorado spruce",
+          "aliases": [
+            "colorado spruce",
+            "blue spruce",
+            "picea pungens"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "scaly bark furrowed into small plates"
+          },
+          "foliage": {
+            "colour": "blue-grey to green",
+            "structure": "very sharp stiff four-sided needles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pinus",
+      "genus": "Pinus",
+      "label": "Pine",
+      "common": "pine",
+      "form": "needle conifer",
+      "card": "fir",
+      "aliases": [
+        "pinus",
+        "pine"
+      ],
+      "bark": {
+        "colour": "yellow-brown to cinnamon",
+        "structure": "plated or scaly bark; yellow pines in large plates, white pines in finer scales",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "yellow-green to blue-green",
+        "structure": "needles in bundles, long on yellow pines and softer in fives on white pines",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "needle sprig",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/pinpon/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/pinus/ponderosa.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "pinus-ponderosa",
+          "scientific": "Pinus ponderosa",
+          "common": "ponderosa pine",
+          "aliases": [
+            "ponderosa pine",
+            "pinus ponderosa",
+            "western yellow pine",
+            "bull pine"
+          ],
+          "bark": {
+            "colour": "yellow-brown to cinnamon with black fissures",
+            "structure": "thick bark broken into large puzzle-like plates"
+          },
+          "foliage": {
+            "colour": "yellow-green",
+            "structure": "long needles in bundles of three"
+          }
+        },
+        {
+          "id": "pinus-contorta-latifolia",
+          "scientific": "Pinus contorta",
+          "common": "lodgepole pine",
+          "aliases": [
+            "lodgepole pine",
+            "pinus contorta",
+            "shore pine",
+            "pinus contorta var contorta"
+          ],
+          "bark": {
+            "colour": "orange-brown to grey",
+            "structure": "thin bark in small loose scales, not large plates"
+          },
+          "foliage": {
+            "colour": "yellow-green to dark green",
+            "structure": "short twisted needles in bundles of two"
+          }
+        },
+        {
+          "id": "pinus-monticola",
+          "scientific": "Pinus monticola",
+          "common": "western white pine",
+          "aliases": [
+            "western white pine",
+            "pinus monticola",
+            "idaho white pine"
+          ],
+          "bark": {
+            "colour": "grey-purple to grey",
+            "structure": "thin bark in small square scales, smoother than yellow pines"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "soft slender needles in bundles of five"
+          }
+        },
+        {
+          "id": "pinus-strobus",
+          "scientific": "Pinus strobus",
+          "common": "eastern white pine",
+          "aliases": [
+            "eastern white pine",
+            "pinus strobus",
+            "white pine"
+          ],
+          "bark": {
+            "colour": "grey-green to dark grey",
+            "structure": "thin finely scaly bark, smoother than plated yellow pines"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "soft flexible needles in bundles of five"
+          }
+        }
+      ]
+    },
+    {
+      "id": "larix",
+      "genus": "Larix",
+      "label": "Larch",
+      "common": "larch",
+      "form": "deciduous needle conifer",
+      "card": "fir",
+      "aliases": [
+        "larix",
+        "larch",
+        "tamarack"
+      ],
+      "bark": {
+        "colour": "reddish brown",
+        "structure": "flaky to deeply furrowed bark, thick on western larch and thin on tamarack",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "light green",
+        "structure": "soft deciduous needles in tufts on woody spur shoots",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "spur sprig",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/larocc/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/larix/occidentalis.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "larix-occidentalis",
+          "scientific": "Larix occidentalis",
+          "common": "western larch",
+          "aliases": [
+            "western larch",
+            "larix occidentalis",
+            "western tamarack"
+          ],
+          "bark": {
+            "colour": "cinnamon reddish brown",
+            "structure": "thick bark in flaky plates and deep furrows"
+          },
+          "foliage": {
+            "colour": "bright light green",
+            "structure": "many soft needles in a tuft on each spur shoot",
+            "negatives": "autumn, orange, brown, lime, evergreen scales"
+          }
+        },
+        {
+          "id": "larix-laricina",
+          "scientific": "Larix laricina",
+          "common": "tamarack",
+          "aliases": [
+            "tamarack",
+            "larix laricina",
+            "eastern larch",
+            "american larch"
+          ],
+          "bark": {
+            "colour": "reddish brown",
+            "structure": "thin scaly bark, not the thick plates of western larch"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "short soft needles in small tufts on spur shoots"
+          }
+        },
+        {
+          "id": "larix-lyallii",
+          "scientific": "Larix lyallii",
+          "common": "alpine larch",
+          "aliases": [
+            "alpine larch",
+            "larix lyallii",
+            "subalpine larch"
+          ],
+          "bark": {
+            "colour": "reddish brown",
+            "structure": "thin scaly furrowed bark"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "soft needles clustered on woolly spur shoots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sequoia",
+      "genus": "Sequoia",
+      "label": "Redwood",
+      "common": "redwood",
+      "form": "redwood",
+      "card": "fir",
+      "aliases": [
+        "sequoia",
+        "sequoiadendron",
+        "redwood"
+      ],
+      "bark": {
+        "colour": "reddish brown",
+        "structure": "very thick fibrous bark",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "dark green",
+        "structure": "either flat two-ranked needles or short awl-shaped scales",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "spray",
+        "frame": "The cut stem enters cleanly from the left center edge, extending naturally across the frame with every needle and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "left"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/seqsem/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/sequoia/sempervirens.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "sequoia-sempervirens",
+          "scientific": "Sequoia sempervirens",
+          "common": "coast redwood",
+          "aliases": [
+            "coast redwood",
+            "sequoia sempervirens",
+            "california redwood",
+            "redwood"
+          ],
+          "bark": {
+            "colour": "reddish brown",
+            "structure": "very thick fibrous spongy bark with deep furrows"
+          },
+          "foliage": {
+            "colour": "dark green above, white-banded below",
+            "structure": "flat hard two-ranked needles on side shoots"
+          },
+          "card": "fir"
+        },
+        {
+          "id": "sequoiadendron-giganteum",
+          "scientific": "Sequoiadendron giganteum",
+          "common": "giant sequoia",
+          "aliases": [
+            "giant sequoia",
+            "sequoiadendron giganteum",
+            "sierra redwood",
+            "big tree"
+          ],
+          "bark": {
+            "colour": "cinnamon red",
+            "structure": "extremely thick fibrous spongy bark with deep furrows"
+          },
+          "foliage": {
+            "colour": "blue-green",
+            "structure": "short awl-shaped scale leaves appressed or slightly spreading, not flat redwood needles"
+          },
+          "card": "cedar"
+        }
+      ]
+    },
+    {
+      "id": "quercus",
+      "genus": "Quercus",
+      "label": "Oak",
+      "common": "oak",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "quercus",
+        "oak"
+      ],
+      "bark": {
+        "colour": "grey-brown",
+        "structure": "furrowed bark in plates or hard ridges",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "dark green",
+        "structure": "simple alternate leaves, lobed or leathery",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/quegar/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/quercus/garryana.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "quercus-garryana",
+          "scientific": "Quercus garryana",
+          "common": "Garry oak",
+          "aliases": [
+            "garry oak",
+            "oregon white oak",
+            "quercus garryana",
+            "white oak"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "furrowed bark breaking into checkered plates"
+          },
+          "foliage": {
+            "colour": "shiny dark green above, pale below",
+            "structure": "leathery rounded-lobe leaves on a short woody twig, with gaps between the leaves"
+          }
+        },
+        {
+          "id": "quercus-rubra",
+          "scientific": "Quercus rubra",
+          "common": "northern red oak",
+          "aliases": [
+            "northern red oak",
+            "red oak",
+            "quercus rubra"
+          ],
+          "bark": {
+            "colour": "dark grey-brown",
+            "structure": "hard bark with deep furrows and shiny flat ridges"
+          },
+          "foliage": {
+            "colour": "dull green",
+            "structure": "bristle-tipped lobed leaves on a short twig"
+          }
+        },
+        {
+          "id": "quercus-virginiana",
+          "scientific": "Quercus virginiana",
+          "common": "live oak",
+          "aliases": [
+            "live oak",
+            "southern live oak",
+            "quercus virginiana"
+          ],
+          "bark": {
+            "colour": "dark grey-brown",
+            "structure": "rough furrowed bark"
+          },
+          "foliage": {
+            "colour": "dark glossy green",
+            "structure": "small evergreen leathery oval leaves, edges often rolled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acer",
+      "genus": "Acer",
+      "label": "Maple",
+      "common": "maple",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "acer",
+        "maple"
+      ],
+      "bark": {
+        "colour": "grey-brown",
+        "structure": "furrowed or plated bark, smooth on young and vine maple",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "deep green",
+        "structure": "opposite palmate leaves",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/acemac/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/acer/macrophyllum.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "acer-macrophyllum",
+          "scientific": "Acer macrophyllum",
+          "common": "bigleaf maple",
+          "aliases": [
+            "bigleaf maple",
+            "big leaf maple",
+            "acer macrophyllum",
+            "oregon maple"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "furrowed ridged bark of moderate thickness"
+          },
+          "foliage": {
+            "colour": "deep olive green with paler veins",
+            "structure": "a short woody grey-brown twig with several large five-lobed palmate leaves in opposite pairs on long stalks, leaves at true size with gaps between them",
+            "negatives": "autumn, orange, yellow, lime, pile of leaves, single leaf"
+          }
+        },
+        {
+          "id": "acer-circinatum",
+          "scientific": "Acer circinatum",
+          "common": "vine maple",
+          "aliases": [
+            "vine maple",
+            "acer circinatum"
+          ],
+          "bark": {
+            "colour": "greenish brown to red-brown",
+            "structure": "thin smooth bark, not deeply furrowed"
+          },
+          "foliage": {
+            "colour": "bright green",
+            "structure": "small opposite leaves with seven to nine pointed lobes on a slender twig"
+          }
+        },
+        {
+          "id": "acer-saccharum",
+          "scientific": "Acer saccharum",
+          "common": "sugar maple",
+          "aliases": [
+            "sugar maple",
+            "acer saccharum",
+            "hard maple"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "long vertical plates and furrows"
+          },
+          "foliage": {
+            "colour": "green",
+            "structure": "opposite five-lobed leaves with smooth sinuses"
+          }
+        },
+        {
+          "id": "acer-rubrum",
+          "scientific": "Acer rubrum",
+          "common": "red maple",
+          "aliases": [
+            "red maple",
+            "acer rubrum",
+            "swamp maple"
+          ],
+          "bark": {
+            "colour": "grey",
+            "structure": "smooth when young, later dark ridged plates"
+          },
+          "foliage": {
+            "colour": "green above, pale below",
+            "structure": "opposite three- to five-lobed serrated leaves"
+          }
+        },
+        {
+          "id": "acer-saccharinum",
+          "scientific": "Acer saccharinum",
+          "common": "silver maple",
+          "aliases": [
+            "silver maple",
+            "acer saccharinum",
+            "soft maple"
+          ],
+          "bark": {
+            "colour": "grey",
+            "structure": "shaggy bark in long loose plates"
+          },
+          "foliage": {
+            "colour": "green above, silvery white below",
+            "structure": "deeply cut opposite palmate leaves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "betula",
+      "genus": "Betula",
+      "label": "Birch",
+      "common": "birch",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "betula",
+        "birch"
+      ],
+      "bark": {
+        "colour": "white, yellow, or reddish brown",
+        "structure": "thin peeling bark, papery on white birches and curling on yellow and river birch",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "dull green",
+        "structure": "oval double-serrate leaves",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/betpap/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/betula/papyrifera.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "betula-papyrifera",
+          "scientific": "Betula papyrifera",
+          "common": "paper birch",
+          "aliases": [
+            "paper birch",
+            "white birch",
+            "betula papyrifera",
+            "canoe birch"
+          ],
+          "bark": {
+            "colour": "white to cream with dark horizontal lenticels",
+            "structure": "thin bark peeling in horizontal papery sheets"
+          },
+          "foliage": {
+            "colour": "dull green",
+            "structure": "ovate double-serrate leaves on a slender twig"
+          }
+        },
+        {
+          "id": "betula-alleghaniensis",
+          "scientific": "Betula alleghaniensis",
+          "common": "yellow birch",
+          "aliases": [
+            "yellow birch",
+            "betula alleghaniensis",
+            "betula lutea"
+          ],
+          "bark": {
+            "colour": "yellowish bronze",
+            "structure": "thin bark peeling in narrow horizontal curls, not white sheets"
+          },
+          "foliage": {
+            "colour": "dull green",
+            "structure": "elongated double-serrate leaves"
+          }
+        },
+        {
+          "id": "betula-nigra",
+          "scientific": "Betula nigra",
+          "common": "river birch",
+          "aliases": [
+            "river birch",
+            "betula nigra",
+            "red birch"
+          ],
+          "bark": {
+            "colour": "salmon pink to reddish brown",
+            "structure": "papery bark peeling in curling sheets"
+          },
+          "foliage": {
+            "colour": "green",
+            "structure": "diamond-shaped double-serrate leaves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "salix",
+      "genus": "Salix",
+      "label": "Willow",
+      "common": "willow",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "salix",
+        "willow"
+      ],
+      "bark": {
+        "colour": "grey-brown",
+        "structure": "furrowed ridged bark",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "green, paler underneath",
+        "structure": "narrow lance-shaped leaves",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/salnig/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/salix/nigra.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "salix-babylonica",
+          "scientific": "Salix babylonica",
+          "common": "weeping willow",
+          "aliases": [
+            "weeping willow",
+            "salix babylonica",
+            "salix sepulcralis",
+            "babylon willow"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "deeply furrowed rough ridges"
+          },
+          "foliage": {
+            "colour": "green above, pale below",
+            "structure": "slender drooping stem with long narrow finely serrated lance-shaped leaves and delicate midribs",
+            "anchor": "top"
+          }
+        },
+        {
+          "id": "salix-lasiandra",
+          "scientific": "Salix lasiandra",
+          "common": "Pacific willow",
+          "aliases": [
+            "pacific willow",
+            "salix lasiandra",
+            "salix lucida",
+            "black willow pacific"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "furrowed somewhat scaly bark"
+          },
+          "foliage": {
+            "colour": "green, pale underneath",
+            "structure": "lance-shaped finely toothed leaves"
+          }
+        },
+        {
+          "id": "salix-nigra",
+          "scientific": "Salix nigra",
+          "common": "black willow",
+          "aliases": [
+            "black willow",
+            "salix nigra"
+          ],
+          "bark": {
+            "colour": "dark brown",
+            "structure": "deeply furrowed shaggy ridges"
+          },
+          "foliage": {
+            "colour": "green on both sides",
+            "structure": "narrow lanceolate leaves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "populus",
+      "genus": "Populus",
+      "label": "Poplar",
+      "common": "poplar",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "populus",
+        "poplar",
+        "cottonwood",
+        "aspen"
+      ],
+      "bark": {
+        "colour": "grey",
+        "structure": "either deeply furrowed cottonwood bark or smooth pale aspen bark",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "green",
+        "structure": "simple alternate leaves on flattened or round petioles",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/poptri/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/populus/trichocarpa.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "populus-trichocarpa",
+          "scientific": "Populus trichocarpa",
+          "common": "black cottonwood",
+          "aliases": [
+            "black cottonwood",
+            "populus trichocarpa",
+            "populus balsamifera",
+            "western balsam poplar"
+          ],
+          "bark": {
+            "colour": "grey",
+            "structure": "thick deeply furrowed bark with broad ridges"
+          },
+          "foliage": {
+            "colour": "dark green above, pale below",
+            "structure": "thick ovate to deltoid leaves on a stout twig"
+          }
+        },
+        {
+          "id": "populus-tremuloides",
+          "scientific": "Populus tremuloides",
+          "common": "quaking aspen",
+          "aliases": [
+            "quaking aspen",
+            "trembling aspen",
+            "populus tremuloides",
+            "aspen"
+          ],
+          "bark": {
+            "colour": "pale green-white to cream",
+            "structure": "smooth powdery bark with dark scars, not furrowed"
+          },
+          "foliage": {
+            "colour": "bright green",
+            "structure": "small round to ovate finely toothed leaves on flattened petioles"
+          }
+        },
+        {
+          "id": "populus-deltoides",
+          "scientific": "Populus deltoides",
+          "common": "eastern cottonwood",
+          "aliases": [
+            "eastern cottonwood",
+            "populus deltoides",
+            "plains cottonwood"
+          ],
+          "bark": {
+            "colour": "grey",
+            "structure": "thick deeply furrowed bark"
+          },
+          "foliage": {
+            "colour": "green, paler below",
+            "structure": "deltoid coarsely toothed leaves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alnus",
+      "genus": "Alnus",
+      "label": "Alder",
+      "common": "alder",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "alnus",
+        "alder"
+      ],
+      "bark": {
+        "colour": "mottled grey",
+        "structure": "thin smooth bark, shallowly fissured when old",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "dull dark green, paler below",
+        "structure": "oval double-serrate leaves with rolled edges",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/alnrub/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/alnus/rubra.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "alnus-rubra",
+          "scientific": "Alnus rubra",
+          "common": "red alder",
+          "aliases": [
+            "red alder",
+            "alnus rubra",
+            "oregon alder"
+          ],
+          "bark": {
+            "colour": "mottled grey",
+            "structure": "thin smooth bark with pale patches, shallow fissures on old trunks"
+          },
+          "foliage": {
+            "colour": "dull dark green above, pale below",
+            "structure": "oval double-serrate leaves with slightly rolled edges"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cornus",
+      "genus": "Cornus",
+      "label": "Dogwood",
+      "common": "dogwood",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "cornus",
+        "dogwood"
+      ],
+      "bark": {
+        "colour": "grey-brown",
+        "structure": "thin bark breaking into small plates",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "green, paler below",
+        "structure": "opposite oval leaves with curved veins",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/cornut/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/cornus/nuttallii.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "cornus-nuttallii",
+          "scientific": "Cornus nuttallii",
+          "common": "Pacific dogwood",
+          "aliases": [
+            "pacific dogwood",
+            "western dogwood",
+            "cornus nuttallii"
+          ],
+          "bark": {
+            "colour": "grey-brown to reddish",
+            "structure": "thin smooth bark becoming small blocky plates"
+          },
+          "foliage": {
+            "colour": "green above, paler below",
+            "structure": "opposite oval leaves with arcuate veins"
+          }
+        },
+        {
+          "id": "cornus-florida",
+          "scientific": "Cornus florida",
+          "common": "flowering dogwood",
+          "aliases": [
+            "flowering dogwood",
+            "cornus florida"
+          ],
+          "bark": {
+            "colour": "dark brown",
+            "structure": "bark broken into small square plates"
+          },
+          "foliage": {
+            "colour": "green",
+            "structure": "opposite oval leaves with curved veins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arbutus",
+      "genus": "Arbutus",
+      "label": "Madrone",
+      "common": "madrone",
+      "form": "broadleaf evergreen",
+      "card": "twig",
+      "aliases": [
+        "arbutus",
+        "madrone",
+        "madrona",
+        "arbutus menziesii"
+      ],
+      "bark": {
+        "colour": "reddish orange peeling to green",
+        "structure": "thin smooth bark curling off in flakes",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "glossy dark green, pale below",
+        "structure": "evergreen leathery oval leaves with entire margins",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/arbmen/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/arbutus/menziesii.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "arbutus-menziesii",
+          "scientific": "Arbutus menziesii",
+          "common": "Pacific madrone",
+          "aliases": [
+            "pacific madrone",
+            "pacific madrona",
+            "arbutus menziesii",
+            "madrone",
+            "madrona"
+          ],
+          "bark": {
+            "colour": "reddish orange peeling to olive green",
+            "structure": "thin smooth bark shedding in curling papery flakes"
+          },
+          "foliage": {
+            "colour": "glossy dark green above, pale below",
+            "structure": "leathery oval evergreen leaves with smooth edges"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fraxinus",
+      "genus": "Fraxinus",
+      "label": "Ash",
+      "common": "ash",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "fraxinus",
+        "ash"
+      ],
+      "bark": {
+        "colour": "grey",
+        "structure": "diamond-furrowed bark with interlacing ridges",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "green",
+        "structure": "opposite pinnate leaves with serrated leaflets",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/fraame/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/fraxinus/americana.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "fraxinus-americana",
+          "scientific": "Fraxinus americana",
+          "common": "white ash",
+          "aliases": [
+            "white ash",
+            "fraxinus americana"
+          ],
+          "bark": {
+            "colour": "grey",
+            "structure": "diamond-shaped furrows and interlacing ridges"
+          },
+          "foliage": {
+            "colour": "green, pale below",
+            "structure": "opposite pinnate leaves with five to nine oval leaflets"
+          }
+        },
+        {
+          "id": "fraxinus-latifolia",
+          "scientific": "Fraxinus latifolia",
+          "common": "Oregon ash",
+          "aliases": [
+            "oregon ash",
+            "fraxinus latifolia"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "furrowed interlacing ridges"
+          },
+          "foliage": {
+            "colour": "green",
+            "structure": "opposite pinnate leaves with five to seven leaflets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ulmus",
+      "genus": "Ulmus",
+      "label": "Elm",
+      "common": "elm",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "ulmus",
+        "elm"
+      ],
+      "bark": {
+        "colour": "grey-brown",
+        "structure": "interlacing ridges and diamond furrows",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "dark green",
+        "structure": "oval double-serrate leaves with unequal bases",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/ulmame/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/ulmus/americana.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "ulmus-americana",
+          "scientific": "Ulmus americana",
+          "common": "American elm",
+          "aliases": [
+            "american elm",
+            "ulmus americana",
+            "white elm"
+          ],
+          "bark": {
+            "colour": "grey-brown",
+            "structure": "bark in interlacing ridges with diamond furrows"
+          },
+          "foliage": {
+            "colour": "dark green, sandpapery above",
+            "structure": "oval double-serrate leaves with an unequal base"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fagus",
+      "genus": "Fagus",
+      "label": "Beech",
+      "common": "beech",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "fagus",
+        "beech"
+      ],
+      "bark": {
+        "colour": "silver-grey",
+        "structure": "thin smooth tight bark",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "shiny green",
+        "structure": "elliptic leaves with coarse teeth and straight veins",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/faggra/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/fagus/grandifolia.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "fagus-grandifolia",
+          "scientific": "Fagus grandifolia",
+          "common": "American beech",
+          "aliases": [
+            "american beech",
+            "fagus grandifolia"
+          ],
+          "bark": {
+            "colour": "silver-grey",
+            "structure": "thin smooth tight bark with little fissure"
+          },
+          "foliage": {
+            "colour": "shiny green",
+            "structure": "elliptic coarse-toothed leaves with straight parallel veins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "carya",
+      "genus": "Carya",
+      "label": "Hickory",
+      "common": "hickory",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "carya",
+        "hickory"
+      ],
+      "bark": {
+        "colour": "grey",
+        "structure": "bark in long loose vertical plates or firm ridges",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "yellow-green",
+        "structure": "pinnate leaves with large serrated leaflets",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/carova/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/carya/ovata.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "carya-ovata",
+          "scientific": "Carya ovata",
+          "common": "shagbark hickory",
+          "aliases": [
+            "shagbark hickory",
+            "carya ovata",
+            "hickory"
+          ],
+          "bark": {
+            "colour": "grey",
+            "structure": "long loose vertical plates peeling away at the ends"
+          },
+          "foliage": {
+            "colour": "yellow-green",
+            "structure": "pinnate leaves, usually five large serrated leaflets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "platanus",
+      "genus": "Platanus",
+      "label": "Sycamore",
+      "common": "sycamore",
+      "form": "broadleaf",
+      "card": "twig",
+      "aliases": [
+        "platanus",
+        "sycamore",
+        "plane tree",
+        "buttonwood"
+      ],
+      "bark": {
+        "colour": "mottled cream, olive, and brown",
+        "structure": "thin plates peeling to pale underbark",
+        "negatives": "tree trunk, branch, leaves, sky, text"
+      },
+      "foliage": {
+        "colour": "green, pale below",
+        "structure": "large alternate shallow-lobed leaves",
+        "negatives": "autumn, orange, brown, lime, flowers, fruit",
+        "noun": "twig",
+        "frame": "The cut stem enters cleanly from the bottom center edge, rising naturally with every leaf and tip completely inside the frame and clean black margin around the edges.",
+        "anchor": "bottom"
+      },
+      "templates": {
+        "sd15_bark": "{common} bark, {bark_structure}, {bark_colour}{condition}",
+        "sd15_foliage": "studio photo of single {common} {foliage_noun}, {foliage_structure}, {foliage_colour}{condition}",
+        "klein_bark": "Orthographic straight-on photograph of seamless tileable {common} bark filling the entire frame edge to edge. {bark_structure}, matte surface in {bark_colour}{condition}. Uniform diffuse overcast lighting, flat neutral exposure, consistent brightness and natural subtle colour variation across an evenly distributed repeating pattern. Photographic PBR albedo texture.",
+        "klein_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with crisp, finely detailed edges cleanly separated from the pitch-black background.",
+        "moss_bark": "Orthographic straight-on photograph of seamless tileable {common} bark as a perfectly flat surface filling the entire frame edge to edge. {bark_structure}, matte texture in {bark_colour}{condition}. Flat, even, diffuse overcast daylight with neutral exposure, consistent brightness across the frame, crisp micro-detail, and a continuous repeating PBR albedo pattern.",
+        "moss_foliage": "Orthographic flat-lay studio photograph of a single fresh, living {common} {foliage_noun} isolated on a pure uniform solid black background, showing {foliage_structure} in {foliage_colour}{condition}. {foliage_frame} Flat, even, diffuse studio lighting with no cast shadows, no glare, and crisp, sharp edges cleanly separated from the pitch-black background."
+      },
+      "sources": [
+        {
+          "title": "USDA FEIS",
+          "url": "https://www.fs.usda.gov/database/feis/plants/tree/plaocc/all.html"
+        },
+        {
+          "title": "Silvics of North America, Agriculture Handbook 654",
+          "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/platanus/occidentalis.htm"
+        }
+      ],
+      "species": [
+        {
+          "id": "platanus-occidentalis",
+          "scientific": "Platanus occidentalis",
+          "common": "American sycamore",
+          "aliases": [
+            "american sycamore",
+            "platanus occidentalis",
+            "buttonwood",
+            "american plane"
+          ],
+          "bark": {
+            "colour": "mottled cream, olive, and brown",
+            "structure": "thin bark peeling in plates to a smooth pale underlayer"
+          },
+          "foliage": {
+            "colour": "green above, pale below",
+            "structure": "large alternate leaves with three to five shallow lobes and coarse teeth"
+          }
+        }
+      ]
+    }
+  ]
+}

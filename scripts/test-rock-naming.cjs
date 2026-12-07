@@ -1,0 +1,8 @@
+// Run from the Timberline project root. Test bundles and fixtures stay in .backups.
+const fs=require('fs'),vm=require('vm'),ts=require('typescript'),assert=require('node:assert/strict');
+const s=fs.readFileSync('electron/main.cjs','utf8');const ast=ts.createSourceFile('main.cjs',s,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
+const funcs={}; for(const n of ast.statements)if(ts.isFunctionDeclaration(n))funcs[n.name.text]=n.getText(ast);
+const records={'old':'old_pack_07'};const ctx={Set,Number,String,RegExp,Math,readAssetExportName:async(d,n)=>records[n]||null,readExportPrefix:async()=>({custom:'',prefix:'old_collection'}),path:require('path'),fsp:{readdir:async(p,opts)=>opts?[{name:'old',isDirectory:()=>true}]:['pnw_rock_volcanic_boulder_medium_01','PNW_ROCK_VOLCANIC_BOULDER_MEDIUM_09']}};
+vm.createContext(ctx);vm.runInContext(['escRe','sanitizePrefix','speciesPrefixFrom','nextExportName','planExportName'].map(k=>funcs[k]).join('\n'),ctx);
+(async()=>{assert.equal((await ctx.planExportName('x','new',true,new Set(),'pnw_rock_volcanic_boulder_medium')).name,'pnw_rock_volcanic_boulder_medium_10');assert.equal((await ctx.planExportName('x','old',false,new Set(),'pnw_rock_volcanic_boulder_large')).name,'old_pack_07');console.log('Naming: case-insensitive next unused number + stable old pack PASS');
+const P=require(require('path').resolve('.backups/_rock_params.cjs')),S=require(require('path').resolve('.backups/_rock_sizing.cjs'));let f=[];for(const size of S.ROCK_SIZES)for(const shape of P.SHAPES)f.push(S.applyRockSize({...P.defaultParams(),shape,seed:0},size));fs.writeFileSync('.backups/_rock_loader_fixtures.json',JSON.stringify(f));})();

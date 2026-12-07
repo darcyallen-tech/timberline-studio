@@ -1,0 +1,226 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "meadowarnica",
+ "display_name": "Meadow arnica",
+ "category": "flowers",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.47,
+  "spread_m": 0.07
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "daisy",
+  "head_dome": 0.0,
+  "season": "bloom",
+  "base": "stem"
+ },
+ "silhouette": {
+  "overall_shape": "Kara: clean even yellow rays, gold centre, no red ring"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/meadowarnica_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 0.38
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 0.55
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "meadowarnica",
+  "variant_names": [
+   "meadowarnica_1",
+   "meadowarnica_2"
+  ],
+  "tf3_category": "pnw_fl_meadowarnica",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_meadowarnica",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Arnica chamissonis. Kara: clean even yellow rays, gold centre, no red ring; 1-3 heads/stem; opposite pairs of broad lance leaves, largest low; spire rig.",
+ "exporter": {
+  "preset": "meadowarnica",
+  "label": "Meadow arnica",
+  "height_m": 0.47,
+  "spread_m": 0.07,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "stem",
+  "head_shape": "daisy",
+  "ref": "meadowarnica_imagine.png",
+  "height_range": [
+   0.3,
+   0.65
+  ],
+  "lean_deg": [
+   6,
+   14
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "lance",
+   "leafB": "lance",
+   "basal": "lance",
+   "basal2": "lance",
+   "bract": "bract",
+   "collar": "fern"
+  },
+  "head_cells": {
+   "disc": "disc"
+  },
+  "colours": {
+   "ray_in": [
+    1.0,
+    0.85,
+    0.0
+   ],
+   "ray_out": [
+    1.0,
+    0.85,
+    0.0
+   ],
+   "disc": [
+    0.95,
+    0.62,
+    0.0
+   ],
+   "rays": 12,
+   "disc_r": 0.24,
+   "leaf": [
+    0.28,
+    0.44,
+    0.2
+   ],
+   "stem": [
+    0.32,
+    0.4,
+    0.22
+   ]
+  },
+  "stem_rgb": [
+   0.32,
+   0.4,
+   0.22
+  ],
+  "head_m": 0.1125,
+  "heads_per_stem": 3,
+  "stem_leaves": 6,
+  "leaf_pattern": "opposite",
+  "leaf_span": [
+   0.06,
+   0.55
+  ],
+  "leaf_len": 0.1,
+  "leaf_w": 0.04,
+  "leaf_taper": 0.8,
+  "basal": 4,
+  "basal_len": 0.12,
+  "basal_w": 0.05,
+  "stem_r": 0.0035,
+  "branch_at": 0.8,
+  "pedicel": 0.07,
+  "leaf_tint": 0.5,
+  "head_box": [
+   0.2,
+   0.03,
+   0.8,
+   0.2
+  ],
+  "leaf_box": [
+   0.25,
+   0.55,
+   0.75,
+   0.9
+  ],
+  "clumps": {
+   "small": {
+    "stems": 3,
+    "height_m": 0.38,
+    "spread_m": 0.04
+   },
+   "large": {
+    "stems": 5,
+    "height_m": 0.55,
+    "spread_m": 0.07
+   }
+  }
+ }
+}

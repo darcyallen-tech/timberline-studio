@@ -1,0 +1,669 @@
+{
+  "_note": "PROPOSED presets for Rock Studio tree generator; values are starting targets from botanical refs, not tuned. Angles: degrees from horizontal, + = upswept, - = downswept. Ratios relative to total height. Generator does not necessarily have these params yet.",
+  "crown_shape_profiles": {
+    "narrow_spire": "max radius at 0-10% of crown length, linear taper, CWR 0.12-0.22",
+    "conical": "max radius at crown base, straight taper, CWR 0.25-0.32",
+    "narrow_conical": "conical but CWR 0.18-0.22, short crown",
+    "pyramidal": "max radius at crown base, CONCAVE taper (radius stays wide to ~40% of crown then narrows), CWR 0.36-0.45",
+    "columnar": "radius near-constant over 70% of crown, CWR 0.2-0.3",
+    "rounded": "ellipsoid, max radius at 50% crown, CWR 0.4-0.9",
+    "vase": "radius increases upward, max at 80%, CWR 0.8-1.1",
+    "irregular_open": "rounded envelope with 30-50% radial noise and gaps",
+    "flat_topped": "max radius at 70-85% of crown, flat cap, CWR 0.3-0.5",
+    "flagged": "branches limited to leeward 120-180 deg arc",
+    "mat": "prostrate shrub below krummholz_height"
+  },
+  "species": {
+    "douglasfir": {
+      "latin": "Pseudotsuga menziesii",
+      "height_m": [
+        40,
+        70
+      ],
+      "crown_shape": "conical",
+      "crown_width_ratio": 0.28,
+      "crown_base_height_ratio": 0.35,
+      "branch_angle_deg": {
+        "bottom": -10,
+        "mid": 0,
+        "top": 20
+      },
+      "branch_droop": 0.35,
+      "whorl": "irregular_whorls_0.6m",
+      "leader_type": "pointed",
+      "trunk_fork_probability": 0.03,
+      "fork_height_ratio": 0.7,
+      "lean_deg": 2,
+      "foliage_density": 0.65,
+      "foliage_clump_size_m": 0.8
+    },
+    "westernhemlock": {
+      "latin": "Tsuga heterophylla",
+      "height_m": [
+        30,
+        60
+      ],
+      "crown_shape": "conical",
+      "crown_width_ratio": 0.3,
+      "crown_base_height_ratio": 0.15,
+      "branch_angle_deg": {
+        "bottom": -20,
+        "mid": -5,
+        "top": 10
+      },
+      "branch_droop": 0.6,
+      "whorl": "none_random",
+      "leader_type": "drooping_leader",
+      "trunk_fork_probability": 0.02,
+      "fork_height_ratio": 0.75,
+      "lean_deg": 2,
+      "foliage_density": 0.75,
+      "foliage_clump_size_m": 0.5
+    },
+    "westernredcedar": {
+      "latin": "Thuja plicata",
+      "height_m": [
+        30,
+        60
+      ],
+      "crown_shape": "pyramidal",
+      "crown_width_ratio": 0.4,
+      "crown_base_height_ratio": 0.1,
+      "branch_angle_deg": {
+        "bottom": -25,
+        "mid": -10,
+        "top": 15
+      },
+      "branch_droop": 0.7,
+      "whorl": "none_random",
+      "leader_type": "drooping_leader",
+      "trunk_fork_probability": 0.1,
+      "fork_height_ratio": 0.65,
+      "lean_deg": 3,
+      "foliage_density": 0.75,
+      "foliage_clump_size_m": 0.9
+    },
+    "sitkaspruce": {
+      "latin": "Picea sitchensis",
+      "height_m": [
+        40,
+        70
+      ],
+      "crown_shape": "pyramidal",
+      "crown_width_ratio": 0.38,
+      "crown_base_height_ratio": 0.25,
+      "branch_angle_deg": {
+        "bottom": -5,
+        "mid": 5,
+        "top": 30
+      },
+      "branch_droop": 0.3,
+      "whorl": "whorled_0.8m",
+      "leader_type": "pointed",
+      "trunk_fork_probability": 0.04,
+      "fork_height_ratio": 0.7,
+      "lean_deg": 3,
+      "foliage_density": 0.65,
+      "foliage_clump_size_m": 0.6
+    },
+    "engelmannspruce": {
+      "latin": "Picea engelmannii",
+      "height_m": [
+        25,
+        45
+      ],
+      "crown_shape": "narrow_spire",
+      "crown_width_ratio": 0.22,
+      "crown_base_height_ratio": 0.05,
+      "branch_angle_deg": {
+        "bottom": -15,
+        "mid": 0,
+        "top": 25
+      },
+      "branch_droop": 0.4,
+      "whorl": "whorled_0.5m",
+      "leader_type": "pointed",
+      "trunk_fork_probability": 0.01,
+      "fork_height_ratio": 0.8,
+      "lean_deg": 1,
+      "foliage_density": 0.8,
+      "foliage_clump_size_m": 0.5
+    },
+    "subalpinefir": {
+      "latin": "Abies lasiocarpa",
+      "height_m": [
+        15,
+        30
+      ],
+      "crown_shape": "narrow_spire",
+      "crown_width_ratio": 0.15,
+      "crown_base_height_ratio": 0.0,
+      "branch_angle_deg": {
+        "bottom": -20,
+        "mid": 5,
+        "top": 30
+      },
+      "branch_droop": 0.4,
+      "whorl": "whorled_0.4m",
+      "leader_type": "pointed",
+      "trunk_fork_probability": 0.01,
+      "fork_height_ratio": 0.8,
+      "lean_deg": 1,
+      "foliage_density": 0.8,
+      "foliage_clump_size_m": 0.5
+    },
+    "grandfir": {
+      "latin": "Abies grandis",
+      "height_m": [
+        40,
+        60
+      ],
+      "crown_shape": "columnar",
+      "crown_width_ratio": 0.28,
+      "crown_base_height_ratio": 0.3,
+      "branch_angle_deg": {
+        "bottom": -10,
+        "mid": 0,
+        "top": 15
+      },
+      "branch_droop": 0.25,
+      "whorl": "whorled_0.7m",
+      "leader_type": "pointed",
+      "trunk_fork_probability": 0.03,
+      "fork_height_ratio": 0.8,
+      "lean_deg": 1,
+      "foliage_density": 0.7,
+      "foliage_clump_size_m": 0.6
+    },
+    "pacificsilverfir": {
+      "latin": "Abies amabilis",
+      "height_m": [
+        30,
+        50
+      ],
+      "crown_shape": "conical",
+      "crown_width_ratio": 0.25,
+      "crown_base_height_ratio": 0.2,
+      "branch_angle_deg": {
+        "bottom": 0,
+        "mid": 0,
+        "top": 15
+      },
+      "branch_droop": 0.2,
+      "whorl": "whorled_0.6m",
+      "leader_type": "pointed",
+      "trunk_fork_probability": 0.02,
+      "fork_height_ratio": 0.8,
+      "lean_deg": 1,
+      "foliage_density": 0.8,
+      "foliage_clump_size_m": 0.6
+    },
+    "ponderosapine": {
+      "latin": "Pinus ponderosa",
+      "height_m": [
+        25,
+        40
+      ],
+      "crown_shape": "conical",
+      "crown_width_ratio": 0.32,
+      "crown_base_height_ratio": 0.5,
+      "branch_angle_deg": {
+        "bottom": 5,
+        "mid": 10,
+        "top": 30
+      },
+      "branch_droop": 0.2,
+      "whorl": "whorled_1.0m",
+      "leader_type": "flat",
+      "trunk_fork_probability": 0.03,
+      "fork_height_ratio": 0.8,
+      "lean_deg": 2,
+      "foliage_density": 0.45,
+      "foliage_clump_size_m": 1.2
+    },
+    "shorepine": {
+      "latin": "Pinus contorta var. contorta",
+      "height_m": [
+        5,
+        15
+      ],
+      "crown_shape": "irregular_open",
+      "crown_width_ratio": 0.6,
+      "crown_base_height_ratio": 0.1,
+      "branch_angle_deg": {
+        "bottom": 10,
+        "mid": 25,
+        "top": 40
+      },
+      "branch_droop": 0.15,
+      "whorl": "whorled_0.4m",
+      "leader_type": "irregular",
+      "trunk_fork_probability": 0.25,
+      "fork_height_ratio": 0.4,
+      "lean_deg": 8,
+      "foliage_density": 0.6,
+      "foliage_clump_size_m": 0.8
+    },
+    "westernlarch": {
+      "latin": "Larix occidentalis",
+      "height_m": [
+        30,
+        55
+      ],
+      "crown_shape": "narrow_conical",
+      "crown_width_ratio": 0.2,
+      "crown_base_height_ratio": 0.5,
+      "branch_angle_deg": {
+        "bottom": 0,
+        "mid": 5,
+        "top": 20
+      },
+      "branch_droop": 0.3,
+      "whorl": "whorled_irregular_0.7m",
+      "leader_type": "pointed",
+      "trunk_fork_probability": 0.02,
+      "fork_height_ratio": 0.8,
+      "lean_deg": 1,
+      "foliage_density": 0.35,
+      "foliage_clump_size_m": 0.4
+    },
+    "alpinelarch": {
+      "latin": "Larix lyallii",
+      "height_m": [
+        10,
+        20
+      ],
+      "crown_shape": "irregular_open",
+      "crown_width_ratio": 0.5,
+      "crown_base_height_ratio": 0.1,
+      "branch_angle_deg": {
+        "bottom": -5,
+        "mid": 10,
+        "top": 30
+      },
+      "branch_droop": 0.35,
+      "whorl": "irregular",
+      "leader_type": "pointed_or_broken",
+      "trunk_fork_probability": 0.05,
+      "fork_height_ratio": 0.6,
+      "lean_deg": 5,
+      "foliage_density": 0.4,
+      "foliage_clump_size_m": 0.4
+    },
+    "bigleafmaple": {
+      "latin": "Acer macrophyllum",
+      "height_m": [
+        15,
+        30
+      ],
+      "crown_shape": "rounded",
+      "crown_width_ratio": 0.85,
+      "crown_base_height_ratio": 0.3,
+      "branch_angle_deg": {
+        "bottom": 35,
+        "mid": 45,
+        "top": 55
+      },
+      "branch_droop": 0.25,
+      "whorl": "none",
+      "leader_type": "none_decurrent",
+      "trunk_fork_probability": 0.65,
+      "fork_height_ratio": 0.25,
+      "lean_deg": 8,
+      "foliage_density": 0.75,
+      "foliage_clump_size_m": 1.4
+    },
+    "vinemaple": {
+      "latin": "Acer circinatum",
+      "height_m": [
+        3,
+        8
+      ],
+      "crown_shape": "vase",
+      "crown_width_ratio": 1.0,
+      "crown_base_height_ratio": 0.15,
+      "branch_angle_deg": {
+        "bottom": 30,
+        "mid": 45,
+        "top": 60
+      },
+      "branch_droop": 0.5,
+      "whorl": "none",
+      "leader_type": "none",
+      "trunk_fork_probability": 0.9,
+      "fork_height_ratio": 0.05,
+      "lean_deg": 20,
+      "foliage_density": 0.55,
+      "foliage_clump_size_m": 0.8
+    },
+    "redalder": {
+      "latin": "Alnus rubra",
+      "height_m": [
+        20,
+        30
+      ],
+      "crown_shape": "rounded",
+      "crown_width_ratio": 0.4,
+      "crown_base_height_ratio": 0.45,
+      "branch_angle_deg": {
+        "bottom": 35,
+        "mid": 45,
+        "top": 55
+      },
+      "branch_droop": 0.15,
+      "whorl": "none",
+      "leader_type": "excurrent_weak",
+      "trunk_fork_probability": 0.15,
+      "fork_height_ratio": 0.5,
+      "lean_deg": 4,
+      "foliage_density": 0.6,
+      "foliage_clump_size_m": 0.8
+    },
+    "blackcottonwood": {
+      "latin": "Populus trichocarpa",
+      "height_m": [
+        30,
+        50
+      ],
+      "crown_shape": "columnar",
+      "crown_width_ratio": 0.3,
+      "crown_base_height_ratio": 0.5,
+      "branch_angle_deg": {
+        "bottom": 30,
+        "mid": 40,
+        "top": 50
+      },
+      "branch_droop": 0.15,
+      "whorl": "none",
+      "leader_type": "none_decurrent",
+      "trunk_fork_probability": 0.45,
+      "fork_height_ratio": 0.5,
+      "lean_deg": 5,
+      "foliage_density": 0.5,
+      "foliage_clump_size_m": 1.4
+    },
+    "tremblingaspen": {
+      "latin": "Populus tremuloides",
+      "height_m": [
+        15,
+        25
+      ],
+      "crown_shape": "columnar",
+      "crown_width_ratio": 0.3,
+      "crown_base_height_ratio": 0.55,
+      "branch_angle_deg": {
+        "bottom": 35,
+        "mid": 45,
+        "top": 55
+      },
+      "branch_droop": 0.1,
+      "whorl": "none",
+      "leader_type": "excurrent_weak",
+      "trunk_fork_probability": 0.3,
+      "fork_height_ratio": 0.7,
+      "lean_deg": 3,
+      "foliage_density": 0.45,
+      "foliage_clump_size_m": 0.6
+    },
+    "paperbirch": {
+      "latin": "Betula papyrifera",
+      "height_m": [
+        15,
+        25
+      ],
+      "crown_shape": "rounded",
+      "crown_width_ratio": 0.45,
+      "crown_base_height_ratio": 0.35,
+      "branch_angle_deg": {
+        "bottom": 40,
+        "mid": 45,
+        "top": 50
+      },
+      "branch_droop": 0.35,
+      "whorl": "none",
+      "leader_type": "excurrent_weak",
+      "trunk_fork_probability": 0.4,
+      "fork_height_ratio": 0.05,
+      "lean_deg": 5,
+      "foliage_density": 0.5,
+      "foliage_clump_size_m": 0.6
+    },
+    "garryoak": {
+      "latin": "Quercus garryana",
+      "height_m": [
+        10,
+        25
+      ],
+      "crown_shape": "rounded",
+      "crown_width_ratio": 0.9,
+      "crown_base_height_ratio": 0.25,
+      "branch_angle_deg": {
+        "bottom": 20,
+        "mid": 30,
+        "top": 45
+      },
+      "branch_droop": 0.2,
+      "whorl": "none",
+      "leader_type": "none_decurrent",
+      "trunk_fork_probability": 0.5,
+      "fork_height_ratio": 0.35,
+      "lean_deg": 6,
+      "foliage_density": 0.65,
+      "foliage_clump_size_m": 1.0
+    },
+    "pacificmadrone": {
+      "latin": "Arbutus menziesii",
+      "height_m": [
+        10,
+        25
+      ],
+      "crown_shape": "irregular_open",
+      "crown_width_ratio": 0.75,
+      "crown_base_height_ratio": 0.3,
+      "branch_angle_deg": {
+        "bottom": 25,
+        "mid": 40,
+        "top": 50
+      },
+      "branch_droop": 0.1,
+      "whorl": "none",
+      "leader_type": "none",
+      "trunk_fork_probability": 0.55,
+      "fork_height_ratio": 0.25,
+      "lean_deg": 15,
+      "foliage_density": 0.6,
+      "foliage_clump_size_m": 1.0
+    },
+    "pacificdogwood": {
+      "latin": "Cornus nuttallii",
+      "height_m": [
+        6,
+        15
+      ],
+      "crown_shape": "rounded",
+      "crown_width_ratio": 0.7,
+      "crown_base_height_ratio": 0.26,
+      "branch_angle_deg": {
+        "bottom": 80,
+        "mid": 70,
+        "top": 55
+      },
+      "branch_droop": 0.2,
+      "whorl": "none",
+      "leader_type": "none",
+      "trunk_fork_probability": 0.45,
+      "fork_height_ratio": 0.0,
+      "lean_deg": 6,
+      "foliage_density": 0.55,
+      "foliage_clump_size_m": 0.7
+    },
+    "weepingwillow": {
+      "latin": "Salix babylonica (and hybrids, e.g. Salix x sepulcralis)",
+      "height_m": [
+        3,
+        17
+      ],
+      "crown_shape": "weeping",
+      "crown_width_ratio": 1.0,
+      "crown_base_height_ratio": 0.08,
+      "branch_angle_deg": {
+        "bottom": 60,
+        "mid": 50,
+        "top": 35
+      },
+      "branch_droop": 0.9,
+      "whorl": "none",
+      "leader_type": "none",
+      "trunk_fork_probability": 1.0,
+      "fork_height_ratio": 0.2,
+      "lean_deg": 4,
+      "foliage_density": 0.7,
+      "foliage_clump_size_m": 2.0,
+      "_note": "0.1.84 / exporter v2.9.0: planted ornamental (not PNW native); pendulous strand curtains"
+    },
+    "fanpalm": {
+      "latin": "Washingtonia / Sabal palmetto (generic North American fan palm)",
+      "height_m": [4, 20],
+      "crown_shape": "fan",
+      "crown_width_ratio": 0.55,
+      "crown_base_height_ratio": 0.82,
+      "branch_angle_deg": { "bottom": 20, "mid": 40, "top": 55 },
+      "branch_droop": 0.15,
+      "whorl": "none",
+      "leader_type": "none",
+      "trunk_fork_probability": 0.0,
+      "fork_height_ratio": 0.0,
+      "lean_deg": 4,
+      "foliage_density": 0.7,
+      "foliage_clump_size_m": 1.2,
+      "frond_count": 28,
+      "skirt": 0.35,
+      "_note": "Generic fan palm. Slender tapered trunk, palmate crown, optional dead-frond skirt."
+    }
+  },
+  "windswept_variants": {
+    "alpinelarch_windswept": {
+      "base": "alpinelarch",
+      "height_m": [
+        3,
+        10
+      ],
+      "crown_shape": "flagged",
+      "wind_direction_deg": 270,
+      "flagging_strength": 0.8,
+      "branch_side_bias": "leeward",
+      "krummholz_height_m": null,
+      "trunk_twist_deg_per_m": 8,
+      "lean_deg": 12,
+      "deadtop_probability": 0.5,
+      "dead_branch_ratio": 0.3,
+      "foliage_density": 0.3,
+      "crown_width_ratio": 0.45
+    },
+    "alpinelarch_krummholz": {
+      "base": "alpinelarch",
+      "height_m": [
+        0.5,
+        2
+      ],
+      "crown_shape": "mat",
+      "wind_direction_deg": 270,
+      "flagging_strength": 0.6,
+      "krummholz_height_m": 1.2,
+      "mat_spread_m": 4,
+      "trunk_twist_deg_per_m": 20,
+      "lean_deg": 60,
+      "deadtop_probability": 0.3,
+      "emergent_flag_stem_probability": 0.3,
+      "foliage_density": 0.4
+    },
+    "westernlarch_windswept": {
+      "base": "westernlarch",
+      "height_m": [
+        10,
+        25
+      ],
+      "crown_shape": "flagged",
+      "wind_direction_deg": 270,
+      "flagging_strength": 0.6,
+      "trunk_twist_deg_per_m": 3,
+      "lean_deg": 8,
+      "deadtop_probability": 0.4,
+      "foliage_density": 0.3,
+      "crown_base_height_ratio": 0.4
+    },
+    "shorepine_windswept": {
+      "base": "shorepine",
+      "height_m": [
+        2,
+        8
+      ],
+      "crown_shape": "flagged",
+      "wind_direction_deg": 270,
+      "flagging_strength": 0.9,
+      "trunk_twist_deg_per_m": 15,
+      "lean_deg": 25,
+      "deadtop_probability": 0.25,
+      "trunk_fork_probability": 0.4,
+      "foliage_density": 0.5,
+      "crown_width_ratio": 0.9
+    },
+    "shorepine_krummholz": {
+      "base": "shorepine",
+      "height_m": [
+        0.5,
+        2
+      ],
+      "crown_shape": "mat",
+      "krummholz_height_m": 1.0,
+      "mat_spread_m": 3,
+      "flagging_strength": 0.7,
+      "trunk_twist_deg_per_m": 25,
+      "lean_deg": 50,
+      "foliage_density": 0.6
+    },
+    "ponderosapine_windswept": {
+      "base": "ponderosapine",
+      "height_m": [
+        8,
+        20
+      ],
+      "crown_shape": "flagged",
+      "wind_direction_deg": 270,
+      "flagging_strength": 0.5,
+      "trunk_twist_deg_per_m": 4,
+      "lean_deg": 10,
+      "deadtop_probability": 0.35,
+      "foliage_density": 0.4
+    },
+    "subalpinefir_krummholz": {
+      "base": "subalpinefir",
+      "height_m": [
+        0.5,
+        3
+      ],
+      "crown_shape": "mat_with_spire",
+      "krummholz_height_m": 1.0,
+      "mat_spread_m": 5,
+      "emergent_flag_stem_probability": 0.6,
+      "flagging_strength": 0.7,
+      "lean_deg": 5,
+      "deadtop_probability": 0.3,
+      "foliage_density": 0.8
+    },
+    "engelmannspruce_krummholz": {
+      "base": "engelmannspruce",
+      "height_m": [
+        1,
+        5
+      ],
+      "crown_shape": "mat_with_spire",
+      "krummholz_height_m": 1.5,
+      "mat_spread_m": 4,
+      "emergent_flag_stem_probability": 0.5,
+      "flagging_strength": 0.6,
+      "deadtop_probability": 0.25,
+      "foliage_density": 0.75
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "swordfern",
+ "display_name": "Sword fern",
+ "category": "ferns_wetland",
+ "rig": "fern_fountain",
+ "rig_code": "R5",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.75,
+  "spread_m": 1.0
+ },
+ "density": 1.0,
+ "rig_params": {
+  "mode": "fern",
+  "leaf_shape": "frond",
+  "tilt_deg": [
+   4,
+   48
+  ],
+  "leaf_len": [
+   0.7,
+   0.86
+  ],
+  "leaf_w": 0.19,
+  "arch": 0.5
+ },
+ "silhouette": {
+  "branch_angle_deg": 55,
+  "leaf_size": "frond",
+  "openness": 0.3,
+  "overall_shape": "arching fountain"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "swordfern",
+  "variant_names": [
+   "swordfern_1",
+   "swordfern_2"
+  ],
+  "tf3_category": "pnw_fl_swordfern",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_swordfern",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "replaces_existing"
+  }
+ },
+ "notes": "",
+ "exporter": {
+  "preset": "swordfern",
+  "label": "Sword fern",
+  "height_m": 0.75,
+  "spread_m": 1.0,
+  "density": 1.0,
+  "seed": 1,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1150,
+  "mode": "fern",
+  "leaf_shape": "frond",
+  "leaf_rgb": [
+   0.09,
+   0.22,
+   0.07
+  ],
+  "leaf_rgb2": [
+   0.12,
+   0.27,
+   0.08
+  ],
+  "gloss": 0.55,
+  "crown_r": 0.05,
+  "base_r": 0.08,
+  "tilt_deg": [
+   4,
+   48
+  ],
+  "leaf_len": [
+   0.7,
+   0.86
+  ],
+  "arch": 0.5,
+  "leaf_w": 0.19,
+  "rows": 6,
+  "rows1": 2,
+  "dead_frac": 0.12,
+  "stub_h": 0.04,
+  "bark_rgb": [
+   0.3,
+   0.22,
+   0.14
+  ]
+ },
+ "polish_0123": "Kara shape polish (0.1.23): height_m=0.75, spread_m=1.0, tilt_deg=[4, 48], leaf_len=[0.7, 0.86], arch=0.5, rows=6, leaf_w=0.19"
+}

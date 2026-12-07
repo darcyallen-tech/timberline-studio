@@ -1,0 +1,230 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "westernpasqueflower",
+ "display_name": "Western pasqueflower",
+ "category": "flowers",
+ "rig": "broadleaf_rosette",
+ "rig_code": "R4",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.33,
+  "spread_m": 0.06
+ },
+ "density": 1.0,
+ "rig_params": {
+  "head_shape": "daisy",
+  "head_dome": 0.0,
+  "season": "bloom",
+  "base": "rosette"
+ },
+ "silhouette": {
+  "overall_shape": "Rosette rig: single cupped white bloom, lilac flush on the petal backs (side cup card), yellow centre"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": "texgen/bush_refs/westernpasqueflower_imagine.png (leaf colour/texture; head grain)",
+  "bark": "procedural (bush_cards)",
+  "bloom": "code-generated head cells (spire_heads 1.1)"
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small",
+   "height_m": 0.28
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large",
+   "height_m": 0.38
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "westernpasqueflower",
+  "variant_names": [
+   "westernpasqueflower_1",
+   "westernpasqueflower_2"
+  ],
+  "tf3_category": "pnw_fl_westernpasqueflower",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_westernpasqueflower",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  }
+ },
+ "notes": "Anemone (Pulsatilla) occidentalis. Rosette rig: single cupped white bloom, lilac flush on the petal backs (side cup card), yellow centre; silvery grey-green dissected basal leaves + frilly collar halfway up; fuzz by colour only (Kara). Mop-top seed head state not built.",
+ "exporter": {
+  "preset": "westernpasqueflower",
+  "label": "Western pasqueflower",
+  "height_m": 0.33,
+  "spread_m": 0.06,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1000,
+  "base": "rosette",
+  "head_shape": "daisy",
+  "ref": "westernpasqueflower_imagine.png",
+  "height_range": [
+   0.2,
+   0.45
+  ],
+  "lean_deg": [
+   6,
+   14
+  ],
+  "stagger": [
+   0.22,
+   0.34
+  ],
+  "leaf_kinds": {
+   "leafA": "fern",
+   "leafB": "fern",
+   "basal": "fern",
+   "basal2": "fern",
+   "bract": "bract",
+   "collar": "fern"
+  },
+  "head_cells": {
+   "disc": "disc",
+   "side": "side"
+  },
+  "colours": {
+   "ray_in": [
+    0.97,
+    0.96,
+    0.98
+   ],
+   "ray_out": [
+    0.95,
+    0.94,
+    0.97
+   ],
+   "ray_back": [
+    0.7,
+    0.55,
+    0.95
+   ],
+   "disc": [
+    0.95,
+    0.788,
+    0.143
+   ],
+   "rays": 6,
+   "disc_r": 0.26,
+   "cup": true,
+   "leaf": [
+    0.5,
+    0.56,
+    0.48
+   ],
+   "stem": [
+    0.48,
+    0.52,
+    0.42
+   ]
+  },
+  "stem_rgb": [
+   0.48,
+   0.52,
+   0.42
+  ],
+  "head_m": 0.1125,
+  "heads_per_stem": 1,
+  "stem_leaves": 0,
+  "basal": 14,
+  "basal_len": 0.13,
+  "basal_w": 0.07,
+  "basal_elev": [
+   22,
+   48
+  ],
+  "stem_r": 0.0045,
+  "cup": true,
+  "collar_at": 0.55,
+  "collar_len": 0.07,
+  "leaf_tint": 0.7,
+  "head_box": [
+   0.2,
+   0.04,
+   0.8,
+   0.28
+  ],
+  "leaf_box": [
+   0.12,
+   0.78,
+   0.88,
+   0.97
+  ],
+  "clumps": {
+   "small": {
+    "stems": 1,
+    "height_m": 0.28,
+    "spread_m": 0.03
+   },
+   "large": {
+    "stems": 3,
+    "height_m": 0.38,
+    "spread_m": 0.06
+   }
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "arrowleafbalsamroot",
+ "display_name": "Arrowleaf balsamroot",
+ "category": "flowers",
+ "rig": "broadleaf_rosette",
+ "rig_code": "R4",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 0.6,
+  "spread_m": 0.6
+ },
+ "density": 1.0,
+ "rig_params": {
+  "mode": "rosette",
+  "leaf_shape": "arrow",
+  "tilt_deg": [
+   8,
+   38
+  ],
+  "leaf_len": [
+   0.55,
+   0.75
+  ],
+  "leaf_w": 0.22,
+  "arch": 0.12,
+  "cup": 0.25,
+  "stalks": 8
+ },
+ "silhouette": {
+  "branch_angle_deg": 35,
+  "leaf_size": "large",
+  "openness": 0.4,
+  "overall_shape": "rosette + stalks"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "arrowleafbalsamroot",
+  "variant_names": [
+   "arrowleafbalsamroot_1",
+   "arrowleafbalsamroot_2"
+  ],
+  "tf3_category": "pnw_fl_arrowleafbalsamroot",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_arrowleafbalsamroot",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "replaces_existing"
+  }
+ },
+ "notes": "arrow leaves + yellow heads on stalks",
+ "exporter": {
+  "preset": "arrowleafbalsamroot",
+  "label": "Arrowleaf balsamroot",
+  "height_m": 0.6,
+  "spread_m": 0.6,
+  "density": 1.0,
+  "seed": 1,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1150,
+  "mode": "rosette",
+  "leaf_shape": "arrow",
+  "leaf_rgb": [
+   0.45,
+   0.52,
+   0.38
+  ],
+  "leaf_rgb2": [
+   0.5,
+   0.56,
+   0.42
+  ],
+  "gloss": 0.15,
+  "crown_r": 0.04,
+  "base_r": 0.07,
+  "tilt_deg": [
+   8,
+   38
+  ],
+  "leaf_len": [
+   0.55,
+   0.75
+  ],
+  "leaf_w": 0.22,
+  "arch": 0.12,
+  "cup": 0.25,
+  "rows": 4,
+  "cols": 2,
+  "rows1": 1,
+  "stalks": 8,
+  "stalk_h": [
+   0.85,
+   1.0
+  ],
+  "head_m": 0.09,
+  "accent_shape": "daisy",
+  "accent_rgb": [
+   0.95,
+   0.78,
+   0.1
+  ],
+  "bark_rgb": [
+   0.4,
+   0.45,
+   0.32
+  ]
+ }
+}

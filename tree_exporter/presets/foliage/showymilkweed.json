@@ -1,0 +1,212 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "showymilkweed",
+ "display_name": "Showy milkweed",
+ "category": "flowers",
+ "rig": "spire_clump",
+ "rig_code": "R2",
+ "enabled": true,
+ "status": "ready",
+ "generic": false,
+ "size": {
+  "height_m": 1.0,
+  "spread_m": 0.4
+ },
+ "density": 1.0,
+ "rig_params": {},
+ "silhouette": {
+  "branch_angle_deg": 15,
+  "leaf_size": "broad",
+  "openness": 0.5,
+  "overall_shape": "upright"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1,
+   "clump": "small"
+  },
+  {
+   "n": 2,
+   "seed": 2,
+   "clump": "large"
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "showymilkweed",
+  "variant_names": [
+   "showymilkweed_1",
+   "showymilkweed_2"
+  ],
+  "tf3_category": "pnw_fl_showymilkweed",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_showymilkweed",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "new"
+  }
+ },
+ "notes": "Asclepias speciosa. Spire generic path, procedural colours (no photo reference): stout grey-green stems, broad opposite oval leaves, rounded pink star-flower umbels at the top and in an upper leaf axil.",
+ "exporter": {
+  "preset": "showymilkweed",
+  "label": "Showy milkweed",
+  "height_m": 0.9,
+  "spread_m": 0.12,
+  "density": 1.0,
+  "leaf_droop": 0.2,
+  "seed": 1,
+  "season": "bloom",
+  "flower_shift": 0.0,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1100,
+  "base": "stem",
+  "head_shape": "flat_top",
+  "ref": null,
+  "height_range": [
+   0.6,
+   1.25
+  ],
+  "lean_deg": [
+   3,
+   9
+  ],
+  "stagger": [
+   0.2,
+   0.32
+  ],
+  "leaf_kinds": {
+   "leafA": "oval",
+   "leafB": "oval",
+   "basal": "oval",
+   "basal2": "oval"
+  },
+  "head_cells": {
+   "disc": "florets",
+   "side": "side"
+  },
+  "colours": {
+   "floret": [
+    0.86,
+    0.52,
+    0.66
+   ],
+   "floret2": [
+    0.96,
+    0.86,
+    0.9
+   ],
+   "floret2_share": 0.3,
+   "leaf": [
+    0.4,
+    0.5,
+    0.34
+   ],
+   "stem": [
+    0.42,
+    0.48,
+    0.34
+   ]
+  },
+  "stem_rgb": [
+   0.42,
+   0.48,
+   0.34
+  ],
+  "head_dome": 0.7,
+  "head_m": 0.075,
+  "heads_per_stem": 2,
+  "branch_at": 0.84,
+  "pedicel": 0.06,
+  "side_head_scale": 0.8,
+  "stem_leaves": 10,
+  "leaf_pattern": "opposite",
+  "leaf_span": [
+   0.08,
+   0.82
+  ],
+  "leaf_len": 0.13,
+  "leaf_w": 0.06,
+  "leaf_taper": 0.35,
+  "leaf_elev": [
+   15,
+   35
+  ],
+  "basal": 0,
+  "basal_len": 0.1,
+  "basal_w": 0.05,
+  "stem_r": 0.0065,
+  "clumps": {
+   "small": {
+    "stems": 3,
+    "height_m": 0.8,
+    "spread_m": 0.1
+   },
+   "large": {
+    "stems": 5,
+    "height_m": 1.05,
+    "spread_m": 0.18
+   }
+  }
+ }
+}

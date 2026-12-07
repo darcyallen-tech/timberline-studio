@@ -1,0 +1,914 @@
+{
+ "balsamroot": {
+  "preset": "balsamroot",
+  "label": "Balsamroot Hillside",
+  "name": "pnw_grass_balsamroot_hillside",
+  "seed": 7,
+  "tints": {
+   "fresh": {
+    "dark": "#365621",
+    "light": "#80a245",
+    "trans": 0.7
+   },
+   "olive": {
+    "dark": "#3e4620",
+    "light": "#8c924e",
+    "trans": 0.8
+   },
+   "straw": {
+    "dark": "#705c32",
+    "light": "#d6be80",
+    "trans": 1
+   }
+  },
+  "cells": [
+   {
+    "kind": "upright",
+    "blades": 70,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.35
+   },
+   {
+    "kind": "upright",
+    "blades": 70,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.35
+   },
+   {
+    "kind": "upright",
+    "blades": 70,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.35
+   }
+  ],
+  "layout": "strip",
+  "width": 0.9,
+  "height": 0.9,
+  "density": 5,
+  "lodDistance": 200
+ },
+ "coast": {
+  "preset": "coast",
+  "label": "Coast",
+  "name": "pnw_grass_coast",
+  "seed": 11,
+  "tints": {
+   "fresh": {
+    "dark": "#2c5a26",
+    "light": "#78b05a",
+    "trans": 0.7
+   },
+   "olive": {
+    "dark": "#38522a",
+    "light": "#8aa866",
+    "trans": 0.8
+   },
+   "straw": {
+    "dark": "#5e5a34",
+    "light": "#bdb47a",
+    "trans": 0.95
+   }
+  },
+  "cells": [
+   {
+    "kind": "upright",
+    "blades": 70,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.08,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.08,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.6,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.15
+   },
+   {
+    "kind": "upright",
+    "blades": 70,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.08,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.08,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.6,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.15
+   },
+   {
+    "kind": "upright",
+    "blades": 70,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.08,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.08,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.6,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.15
+   }
+  ],
+  "layout": "strip",
+  "width": 0.9,
+  "height": 0.9,
+  "density": 7,
+  "lodDistance": 200
+ },
+ "haida_gwaii": {
+  "preset": "haida_gwaii",
+  "label": "Haida Gwaii (coast)",
+  "region": "coast",
+  "name": "pnw_grass_coast_main",
+  "seed": 21,
+  "tints": {
+   "fresh": {
+    "dark": "#28561f",
+    "light": "#70b04c",
+    "trans": 0.7
+   },
+   "olive": {
+    "dark": "#334e24",
+    "light": "#82a65a",
+    "trans": 0.8
+   },
+   "straw": {
+    "dark": "#56562e",
+    "light": "#b4ae72",
+    "trans": 0.9
+   }
+  },
+  "cells": [
+   {
+    "kind": "upright",
+    "blades": 90,
+    "spread": 0.42,
+    "hMin": 0.55,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 85,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 95,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.55,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.1
+   },
+   {
+    "kind": "upright",
+    "blades": 90,
+    "spread": 0.42,
+    "hMin": 0.55,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 85,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 95,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.55,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.1
+   },
+   {
+    "kind": "upright",
+    "blades": 90,
+    "spread": 0.42,
+    "hMin": 0.55,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 85,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 95,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.55,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.1
+   }
+  ],
+  "layout": "strip",
+  "width": 1,
+  "height": 1,
+  "tallTufts": true,
+  "density": 10,
+  "minDensity": 2,
+  "elevation": "valley",
+  "lodDistance": 200
+ },
+ "cariboo": {
+  "preset": "cariboo",
+  "label": "Cariboo",
+  "region": "cariboo",
+  "name": "pnw_grass_cariboo_main",
+  "seed": 31,
+  "tints": {
+   "fresh": {
+    "dark": "#3a5a24",
+    "light": "#86a44c",
+    "trans": 0.7
+   },
+   "olive": {
+    "dark": "#46502a",
+    "light": "#9a9a58",
+    "trans": 0.8
+   },
+   "straw": {
+    "dark": "#6e5e34",
+    "light": "#ccb87e",
+    "trans": 1
+   }
+  },
+  "cells": [
+   {
+    "kind": "upright",
+    "blades": 75,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.3
+   },
+   {
+    "kind": "upright",
+    "blades": 75,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.3
+   },
+   {
+    "kind": "upright",
+    "blades": 75,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 70,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 85,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.3
+   }
+  ],
+  "layout": "strip",
+  "width": 1,
+  "height": 1,
+  "tallTufts": true,
+  "density": 7.5,
+  "minDensity": 1.5,
+  "elevation": "valley",
+  "lodDistance": 200
+ },
+ "kootenay": {
+  "preset": "kootenay",
+  "label": "Kootenay",
+  "region": "kootenay",
+  "name": "pnw_grass_columbia_main",
+  "seed": 41,
+  "tints": {
+   "fresh": {
+    "dark": "#365621",
+    "light": "#80a245",
+    "trans": 0.7
+   },
+   "olive": {
+    "dark": "#3e4620",
+    "light": "#8c924e",
+    "trans": 0.8
+   },
+   "straw": {
+    "dark": "#705c32",
+    "light": "#d6be80",
+    "trans": 1
+   }
+  },
+  "cells": [
+   {
+    "kind": "upright",
+    "blades": 65,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 60,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 80,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.35
+   },
+   {
+    "kind": "upright",
+    "blades": 65,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 60,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "flowerChance": 0.08
+   },
+   {
+    "kind": "sedge",
+    "blades": 80,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.35
+   },
+   {
+    "kind": "upright",
+    "blades": 65,
+    "spread": 0.42,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 60,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 1,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 80,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.5,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.35
+   }
+  ],
+  "layout": "strip",
+  "width": 0.9,
+  "height": 0.9,
+  "tallTufts": true,
+  "density": 5.5,
+  "minDensity": 1.2,
+  "elevation": "valley",
+  "lodDistance": 200
+ },
+ "okanagan": {
+  "preset": "okanagan",
+  "label": "Okanagan",
+  "region": "okanagan",
+  "name": "pnw_grass_okanagan_main",
+  "seed": 51,
+  "tints": {
+   "fresh": {
+    "dark": "#46642a",
+    "light": "#94b25e",
+    "trans": 0.75
+   },
+   "olive": {
+    "dark": "#6a6a3e",
+    "light": "#b8b282",
+    "trans": 0.9
+   },
+   "straw": {
+    "dark": "#8a7448",
+    "light": "#e4d4a2",
+    "trans": 1
+   }
+  },
+  "cells": [
+   {
+    "kind": "upright",
+    "blades": 55,
+    "spread": 0.32,
+    "hMin": 0.4,
+    "hMax": 0.8,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 50,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 0.6,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 70,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.4,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.5
+   },
+   {
+    "kind": "upright",
+    "blades": 55,
+    "spread": 0.32,
+    "hMin": 0.4,
+    "hMax": 0.8,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 50,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 0.6,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0
+   },
+   {
+    "kind": "sedge",
+    "blades": 70,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.4,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.5
+   },
+   {
+    "kind": "upright",
+    "blades": 55,
+    "spread": 0.32,
+    "hMin": 0.4,
+    "hMax": 0.8,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "tall": true
+   },
+   {
+    "kind": "spreading",
+    "blades": 50,
+    "spread": 0.55,
+    "hMin": 0.45,
+    "hMax": 0.6,
+    "droop": 0.4,
+    "wMin": 3,
+    "wMax": 6,
+    "seedChance": 0.12,
+    "jitter": 6,
+    "dry": 0,
+    "flowerChance": 0.06
+   },
+   {
+    "kind": "sedge",
+    "blades": 70,
+    "spread": 0.75,
+    "hMin": 0.22,
+    "hMax": 0.4,
+    "droop": 0.25,
+    "wMin": 2,
+    "wMax": 3.5,
+    "seedChance": 0,
+    "jitter": 9,
+    "dry": 0.5
+   }
+  ],
+  "layout": "strip",
+  "width": 0.8,
+  "height": 0.8,
+  "tallTufts": true,
+  "density": 3,
+  "minDensity": 1.4,
+  "elevation": "valley",
+  "lodDistance": 200
+ }
+}

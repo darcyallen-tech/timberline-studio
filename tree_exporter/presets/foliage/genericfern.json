@@ -1,0 +1,165 @@
+{
+ "schema": "timberline.foliage_preset/1",
+ "id": "genericfern",
+ "display_name": "Fern",
+ "category": "generic",
+ "rig": "fern_fountain",
+ "rig_code": "R5",
+ "enabled": true,
+ "status": "ready",
+ "generic": true,
+ "size": {
+  "height_m": 0.8,
+  "spread_m": 1.0
+ },
+ "density": 1.0,
+ "rig_params": {
+  "mode": "fern",
+  "leaf_shape": "frond",
+  "tilt_deg": [
+   8,
+   55
+  ],
+  "leaf_len": [
+   0.72,
+   0.88
+  ],
+  "leaf_w": 0.24,
+  "arch": 0.3
+ },
+ "silhouette": {
+  "branch_angle_deg": 55,
+  "leaf_size": "frond",
+  "openness": 0.3,
+  "overall_shape": "arching fountain"
+ },
+ "atlas": {
+  "w": 256,
+  "h": 512,
+  "format": "tga_uncompressed_alpha",
+  "leaf": null,
+  "bark": null,
+  "bloom": null
+ },
+ "variants": [
+  {
+   "n": 1,
+   "seed": 1
+  },
+  {
+   "n": 2,
+   "seed": 2
+  }
+ ],
+ "budgets": {
+  "lod0_tris": [
+   800,
+   1500
+  ],
+  "lod1_frac": 0.25,
+  "lod2_tris": 6,
+  "lod2_file_bytes_max": 262144
+ },
+ "tf3": {
+  "name_base": "genericfern",
+  "variant_names": [
+   "genericfern_1",
+   "genericfern_2"
+  ],
+  "tf3_category": "pnw_fl_genericfern",
+  "model_path_pattern": "content/assets/vegetation/shrubs/<name>_<n>/<name>_<n>.mdl",
+  "model_path_info_only": true,
+  "lod_distances_m": {
+   "lod0": [
+    0,
+    60
+   ],
+   "lod1": [
+    60,
+    180
+   ],
+   "lod2": [
+    180,
+    540
+   ]
+  },
+  "collider": {
+   "type": "BOX",
+   "from": "bounds"
+  },
+  "metadata_categories": [
+   "pnw_flora",
+   "pnw_fl_genericfern",
+   "small",
+   "temperate.clima"
+  ],
+  "menu_category": "landscaping_vegetation",
+  "filter_categories": [
+   "tree"
+  ],
+  "idle_pollution": -0.1,
+  "rules": {
+   "fbx_per_lod": "{name}_lod0.fbx / {name}_lod1.fbx / {name}_lod2.fbx",
+   "units": "metres",
+   "origin": "base",
+   "material_suffix": {
+    "leaf_card": "|TN",
+    "stem_woody": "|PN"
+   },
+   "textures": "uncompressed TGA with alpha",
+   "slope_sink_deg": 30,
+   "naming": "lowercase species + variant number (e.g. oregongrape_1), matching pnw_flora names for one-for-one replacement"
+  },
+  "pnw_flora": {
+   "rev": 29,
+   "status": "new"
+  }
+ },
+ "notes": "",
+ "exporter": {
+  "preset": "genericfern",
+  "label": "Fern",
+  "height_m": 0.8,
+  "spread_m": 1.0,
+  "density": 1.0,
+  "seed": 1,
+  "lod0_budget": [
+   800,
+   1500
+  ],
+  "lod0_target": 1150,
+  "mode": "fern",
+  "leaf_shape": "frond",
+  "leaf_rgb": [
+   0.24,
+   0.42,
+   0.13
+  ],
+  "leaf_rgb2": [
+   0.3,
+   0.48,
+   0.16
+  ],
+  "gloss": 0.3,
+  "crown_r": 0.045,
+  "base_r": 0.07,
+  "tilt_deg": [
+   8,
+   55
+  ],
+  "leaf_len": [
+   0.72,
+   0.88
+  ],
+  "arch": 0.3,
+  "leaf_w": 0.24,
+  "rows": 8,
+  "rows1": 2,
+  "stub_h": 0.04,
+  "bark_rgb": [
+   0.32,
+   0.24,
+   0.15
+  ]
+ }
+}
